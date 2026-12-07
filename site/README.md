@@ -22,20 +22,6 @@ theme switch (auto, light, dark) is `public/theme.js` and stores the choice in t
 browser only. The sky and phone images in `public/img/` come from
 `design/mockups/render.py --web-assets`.
 
-## App link
-
-The website button in the app opens `locsim-app.rockykln.com`, a one-file Worker in
-`app-link/` that only redirects to the site. Cloudflare's standard request metrics
-for that hostname give a rough count: they include every request to the host, also from
-bots and link previews, not only the button in the app.
-
-The Worker is not deployed with the site; deploy it by hand after a change:
-
-```
-cd site/app-link
-npx wrangler@4 deploy
-```
-
 ## Adding a language
 
 The list of languages is kept in three places: the pages in `public/` (including the
