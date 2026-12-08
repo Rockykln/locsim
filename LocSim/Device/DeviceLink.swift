@@ -46,6 +46,11 @@ final class DeviceLink: @unchecked Sendable {
         try await run(Timeout.query, .ddiQuery, "DDI query") { try self.ddiMountedLocked() }
     }
 
+    /// nil when the device gives no answer that says on or off.
+    func developerMode() async throws -> Bool? {
+        try await run(Timeout.query, .ddiQuery, "Developer Mode") { try self.developerModeLocked() }
+    }
+
     func mountDDI(from directory: URL, method: DDIMethod) async throws {
         try await run(Timeout.mount, .ddiInstall, "DDI mount") { try self.mountDDILocked(directory, method) }
     }
@@ -198,6 +203,22 @@ final class DeviceLink: @unchecked Sendable {
             if let cryptexError { throw cryptexError }
             return false
         }
+    }
+
+    private func developerModeLocked() throws -> Bool? {
+        let (adapter, handshake) = try tunnel()
+        var lockdown: OpaquePointer?
+        try Self.check(lockdownd_connect_rsd(adapter, handshake, &lockdown), .ddiQuery, "Lockdown")
+        defer { lockdownd_client_free(lockdown) }
+        var value: plist_t?
+        try Self.check(
+            lockdownd_get_value(lockdown, "DeveloperModeStatus", "com.apple.security.mac.amfi", &value),
+            .ddiQuery, "DeveloperModeStatus")
+        defer { plist_free(value) }
+        guard plist_get_node_type(value) == PLIST_BOOLEAN else { return nil }
+        var on: UInt8 = 0
+        plist_get_bool_val(value, &on)
+        return on != 0
     }
 
     private func mountDDILocked(_ directory: URL, _ method: DDIMethod) throws {

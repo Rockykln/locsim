@@ -2,6 +2,14 @@
 
 What changed in each version that testers received through TestFlight.
 
+## 1.0 (15), not released yet
+
+Fixes:
+
+- With Developer Mode off, LocSim says so (LS-304) and how to turn it on, before it downloads the
+  Developer Disk Image; before, the install failed with LS-302, which asked for an internet
+  connection
+
 ## 1.0 (14), 7 December 2026
 
 New:
