@@ -17,6 +17,8 @@ struct DeviceError: LocalizedError {
         case tunnel
         case notConnected
         case ddiQuery
+        /// iOS refuses the Developer Disk Image while Developer Mode is off.
+        case developerModeOff
         case ddiConsent
         case ddiDownload
         case ddiInstall

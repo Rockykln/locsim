@@ -749,6 +749,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Developer Mode off",
+      "comment": "Title of error LS-304",
+      "translation": "Entwicklermodus aus"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Device not reachable",
       "translation": "Gerät nicht erreichbar"
     },
@@ -2606,6 +2612,12 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Try Without a Device",
       "translation": "Ohne Gerät ausprobieren"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Turn it on under Settings > Privacy & Security > Developer Mode and let the device restart, then try again.",
+      "comment": "Error LS-304; \"it\" is Developer Mode, named in the title",
+      "translation": "Schalte ihn unter Einstellungen > Datenschutz & Sicherheit > Entwicklermodus ein, lass das Gerät neu starten und versuche es dann erneut."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",

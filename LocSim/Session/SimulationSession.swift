@@ -1491,6 +1491,19 @@ final class SimulationSession: ObservableObject {
             write("DDI mounted")
             return
         }
+        // iOS refuses the disk image while Developer Mode is off, after a download for nothing and
+        // with an error that does not say why. Unknown is not off: then the install decides.
+        let developerMode: Bool?
+        do {
+            developerMode = try await link.developerMode()
+        } catch let error as DeviceError where !link.isStuck {
+            write("Developer Mode not read: \(error.message)")
+            developerMode = nil
+        }
+        try ensureCurrent(started)
+        if developerMode == false {
+            throw DeviceError(.developerModeOff, "Developer Mode is off")
+        }
         let method = DDIMethod.current
         // An imported image is the user's choice: no download, no question, no hash check.
         let imported = DDIStore.imported(method)

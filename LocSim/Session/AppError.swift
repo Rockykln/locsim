@@ -113,6 +113,9 @@ struct AppError: Error, Equatable {
         case .ddiQuery:
             return ("LS-300", String(localized: "Developer Disk Image not available"),
                     String(localized: "The disk image state could not be read. Check that Developer Mode is on."))
+        case .developerModeOff:
+            return ("LS-304", String(localized: "Developer Mode off"),
+                    String(localized: "Turn it on under Settings > Privacy & Security > Developer Mode and let the device restart, then try again."))
         case .ddiConsent:
             return (ddiConsentCode, String(localized: "Developer Disk Image needed"),
                     String(localized: "iOS has not provided it. LocSim can download it from GitHub, about 16 MB."))

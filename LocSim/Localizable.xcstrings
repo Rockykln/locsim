@@ -6105,6 +6105,53 @@
         }
       }
     },
+    "Developer Mode off" : {
+      "comment" : "Title of error LS-304",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entwicklermodus aus"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modo de desarrollador desactivado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mode développeur désactivé"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modalità sviluppatore disattivata"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ontwikkelaarsmodus uit"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modo de Desenvolvedor desativado"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "开发者模式已关闭"
+          }
+        }
+      }
+    },
     "Device not reachable" : {
       "localizations" : {
         "de" : {
@@ -21501,6 +21548,53 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "无需设备试用"
+          }
+        }
+      }
+    },
+    "Turn it on under Settings > Privacy & Security > Developer Mode and let the device restart, then try again." : {
+      "comment" : "Error LS-304; \"it\" is Developer Mode, named in the title",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schalte ihn unter Einstellungen > Datenschutz & Sicherheit > Entwicklermodus ein, lass das Gerät neu starten und versuche es dann erneut."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actívalo en Ajustes > Privacidad y seguridad > Modo de desarrollador, deja que el dispositivo se reinicie y vuelve a intentarlo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activez-le dans Réglages > Confidentialité et sécurité > Mode développeur, laissez l’appareil redémarrer, puis réessayez."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attivala in Impostazioni > Privacy e sicurezza > Modalità sviluppatore, lascia riavviare il dispositivo e riprova."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zet hem aan via Instellingen > Privacy en beveiliging > Ontwikkelaarsmodus, laat het apparaat herstarten en probeer het opnieuw."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ative-o em Ajustes > Privacidade e Segurança > Modo de Desenvolvedor, deixe o dispositivo reiniciar e tente novamente."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请在“设置”>“隐私与安全性”>“开发者模式”中开启，等待设备重启后再试。"
           }
         }
       }
