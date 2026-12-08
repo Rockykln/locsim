@@ -216,6 +216,8 @@ final class SimulationSession: ObservableObject {
 
     static let shared: SimulationSession = {
         Defaults.register()
+        // Before the last location and the recent places are read, and before anything is sent.
+        StoredPositions.migrateOnce()
         return SimulationSession()
     }()
 

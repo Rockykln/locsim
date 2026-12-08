@@ -17,6 +17,10 @@ enum SettingsKey {
     static let mapOffsetState = "mapOffsetState"
     /// Debug screen: automatic, offset or notOffset.
     static let mapOffsetOverride = "mapOffsetOverride"
+    /// Set once the stored places hold GPS positions instead of map positions; see StoredPositions.
+    static let storedPositionsGPS = "storedPositionsGPS"
+    /// The favorites as stored before that conversion, untouched.
+    static let favoritesBeforeGPS = "favoritesBeforeGPS"
     static let zoom = "zoomDistance"
     static let autoApply = "autoApply"
     static let haptics = "haptics"
@@ -156,8 +160,11 @@ final class FavoriteList: ObservableObject {
 
     /// Favorites that a list from iCloud removed here. Kept until restored, so a sync can never
     /// lose favorites for good.
-    @Published private(set) var removedByICloud: [Favorite] =
-        StoredList.load(SettingsKey.favoritesRemovedByICloud) ?? []
+    @Published private(set) var removedByICloud: [Favorite] = {
+        // Read before init runs, so the stored places are converted here already.
+        StoredPositions.migrateOnce()
+        return StoredList.load(SettingsKey.favoritesRemovedByICloud) ?? []
+    }()
 
     @Published var items: [Favorite] {
         didSet {
@@ -182,6 +189,8 @@ final class FavoriteList: ObservableObject {
             items = Demo.favorites
             return
         }
+        // Before they are read and before FavoriteSync starts.
+        StoredPositions.migrateOnce()
         let loaded: [Favorite]? = StoredList.load(SettingsKey.favorites)
         items = loaded ?? []
         unreadable = loaded == nil
@@ -252,6 +261,7 @@ final class RecentList: ObservableObject {
     }
 
     init() {
+        StoredPositions.migrateOnce()
         items = Demo.isOn ? Demo.recents : StoredList.load(SettingsKey.recents) ?? []
     }
 
@@ -292,6 +302,8 @@ extension CLLocationCoordinate2D {
 
 enum LastCoordinate {
     static func load() -> CLLocationCoordinate2D {
+        // A Control Center button or a quick action may read it before anything else.
+        StoredPositions.migrateOnce()
         guard let pair = UserDefaults.standard.array(forKey: SettingsKey.last) as? [Double], pair.count == 2 else {
             return Defaults.coordinate
         }

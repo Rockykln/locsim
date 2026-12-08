@@ -1,4 +1,5 @@
 import Foundation
+import LocSimCore
 import os
 
 /// Opt-in: the same favorites on every device of the Apple Account, through the iCloud key-value
@@ -15,6 +16,8 @@ import os
 ///   even an unchanged one: until then this device would undo renames and deletions made there.
 /// - A missing or unreadable list in iCloud is never answered with this device's list.
 /// - Favorites a list from iCloud removes here are kept, see `FavoriteList.removedByICloud`.
+/// - Positions travel as GPS positions, marked as such. A list from an earlier build, without the
+///   mark, holds map positions (see MapOffset) and is converted as this device converted its own.
 @MainActor
 enum FavoriteSync {
     private static let key = "favorites"
@@ -203,8 +206,11 @@ enum FavoriteSync {
             if heardFromICloud, !deleted.isEmpty, remote?.favorites.isEmpty == false { send([], additive: false) }
             return
         }
-        // An addition is answered even when nothing is new, so its sender stops merging.
-        if merged != remote?.favorites || (!blind && remote?.additive == true) { send(merged, additive: blind) }
+        // An addition is answered even when nothing is new, so its sender stops merging. A list that was
+        // converted here differs from what iCloud holds.
+        if merged != remote?.favorites || (!blind && remote?.additive == true) || remote?.converted == true {
+            send(merged, additive: blind)
+        }
     }
 
     /// Takes over the list from iCloud, but never an empty one over this device's favorites
@@ -221,6 +227,8 @@ enum FavoriteSync {
             return
         }
         list.applyFromICloud(remote.favorites)
+        // Converted here: iCloud still holds the map positions, which other devices would take as they are.
+        if remote.converted { send(list.items, additive: false) }
     }
 
     /// Keeps everything on both sides and sends the result as the new list. An addition is
@@ -229,11 +237,13 @@ enum FavoriteSync {
     private static func addFromICloud(_ remote: Payload, _ list: FavoriteList) {
         let merged = merge(list.items, remote.favorites)
         if merged != list.items { list.setFromSync(merged) }
-        if !merged.isEmpty, merged != remote.favorites || remote.additive { send(merged, additive: false) }
+        if !merged.isEmpty, merged != remote.favorites || remote.additive || remote.converted {
+            send(merged, additive: false)
+        }
     }
 
     private static func send(_ items: [Favorite], additive: Bool) {
-        let payload = Payload(favorites: items, cleared: items.isEmpty && !additive, additive: additive)
+        let payload = Payload(favorites: items, cleared: items.isEmpty && !additive, additive: additive, gps: true)
         guard let data = try? JSONEncoder().encode(payload) else { return }
         guard data != store.data(forKey: key) else { return }
         store.set(data, forKey: key)
@@ -248,11 +258,21 @@ enum FavoriteSync {
         var cleared: Bool
         /// Sent by a device that had not heard from iCloud: merged, never taken over.
         var additive: Bool
+        /// The positions are GPS positions. Always true when sent; earlier builds leave it out, and
+        /// ignore it, as any key they do not know.
+        var gps: Bool?
+        /// Not sent: map positions of an earlier build were converted on loading.
+        var converted = false
 
-        init(favorites: [Favorite], cleared: Bool, additive: Bool) {
+        private enum CodingKeys: String, CodingKey {
+            case favorites, cleared, additive, gps
+        }
+
+        init(favorites: [Favorite], cleared: Bool, additive: Bool, gps: Bool?) {
             self.favorites = favorites
             self.cleared = cleared
             self.additive = additive
+            self.gps = gps
         }
 
         init(from decoder: Decoder) throws {
@@ -260,6 +280,24 @@ enum FavoriteSync {
             favorites = try c.decode([Favorite].self, forKey: .favorites)
             cleared = try c.decodeIfPresent(Bool.self, forKey: .cleared) ?? false
             additive = try c.decodeIfPresent(Bool.self, forKey: .additive) ?? false
+            gps = try? c.decodeIfPresent(Bool.self, forKey: .gps)
+        }
+
+        /// A list without the mark holds map positions of a device like this one: offset in mainland
+        /// China only where the map is. Converted as StoredPositions converted this device's own list,
+        /// so the same favorites on both sides still match.
+        func inGPS() -> Payload {
+            guard MapPositions.needsConversion(gpsFlag: gps, mapOffset: MapOffset.isActive) else { return self }
+            var payload = self
+            payload.favorites = favorites.map { favorite in
+                var favorite = favorite
+                let p = ChinaOffset.gps(fromMap: GeoPoint(latitude: favorite.latitude, longitude: favorite.longitude))
+                favorite.latitude = p.latitude
+                favorite.longitude = p.longitude
+                return favorite
+            }
+            payload.converted = payload.favorites != favorites
+            return payload
         }
     }
 
@@ -267,9 +305,9 @@ enum FavoriteSync {
     /// One unreadable entry makes the whole list unreadable: taking over the rest would drop it.
     private static func load() -> Payload? {
         guard let data = store.data(forKey: key) else { return nil }
-        if let payload = try? JSONDecoder().decode(Payload.self, from: data) { return payload }
+        if let payload = try? JSONDecoder().decode(Payload.self, from: data) { return payload.inGPS() }
         guard let list = try? JSONDecoder().decode([Favorite].self, from: data) else { return nil }
-        return Payload(favorites: list, cleared: false, additive: false)
+        return Payload(favorites: list, cleared: false, additive: false, gps: nil).inGPS()
     }
 
     /// This device's favorites first, then those only in iCloud. The same favorite on both sides,
