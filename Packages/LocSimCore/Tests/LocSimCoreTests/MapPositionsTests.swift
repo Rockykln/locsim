@@ -95,12 +95,91 @@ final class MapPositionsTests: XCTestCase {
         }
     }
 
-    func testWhenAListFromICloudIsConverted() {
-        // Lists from earlier builds carry no flag; only an offset map made them map positions.
-        XCTAssertTrue(MapPositions.needsConversion(gpsFlag: nil, mapOffset: true))
-        XCTAssertFalse(MapPositions.needsConversion(gpsFlag: nil, mapOffset: false))
-        XCTAssertFalse(MapPositions.needsConversion(gpsFlag: true, mapOffset: true))
-        XCTAssertFalse(MapPositions.needsConversion(gpsFlag: true, mapOffset: false))
-        XCTAssertTrue(MapPositions.needsConversion(gpsFlag: false, mapOffset: true))
+    // MARK: - Favorites from iCloud, on an iPhone whose map is offset
+
+    private let shanghai = Favorite(id: UUID(), name: "Bund", latitude: 31.2304, longitude: 121.4737)
+
+    private func entry(_ f: Favorite) -> MapPositions.Entry {
+        .init(id: f.id, point: GeoPoint(latitude: f.latitude, longitude: f.longitude))
+    }
+
+    private func toGPS(_ p: GeoPoint) -> GeoPoint { ChinaOffset.gps(fromMap: p) }
+
+    /// As this device converted it at launch.
+    private func converted(_ f: Favorite) -> Favorite {
+        let p = toGPS(GeoPoint(latitude: f.latitude, longitude: f.longitude))
+        var f = f
+        f.latitude = p.latitude
+        f.longitude = p.longitude
+        return f
+    }
+
+    private func assertSame(_ a: [GeoPoint], _ b: [Favorite], file: StaticString = #filePath, line: UInt = #line) {
+        XCTAssertEqual(a.count, b.count, file: file, line: line)
+        for (p, f) in zip(a, b) {
+            let d = RouteMath.distance(p, GeoPoint(latitude: f.latitude, longitude: f.longitude))
+            XCTAssertLessThan(d, 0.001, "\(f.name) is \(d) m off", file: file, line: line)
+        }
+    }
+
+    func testTheListAnEarlierBuildLeftInICloud() {
+        // iCloud still holds the map positions this device converted at launch.
+        let before = [beijing, paris, hongKong]
+        let current = before.map(converted)
+        XCTAssertGreaterThan(RouteMath.distance(entry(beijing).point, entry(current[0]).point), 100)
+        let result = MapPositions.fromICloud(before.map(entry), marked: false, current: current.map(entry),
+                                             before: before.map(entry), convert: toGPS)
+        assertSame(result, current)
+    }
+
+    func testGPSPositionsPassedBackByAnEarlierBuild() {
+        // Build 14 drops the mark: it sends this device's GPS positions back without it, here with a
+        // favorite it added, a map position on its offset map.
+        let before = [beijing, paris]
+        var current = before.map(converted)
+        let expected = current + [converted(shanghai)]
+        var list = current + [shanghai]
+        for _ in 0..<3 {
+            let result = MapPositions.fromICloud(list.map(entry), marked: false, current: current.map(entry),
+                                                 before: before.map(entry), convert: toGPS)
+            // Never converted twice, however often it comes back.
+            assertSame(result, expected)
+            // Taken over here, and passed back unchanged.
+            current = expected
+            list = expected
+        }
+    }
+
+    func testOldMapPositionsMarkedByADeviceWithoutOffset() {
+        // A device whose map is not offset took over the old list as it was and sent it with the mark,
+        // with a favorite of its own, a GPS position.
+        let before = [beijing, paris]
+        let current = before.map(converted)
+        let result = MapPositions.fromICloud((before + [shanghai]).map(entry), marked: true,
+                                             current: current.map(entry), before: before.map(entry), convert: toGPS)
+        assertSame(result, current + [shanghai])
+    }
+
+    func testAMarkedListOfGPSPositions() {
+        let current = [beijing, paris].map(converted)
+        let result = MapPositions.fromICloud((current + [shanghai]).map(entry), marked: true,
+                                             current: current.map(entry), before: [beijing, paris].map(entry),
+                                             convert: toGPS)
+        assertSame(result, current + [shanghai])
+    }
+
+    func testOutsideMainlandNothingChanges() {
+        let list = [paris, hongKong]
+        for marked in [false, true] {
+            assertSame(MapPositions.fromICloud(list.map(entry), marked: marked, current: [], before: [], convert: toGPS), list)
+        }
+    }
+
+    func testPointsOfAStoredList() throws {
+        let data = try JSONEncoder().encode([beijing, paris])
+        XCTAssertEqual(MapPositions.points(in: data).count, 2)
+        XCTAssertTrue(MapPositions.points(in: Data("{}".utf8)).isEmpty)
+        XCTAssertTrue(ChinaOffset.mayBeInMainland(GeoPoint(latitude: beijing.latitude, longitude: beijing.longitude)))
+        XCTAssertFalse(ChinaOffset.mayBeInMainland(GeoPoint(latitude: paris.latitude, longitude: paris.longitude)))
     }
 }

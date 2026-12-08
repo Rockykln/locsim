@@ -1,3 +1,4 @@
+import CoreLocation
 import Foundation
 import LocSimCore
 import UniformTypeIdentifiers
@@ -76,7 +77,8 @@ final class GPXImport: ObservableObject {
         // Unnamed places get the name of the file when they are its only place, else their coordinates.
         let places = document.waypoints.map { point in
             let name = point.name.map { String($0.prefix(nameLimit)) }
-                ?? (document.waypoints.count == 1 ? title : String(format: "%.5f, %.5f", point.latitude, point.longitude))
+                ?? (document.waypoints.count == 1 ? title
+                    : CoordinateParser.format(CLLocationCoordinate2D(latitude: point.latitude, longitude: point.longitude)))
             let size = (try? encoder.encode(Favorite(name: name, latitude: point.latitude, longitude: point.longitude)).count) ?? 200
             return Opened.Place(name: name, latitude: point.latitude, longitude: point.longitude, size: size)
         }

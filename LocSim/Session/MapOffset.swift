@@ -11,7 +11,8 @@ import LocSimCore
 /// the way out (`gps(fromMap:)`). Typed, pasted and shown coordinates follow the setting Coordinates
 /// in China instead (`gps(fromEntered:)`, `entered(fromGPS:)`), whatever the map does.
 /// Whether the map is offset is learned by `MapOffsetProbe`; until it knows, nothing is converted.
-/// When it finds out, only what the map draws moves; no kept or simulated place changes.
+/// When it finds out, only what the map draws moves; no kept or simulated place changes. Stored places
+/// from build 14 and earlier are converted once, see StoredPositions; until then nothing is converted.
 enum MapOffset {
     private static let lock = NSLock()
     private static var cached: MapOffsetState?
@@ -46,13 +47,19 @@ enum MapOffset {
         return Override(rawValue: UserDefaults.standard.string(forKey: SettingsKey.mapOffsetOverride) ?? "") ?? .automatic
     }
 
-    /// Whether map positions in mainland China are offset on this iPhone.
-    static var isActive: Bool {
+    /// What the probe found, or what the debug screen chose.
+    static var mode: MapOffsetState.Mode {
         switch override {
-        case .offset: return true
-        case .notOffset: return false
-        case .automatic: return state.mode == .offset
+        case .offset: return .offset
+        case .notOffset: return .notOffset
+        case .automatic: return state.mode
         }
+    }
+
+    /// Whether map positions in mainland China are offset on this iPhone and LocSim converts them: only
+    /// once the stored places hold GPS positions, see StoredPositions.
+    static var isActive: Bool {
+        mode == .offset && StoredPositions.areGPS
     }
 
     /// Where the map draws a GPS position.
@@ -95,6 +102,8 @@ enum MapOffset {
             line += ", confirmed \(Int(Date().timeIntervalSince(confirmed) / 60)) min ago"
         }
         if override != .automatic { line += ", override \(override.rawValue)" }
+        // Until they are GPS positions, nothing is converted; see StoredPositions.
+        line += StoredPositions.areGPS ? ", stored places gps" : ", stored places map"
         if let last = MapOffsetProbe.shared.lastComparison {
             line += String(format: "; last %@: %.0f m to fix, %.0f m to offset, %d s ago", last.result.rawValue,
                            last.toFix, last.toOffset, Int(Date().timeIntervalSince(last.at)))

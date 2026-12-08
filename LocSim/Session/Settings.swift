@@ -17,10 +17,9 @@ enum SettingsKey {
     static let mapOffsetState = "mapOffsetState"
     /// Debug screen: automatic, offset or notOffset.
     static let mapOffsetOverride = "mapOffsetOverride"
-    /// Set once the stored places hold GPS positions instead of map positions; see StoredPositions.
+    /// Set once the stored places hold GPS positions instead of map positions; see StoredPositions,
+    /// which keeps each list as it was before under the list's key + "BeforeGPS".
     static let storedPositionsGPS = "storedPositionsGPS"
-    /// The favorites as stored before that conversion, untouched.
-    static let favoritesBeforeGPS = "favoritesBeforeGPS"
     static let zoom = "zoomDistance"
     static let autoApply = "autoApply"
     static let haptics = "haptics"

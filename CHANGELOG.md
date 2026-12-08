@@ -13,9 +13,10 @@ Fixes:
   borders now land on the right place, and places set earlier no longer move by about 500 m once
   LocSim finds out whether the map is offset. LocSim keeps every place as a GPS position now and
   converts only what the map shows; favorites, recent places and the last location of an iPhone
-  with an offset map are converted once when this build starts. Get Simulated Location in
-  Shortcuts returns coordinates as Set Coordinates reads them, in the system chosen under
-  Coordinates in China
+  with an offset map are converted once, at the first launch after LocSim knows whether the map is
+  offset. Favorites from iCloud are matched one by one, so a device with an earlier build cannot
+  make them move. Unnamed places from GPX files are named in the system chosen under Coordinates
+  in China; straight routes there are drawn along the offset map
 
 ## 1.0 (14), 7 December 2026
 

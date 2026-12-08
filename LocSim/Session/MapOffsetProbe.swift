@@ -78,6 +78,7 @@ final class MapOffsetProbe: NSObject, ObservableObject, CLLocationManagerDelegat
 
     /// The mode or the override of the debug screen changed.
     func mapOffsetChanged() {
+        StoredPositions.modeFound()
         let offset = MapOffset.isActive
         if mapIsOffset != offset { mapIsOffset = offset }
     }

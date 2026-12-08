@@ -41,6 +41,12 @@ public enum ChinaOffset {
         return unshift(p)
     }
 
+    /// A cheap first test: false means the position is neither in mainland China nor the map position
+    /// of a place there.
+    public static func mayBeInMainland(_ p: GeoPoint) -> Bool {
+        nearBounds.contains(p)
+    }
+
     /// Meters between a GPS position and its map position; 0 outside mainland China.
     public static func offset(atGPS p: GeoPoint) -> Double {
         RouteMath.distance(p, map(fromGPS: p))

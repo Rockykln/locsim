@@ -667,9 +667,8 @@ struct MapScreen: View {
                     .annotationTitles(.hidden)
                 }
                 if mapReady, let current = route.route {
-                    // A long straight line follows the earth's curve; a road is drawn as it is.
-                    MapPolyline(coordinates: drawnLine.points(of: current),
-                                contourStyle: current.mode == .straight ? .geodesic : .straight)
+                    let line = drawnLine.line(of: current)
+                    MapPolyline(coordinates: line.points, contourStyle: line.followsCurve ? .geodesic : .straight)
                         .stroke(Color.blue.opacity(0.6), lineWidth: 4)
                 }
                 // Anchored at the status line's position, which changes every 3 seconds: each new anchor
@@ -2063,13 +2062,26 @@ private final class LastShift {
 /// have thousands of points, and the map redraws about once a second while it moves.
 private final class DrawnLine {
     private var key: (route: UUID, offset: Bool)?
-    private var drawn: [CLLocationCoordinate2D] = []
+    private var drawn: (points: [CLLocationCoordinate2D], followsCurve: Bool) = ([], false)
 
-    func points(of route: RoutePlayer.Route) -> [CLLocationCoordinate2D] {
+    /// A long straight line follows the earth's curve; a road is drawn as it is. Where the map is offset,
+    /// a straight line gets a point every kilometer or so: the offset changes along it, and the moving
+    /// point, converted where it is, would leave a line through the two converted ends.
+    func line(of route: RoutePlayer.Route) -> (points: [CLLocationCoordinate2D], followsCurve: Bool) {
         let offset = MapOffset.isActive
         if let key, key.route == route.id, key.offset == offset { return drawn }
         key = (route.id, offset)
-        drawn = offset ? route.line.map { MapOffset.map(fromGPS: $0) } : route.line
+        let straight = route.mode == .straight
+        if !offset {
+            drawn = (route.line, straight)
+        } else if straight, route.path.points.contains(where: { ChinaOffset.mayBeInMainland($0) }) {
+            let path = route.path
+            let step = max(1_000, path.length / 2_000)
+            let distances = Array(stride(from: 0, to: path.length, by: step)) + [path.length]
+            drawn = (distances.compactMap { path.point(at: $0) }.map { MapOffset.map(fromGPS: $0.coordinate) }, false)
+        } else {
+            drawn = (route.line.map { MapOffset.map(fromGPS: $0) }, straight)
+        }
         return drawn
     }
 }
