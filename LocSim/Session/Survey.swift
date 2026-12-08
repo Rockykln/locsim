@@ -10,7 +10,15 @@ import UIKit
 enum Survey {
     static let endpoint = URL(string: "https://locsim.rockykln.com/api/survey")!
     /// Keeps nothing: no cookies, no cache, no credentials from the request or its answer.
-    private static let session = URLSession(configuration: .ephemeral)
+    private static let session: URLSession = {
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.httpCookieAcceptPolicy = .never
+        configuration.httpShouldSetCookies = false
+        configuration.httpCookieStorage = nil
+        configuration.urlCache = nil
+        configuration.urlCredentialStorage = nil
+        return URLSession(configuration: configuration)
+    }()
     /// The server takes answers until the end of 31 January 2027 (UTC); `site/src/survey.mjs` has the same date.
     static let end = Date(timeIntervalSince1970: 1_801_440_000)
     /// 31 January 2027, for the texts; shown in UTC like the end above.
