@@ -9,6 +9,16 @@ Fixes:
 - With Developer Mode off, LocSim says so (LS-304) and how to turn it on, before it downloads the
   Developer Disk Image; before, the install failed with LS-302, which asked for an internet
   connection
+- GPX files: names and times written as CDATA are read; times without a time zone count as
+  UTC, as GPX specifies, so such tracks can play at their recorded speeds; fractions of a second
+  are kept
+- Opening two GPX files quickly shows the one opened last
+- Exporting a favorite whose name has many emoji or long scripts no longer fails
+- In mainland China, LocSim decides whether the map is offset only from two different location
+  fixes, not from one fix counted twice
+- Favorites that a list from iCloud removes are all kept for Restore Removed Favorites; before,
+  only 200 were
+- The survey invitation no longer appears while the first connection is still being set up
 
 ## 1.0 (14), 7 December 2026
 

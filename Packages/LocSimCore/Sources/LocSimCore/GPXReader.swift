@@ -73,11 +73,30 @@ public enum GPXReader {
         return Document(name: reader.documentName, waypoints: reader.waypoints, tracks: reader.tracks)
     }
 
-    /// Time stamps as GPX writes them: ISO 8601 with or without fractions of a second.
+    /// Time stamps as GPX writes them: ISO 8601 with or without fractions of a second. Without a
+    /// time zone they are UTC, as GPX specifies.
     static func date(_ text: String) -> Date? {
         let value = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        return plain.date(from: value) ?? fractional.date(from: value)
+        // Fractions first: a lenient formatter could read "10:00:00.5" as "10:00:00".
+        return fractional.date(from: value) ?? plain.date(from: value)
+            ?? fractionalUTC.date(from: value) ?? plainUTC.date(from: value)
     }
+
+    private static let plainUTC: ISO8601DateFormatter = {
+        let formatter = ISO8601DateFormatter()
+        formatter.formatOptions = [.withFullDate, .withTime, .withDashSeparatorInDate, .withColonSeparatorInTime]
+        formatter.timeZone = TimeZone(identifier: "UTC")
+        return formatter
+    }()
+
+    private static let fractionalUTC: ISO8601DateFormatter = {
+        let formatter = ISO8601DateFormatter()
+        formatter.formatOptions = [
+            .withFullDate, .withTime, .withDashSeparatorInDate, .withColonSeparatorInTime, .withFractionalSeconds,
+        ]
+        formatter.timeZone = TimeZone(identifier: "UTC")
+        return formatter
+    }()
 
     private static let plain: ISO8601DateFormatter = {
         let formatter = ISO8601DateFormatter()
@@ -150,6 +169,11 @@ public enum GPXReader {
 
         func parser(_ parser: XMLParser, foundCharacters string: String) {
             text += string
+        }
+
+        // Some apps write names as <name><![CDATA[Home]]></name>.
+        func parser(_ parser: XMLParser, foundCDATA CDATABlock: Data) {
+            text += String(decoding: CDATABlock, as: UTF8.self)
         }
 
         func parser(_ parser: XMLParser, didEndElement name: String, namespaceURI: String?, qualifiedName: String?) {

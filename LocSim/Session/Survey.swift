@@ -9,6 +9,8 @@ import UIKit
 /// privacy policy).
 enum Survey {
     static let endpoint = URL(string: "https://locsim.rockykln.com/api/survey")!
+    /// Keeps nothing: no cookies, no cache, no credentials from the request or its answer.
+    private static let session = URLSession(configuration: .ephemeral)
     /// The server takes answers until the end of 31 January 2027 (UTC); `site/src/survey.mjs` has the same date.
     static let end = Date(timeIntervalSince1970: 1_801_440_000)
     /// 31 January 2027, for the texts; shown in UTC like the end above.
@@ -100,7 +102,7 @@ enum Survey {
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.httpBody = try? JSONEncoder().encode(payload)
-        guard let (_, response) = try? await URLSession.shared.data(for: request),
+        guard let (_, response) = try? await session.data(for: request),
               let status = (response as? HTTPURLResponse)?.statusCode else { return .failed }
         switch status {
         case 200, 201, 409:
