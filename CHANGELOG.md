@@ -9,6 +9,13 @@ Fixes:
 - With Developer Mode off, LocSim says so (LS-304) and how to turn it on, before it downloads the
   Developer Disk Image; before, the install failed with LS-302, which asked for an internet
   connection
+- Mainland China: favorites synced through iCloud and places near the Hong Kong, Macau and Kinmen
+  borders now land on the right place, and places set earlier no longer move by about 500 m once
+  LocSim finds out whether the map is offset. LocSim keeps every place as a GPS position now and
+  converts only what the map shows; favorites, recent places and the last location of an iPhone
+  with an offset map are converted once when this build starts. Get Simulated Location in
+  Shortcuts returns coordinates as Set Coordinates reads them, in the system chosen under
+  Coordinates in China
 
 ## 1.0 (14), 7 December 2026
 
