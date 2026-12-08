@@ -71,11 +71,30 @@ final class GPXReaderTests: XCTestCase {
         XCTAssertThrowsError(try read(many)) { XCTAssertEqual($0 as? GPXReader.Failure, .tooManyPoints) }
     }
 
-    func testDates() {
+    func testDates() throws {
         XCTAssertNotNil(GPXReader.date("2026-12-04T10:00:00Z"))
         XCTAssertNotNil(GPXReader.date(" 2026-12-04T10:00:00.123Z\n"))
         XCTAssertEqual(GPXReader.date("2026-12-04T12:00:00+02:00"), GPXReader.date("2026-12-04T10:00:00Z"))
         XCTAssertNil(GPXReader.date("yesterday"))
+        // Without a time zone: UTC.
+        XCTAssertEqual(GPXReader.date("2026-12-04T10:00:00"), GPXReader.date("2026-12-04T10:00:00Z"))
+        let base = try XCTUnwrap(GPXReader.date("2026-12-04T10:00:00Z"))
+        XCTAssertEqual(GPXReader.date("2026-12-04T10:00:00.500")?.timeIntervalSince(base) ?? 0, 0.5, accuracy: 0.001)
+        XCTAssertEqual(GPXReader.date("2026-12-04T10:00:00.500Z")?.timeIntervalSince(base) ?? 0, 0.5, accuracy: 0.001)
+    }
+
+    func testCDATA() throws {
+        let doc = try read("""
+            <gpx version="1.1" xmlns="http://www.topografix.com/GPX/1/1">
+              <wpt lat="48.0" lon="11.0"><name><![CDATA[Home & Garden]]></name></wpt>
+              <trk><name>Run <![CDATA[<1>]]></name><trkseg>
+                <trkpt lat="48.0" lon="11.0"><time><![CDATA[2026-12-04T10:00:00Z]]></time></trkpt>
+              </trkseg></trk>
+            </gpx>
+            """)
+        XCTAssertEqual(doc.waypoints.first?.name, "Home & Garden")
+        XCTAssertEqual(doc.tracks.first?.name, "Run <1>")
+        XCTAssertEqual(doc.tracks.first?.segments.first?.first?.time, GPXReader.date("2026-12-04T10:00:00Z"))
     }
 
     private func track(_ points: [(Double, Double, TimeInterval?)]) -> GPXReader.Track {
