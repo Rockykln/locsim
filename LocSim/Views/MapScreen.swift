@@ -1925,6 +1925,8 @@ struct MapScreen: View {
                 // The environment's scene phase is the one of when the task started.
                 else if UIApplication.shared.applicationState != .active { "not active" }
                 else if somethingShown { "sheet or alert open" }
+                // Not over a first connection, which may still ask for the VPN or the disk image.
+                else if session.setInProgress || session.state == .connecting { "connecting" }
                 else if deferredQuestion != nil || deferredRequest != nil { "request waiting" }
                 else if searchFocused { "search field" }
                 else if route.isActive { "route" }
