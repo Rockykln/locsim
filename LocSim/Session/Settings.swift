@@ -198,7 +198,9 @@ final class FavoriteList: ObservableObject {
         guard remote != items else { return }
         let removed = items.filter { local in !remote.contains { FavoriteSync.same(local, $0) } }
         if !removed.isEmpty {
-            removedByICloud = Array(FavoriteSync.merge(removed, removedByICloud).prefix(Self.keptLimit))
+            // Older ones make room, never the favorites this list removes now.
+            let kept = FavoriteSync.merge(removed, removedByICloud)
+            removedByICloud = Array(kept.prefix(max(Self.keptLimit, removed.count)))
             StoredList.save(removedByICloud, SettingsKey.favoritesRemovedByICloud)
         }
         fromICloud = true
@@ -206,7 +208,7 @@ final class FavoriteList: ObservableObject {
         fromICloud = false
     }
 
-    private static let keptLimit = 200
+    private static let keptLimit = 1000
 
     /// A merge with the list from iCloud: nothing is removed, and FavoriteSync sends it itself.
     func setFromSync(_ merged: [Favorite]) {
