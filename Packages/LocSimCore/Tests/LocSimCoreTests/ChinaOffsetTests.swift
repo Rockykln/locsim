@@ -74,6 +74,73 @@ final class ChinaOffsetTests: XCTestCase {
         }
     }
 
+    /// Mainland places within a few hundred meters of Hong Kong, Macau and Kinmen are drawn on the
+    /// other side of the border; their map positions must still come back to where they were.
+    func testRoundTripAlongBorders() {
+        let areas: [(name: String, lat: ClosedRange<Double>, lon: ClosedRange<Double>, step: Double)] = [
+            ("Shenzhen–Hong Kong", 22.48...22.58, 113.95...114.25, 0.008),
+            ("Zhuhai–Macau", 22.10...22.24, 113.50...113.61, 0.006),
+            ("Xiamen–Kinmen", 24.38...24.56, 118.10...118.45, 0.012),
+        ]
+        for area in areas {
+            var mainland = 0, drawnAcross = 0, maxError = 0.0
+            for lat in stride(from: area.lat.lowerBound, through: area.lat.upperBound, by: area.step) {
+                for lon in stride(from: area.lon.lowerBound, through: area.lon.upperBound, by: area.step) {
+                    let gps = p(lat, lon)
+                    guard ChinaOffset.isInMainland(gps) else { continue }
+                    mainland += 1
+                    let map = ChinaOffset.map(fromGPS: gps)
+                    if !ChinaOffset.isInMainland(map) { drawnAcross += 1 }
+                    maxError = max(maxError, RouteMath.distance(gps, ChinaOffset.gps(fromMap: map)))
+                }
+            }
+            XCTAssertLessThan(maxError, 1, area.name)
+            XCTAssertGreaterThan(mainland, 50, area.name)
+            // The grid reaches the places that used to come back unconverted.
+            XCTAssertGreaterThan(drawnAcross, 0, area.name)
+        }
+    }
+
+    func testFutianNextToHongKong() {
+        let gps = p(22.5300, 114.0800)
+        let map = ChinaOffset.map(fromGPS: gps)
+        XCTAssertFalse(ChinaOffset.isInMainland(map))
+        XCTAssertGreaterThan(RouteMath.distance(gps, map), 400)
+        XCTAssertLessThan(RouteMath.distance(gps, ChinaOffset.gps(fromMap: map)), 0.01)
+    }
+
+    func testWellInsideAndOutside() {
+        for (lat, lon) in [(23.1291, 113.2644), (22.5431, 114.0579), (24.4798, 118.0894), (22.2707, 113.5767)] {
+            let gps = p(lat, lon)
+            XCTAssertLessThan(RouteMath.distance(gps, ChinaOffset.gps(fromMap: ChinaOffset.map(fromGPS: gps))), 0.01)
+        }
+        // Hong Kong, Kowloon, Macau, Kinmen, Taipei: kilometers from the mainland, never converted.
+        for (lat, lon) in [(22.2800, 114.1588), (22.3186, 114.1796), (22.1987, 113.5439), (24.4493, 118.3767),
+                           (25.0330, 121.5654), (37.5665, 126.9780)] {
+            let point = p(lat, lon)
+            XCTAssertEqual(ChinaOffset.map(fromGPS: point), point)
+            XCTAssertEqual(ChinaOffset.gps(fromMap: point), point)
+        }
+    }
+
+    func testCountryDecides() {
+        // A map position in Hong Kong right at the border: by the outline the mainland place drawn there.
+        let futian = p(22.5300, 114.0800)
+        let map = ChinaOffset.map(fromGPS: futian)
+        XCTAssertLessThan(RouteMath.distance(ChinaOffset.gps(fromMap: map, country: nil), futian), 0.01)
+        XCTAssertLessThan(RouteMath.distance(ChinaOffset.gps(fromMap: map, country: "CN"), futian), 0.01)
+        XCTAssertLessThan(RouteMath.distance(ChinaOffset.gps(fromMap: map, country: " cn "), futian), 0.01)
+        // A place MapKit puts in Hong Kong, Macau, Taiwan or elsewhere is never converted.
+        for code in ["HK", "MO", "TW", "jp", "KP"] {
+            XCTAssertEqual(ChinaOffset.gps(fromMap: map, country: code), map, code)
+        }
+        // An empty code counts as none.
+        XCTAssertEqual(ChinaOffset.gps(fromMap: map, country: ""), ChinaOffset.gps(fromMap: map))
+        let beijing = p(39.90832, 116.57537)
+        XCTAssertEqual(ChinaOffset.gps(fromMap: beijing, country: "CN"), ChinaOffset.gps(fromMap: beijing))
+        XCTAssertEqual(ChinaOffset.gps(fromMap: p(52.52, 13.405), country: "CN"), p(52.52, 13.405))
+    }
+
     func testUnchangedOutside() {
         for point in [p(52.52, 13.405), p(22.3193, 114.1694), p(25.033, 121.5654)] {
             XCTAssertEqual(ChinaOffset.map(fromGPS: point), point)

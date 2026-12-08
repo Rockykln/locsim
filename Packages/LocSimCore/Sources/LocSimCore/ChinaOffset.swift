@@ -20,18 +20,25 @@ public enum ChinaOffset {
         return shift(p)
     }
 
-    /// The GPS position of a map position; unchanged outside mainland China. The offset has no closed
-    /// inverse; a few steps get within a millimeter.
+    /// The GPS position of a map position; unchanged outside mainland China. Decided by the GPS
+    /// position, as `map(fromGPS:)` decides, so the two undo each other also next to Hong Kong, Macau
+    /// and Kinmen, where a mainland place within a few hundred meters of the border is drawn on the
+    /// other side of it. A map position in that band beyond the border is read as such a place.
     public static func gps(fromMap p: GeoPoint) -> GeoPoint {
-        guard isInMainland(p) else { return p }
-        var gps = p
-        for _ in 0..<10 {
-            let back = shift(gps)
-            let dLat = back.latitude - p.latitude, dLon = back.longitude - p.longitude
-            gps = GeoPoint(latitude: gps.latitude - dLat, longitude: gps.longitude - dLon)
-            if abs(dLat) < 1e-9, abs(dLon) < 1e-9 { break }
+        guard nearBounds.contains(p) else { return p }
+        let gps = unshift(p)
+        return isInMainland(gps) ? gps : p
+    }
+
+    /// With the country MapKit gave for a place, which is surer than the outline at a border: only
+    /// places in mainland China ("CN") are converted, never those in Hong Kong, Macau, Taiwan or other
+    /// countries. Without a country the outline decides, as in `gps(fromMap:)`.
+    public static func gps(fromMap p: GeoPoint, country: String?) -> GeoPoint {
+        guard let code = country?.trimmingCharacters(in: .whitespaces).uppercased(), !code.isEmpty else {
+            return gps(fromMap: p)
         }
-        return gps
+        guard code == "CN", nearBounds.contains(p) else { return p }
+        return unshift(p)
     }
 
     /// Meters between a GPS position and its map position; 0 outside mainland China.
@@ -64,9 +71,23 @@ public enum ChinaOffset {
         return GeoPoint(latitude: p.latitude + dLat, longitude: p.longitude + dLon)
     }
 
+    /// The offset has no closed inverse; a few steps get within a millimeter.
+    private static func unshift(_ p: GeoPoint) -> GeoPoint {
+        var gps = p
+        for _ in 0..<10 {
+            let back = shift(gps)
+            let dLat = back.latitude - p.latitude, dLon = back.longitude - p.longitude
+            gps = GeoPoint(latitude: gps.latitude - dLat, longitude: gps.longitude - dLon)
+            if abs(dLat) < 1e-9, abs(dLon) < 1e-9 { break }
+        }
+        return gps
+    }
+
     // MARK: - Where it applies
 
     private static let bounds = Box(minLat: 17.5, maxLat: 54, minLon: 73, maxLon: 135.5)
+    /// Map positions of GPS positions in `bounds`: the offset is below 0.01 degrees.
+    private static let nearBounds = Box(minLat: 17.48, maxLat: 54.02, minLon: 72.98, maxLon: 135.52)
     private static let mainland = Outline(mainlandOutline)
     private static let others = Outline(othersOutline)
 
