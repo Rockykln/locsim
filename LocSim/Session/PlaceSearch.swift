@@ -22,6 +22,7 @@ final class PlaceSearch: NSObject, ObservableObject, MKLocalSearchCompleterDeleg
     struct Place {
         /// nil for coordinates without a name, which are shown formatted and never stored as one.
         let name: String?
+        /// A GPS position, as everywhere in LocSim; see MapOffset.
         let coordinate: CLLocationCoordinate2D
     }
 
@@ -94,7 +95,7 @@ final class PlaceSearch: NSObject, ObservableObject, MKLocalSearchCompleterDeleg
         let name = MapLink.placeName(link)
         if let c = CoordinateText.coordinate(inLink: link) {
             // As pasted coordinates: in the system chosen under Coordinates in China.
-            return Place(name: name, coordinate: MapOffset.map(fromEntered: .init(latitude: c.latitude, longitude: c.longitude)))
+            return Place(name: name, coordinate: MapOffset.gps(fromEntered: .init(latitude: c.latitude, longitude: c.longitude)))
         }
         guard let name else { throw SearchError(query: url.absoluteString) }
         let request = MKLocalSearch.Request()
@@ -150,7 +151,10 @@ final class PlaceSearch: NSObject, ObservableObject, MKLocalSearchCompleterDeleg
         guard let item = response.mapItems.first else {
             throw SearchError(query: fallbackName)
         }
-        return Place(name: item.name ?? fallbackName, coordinate: Self.coordinate(of: item))
+        // Search results are map positions; the country MapKit gives tells better than the outline
+        // whether a place next to a border is offset.
+        let coordinate = MapOffset.gps(fromMap: Self.coordinate(of: item), country: Self.country(of: item))
+        return Place(name: item.name ?? fallbackName, coordinate: coordinate)
     }
 
     private static func coordinate(of item: MKMapItem) -> CLLocationCoordinate2D {
@@ -158,6 +162,14 @@ final class PlaceSearch: NSObject, ObservableObject, MKLocalSearchCompleterDeleg
         if #available(iOS 26, *) { return item.location.coordinate }
         #endif
         return item.placemark.coordinate
+    }
+
+    /// The ISO code of the place's country or region, e.g. "CN" or "HK"; nil when MapKit gives none.
+    private static func country(of item: MKMapItem) -> String? {
+        #if compiler(>=6.2)
+        if #available(iOS 26, *) { return item.addressRepresentations?.region?.identifier }
+        #endif
+        return item.placemark.isoCountryCode
     }
 
     private func update() {

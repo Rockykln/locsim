@@ -39,10 +39,7 @@ struct DebugView: View {
                 } label: {
                     Text(verbatim: "Map offset in China")
                 }
-                .onChange(of: mapOffsetOverride) { _, _ in
-                    session.mapOffsetChanged()
-                    session.coordinateFormatChanged()
-                }
+                .onChange(of: mapOffsetOverride) { _, _ in session.mapOffsetChanged() }
             } footer: {
                 Text(verbatim: "Automatic follows the comparison of map and location fix. Offset converts positions in mainland China as if the map showed GCJ-02.")
             }

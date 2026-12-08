@@ -53,12 +53,13 @@ computer.
 - Mainland China: Apple Maps on an iPhone in China shows places 100 to 700 m from their
   GPS position (GCJ-02). LocSim finds out whether the map is offset by comparing where the
   map and the location fix put the iPhone (needs location access); until it knows, nothing
-  is converted. Places picked on the map, found in search or on a route are then sent as
-  GPS positions, and GPX files are converted both ways. *Settings > Coordinates in China*
-  (shown once the map is offset) sets whether typed, pasted and shown coordinates there are
-  GPS or Chinese map coordinates. Hong Kong, Macau and Taiwan are not offset. On an iPhone
-  in China, Apple Maps finds routes on roads only within mainland China; LocSim says so
-  when a route search to or from elsewhere fails
+  is converted. LocSim keeps every place as a GPS position and converts only at the map:
+  what it draws, and places picked on the map, found in search or on a route. GPX files and
+  favorites in iCloud carry GPS positions. *Settings > Coordinates in China* (shown once the
+  map is offset) sets whether typed, pasted and shown coordinates there, also those of
+  Shortcuts, are GPS or Chinese map coordinates. Hong Kong, Macau and Taiwan are not
+  offset. On an iPhone in China, Apple Maps finds routes on roads only within mainland
+  China; LocSim says so when a route search to or from elsewhere fails
 
 **While a location is simulated**
 

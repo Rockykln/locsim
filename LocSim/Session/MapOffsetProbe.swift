@@ -20,6 +20,8 @@ final class MapOffsetProbe: NSObject, ObservableObject, CLLocationManagerDelegat
 
     /// While true, MapScreen holds the map view.
     @Published private(set) var isRunning = false
+    /// `MapOffset.isActive`, published so the map redraws its pins, route and dot when it changes.
+    @Published private(set) var mapIsOffset = MapOffset.isActive
     private(set) var lastComparison: Comparison?
     /// Called when the mode changed.
     var changed: (() -> Void)?
@@ -74,6 +76,12 @@ final class MapOffsetProbe: NSObject, ObservableObject, CLLocationManagerDelegat
         mapView = view
     }
 
+    /// The mode or the override of the debug screen changed.
+    func mapOffsetChanged() {
+        let offset = MapOffset.isActive
+        if mapIsOffset != offset { mapIsOffset = offset }
+    }
+
     nonisolated func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
         guard let last = locations.last else { return }
         Task { @MainActor in self.fix = last }
@@ -100,7 +108,10 @@ final class MapOffsetProbe: NSObject, ObservableObject, CLLocationManagerDelegat
         var state = before
         let modeChanged = state.record(found.result, at: now)
         if state != before { MapOffset.save(state) }
-        if modeChanged { changed?() }
+        if modeChanged {
+            mapOffsetChanged()
+            changed?()
+        }
         // Confirmed in this run: done until the next one.
         if let confirmed = state.confirmed, confirmed >= startedAt { stop() }
     }

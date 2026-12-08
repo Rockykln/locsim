@@ -3,9 +3,15 @@ import Foundation
 import LocSimCore
 
 /// Apple Maps offsets positions in mainland China (GCJ-02) while the iPhone is in China; the location
-/// service takes GPS positions (WGS-84). LocSim keeps map positions as the map shows them and converts
-/// only what goes to the device. Whether the map is offset is learned by `MapOffsetProbe`; until it
-/// knows, nothing is converted, as before.
+/// service takes GPS positions (WGS-84). GPS everywhere, map positions only at the map: every position
+/// LocSim keeps or passes on is a GPS position (the pin, the simulated place, routes, favorites, recent
+/// places, the last location, GPX files, widgets, the Live Activity, Shortcuts and iCloud). Only the
+/// map works in map positions: what it draws is converted on the way in (`map(fromGPS:)`), and what it
+/// gives, a long press, its center, search results and routes from Apple Maps, is converted once on
+/// the way out (`gps(fromMap:)`). Typed, pasted and shown coordinates follow the setting Coordinates
+/// in China instead (`gps(fromEntered:)`, `entered(fromGPS:)`), whatever the map does.
+/// Whether the map is offset is learned by `MapOffsetProbe`; until it knows, nothing is converted.
+/// When it finds out, only what the map draws moves; no kept or simulated place changes.
 enum MapOffset {
     private static let lock = NSLock()
     private static var cached: MapOffsetState?
@@ -49,29 +55,34 @@ enum MapOffset {
         }
     }
 
-    /// The position the device gets for a map position.
-    static func device(_ c: CLLocationCoordinate2D) -> CLLocationCoordinate2D {
-        isActive ? ChinaOffset.gps(fromMap: c.geo).coordinate : c
-    }
-
-    /// The map position of a GPS position, e.g. from a GPX file.
+    /// Where the map draws a GPS position.
     static func map(fromGPS c: CLLocationCoordinate2D) -> CLLocationCoordinate2D {
         isActive ? ChinaOffset.map(fromGPS: c.geo).coordinate : c
     }
 
-    /// Typed or pasted coordinates, in the system chosen in Settings, as a map position.
-    static func map(fromEntered c: CLLocationCoordinate2D) -> CLLocationCoordinate2D {
+    /// The GPS position of a position the map gave, e.g. where it was pressed.
+    static func gps(fromMap c: CLLocationCoordinate2D) -> CLLocationCoordinate2D {
+        isActive ? ChinaOffset.gps(fromMap: c.geo).coordinate : c
+    }
+
+    /// The GPS position of a place MapKit found, with the country MapKit gave for it, if any.
+    static func gps(fromMap c: CLLocationCoordinate2D, country: String?) -> CLLocationCoordinate2D {
+        isActive ? ChinaOffset.gps(fromMap: c.geo, country: country).coordinate : c
+    }
+
+    /// Typed or pasted coordinates, in the system chosen in Settings, as a GPS position.
+    static func gps(fromEntered c: CLLocationCoordinate2D) -> CLLocationCoordinate2D {
         switch EnteredCoordinates.current {
-        case .gps: return map(fromGPS: c)
-        case .chineseMaps: return isActive ? c : ChinaOffset.gps(fromMap: c.geo).coordinate
+        case .gps: return c
+        case .chineseMaps: return ChinaOffset.gps(fromMap: c.geo).coordinate
         }
     }
 
-    /// A map position as LocSim shows and copies it: in the system chosen in Settings.
-    static func entered(fromMap c: CLLocationCoordinate2D) -> CLLocationCoordinate2D {
+    /// A GPS position as LocSim shows and copies it: in the system chosen in Settings.
+    static func entered(fromGPS c: CLLocationCoordinate2D) -> CLLocationCoordinate2D {
         switch EnteredCoordinates.current {
-        case .gps: return device(c)
-        case .chineseMaps: return isActive ? c : ChinaOffset.map(fromGPS: c.geo).coordinate
+        case .gps: return c
+        case .chineseMaps: return ChinaOffset.map(fromGPS: c.geo).coordinate
         }
     }
 

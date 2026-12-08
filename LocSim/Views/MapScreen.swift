@@ -53,11 +53,14 @@ struct MapScreen: View {
     @State private var searchError: String?
     @State private var shownError: AppError?
     @ObservedObject private var timeZone = TimeZoneWatch.shared
+    // Also redraws pins, route and dot when the map turns out to be offset, or not; see MapOffset.
     @ObservedObject private var mapProbe = MapOffsetProbe.shared
+    @State private var drawnLine = DrawnLine()
     @State private var showTimeZoneHelp = false
     @State private var droppedPins = 0
     @State private var feedback = 0
     @State private var resolving: String?
+    // Both in map positions, as MapKit reports them; see MapOffset.
     @State private var mapCenter: CLLocationCoordinate2D?
     @State private var visibleRegion: MKCoordinateRegion?
     @State private var locationOff = false
@@ -131,10 +134,10 @@ struct MapScreen: View {
                 }
             }
             .onAppear {
-                let start: MapCameraPosition = Demo.camera
-                    ?? .camera(MapCamera(centerCoordinate: session.target, distance: zoom))
+                let pin = MapOffset.map(fromGPS: session.target)
+                let start: MapCameraPosition = Demo.camera ?? .camera(MapCamera(centerCoordinate: pin, distance: zoom))
                 camera = start
-                mapCenter = session.target
+                mapCenter = pin
                 // Saved before names were kept, or set from a Shortcut with bare coordinates.
                 if session.targetName == nil { session.targetName = session.knownName(for: session.target) }
                 showRealPositionIfAllowed()
@@ -653,7 +656,7 @@ struct MapScreen: View {
                 if mapReady {
                     Annotation(
                         session.targetName ?? String(localized: "Dropped pin"),
-                        coordinate: session.target, anchor: MapPin.anchor
+                        coordinate: MapOffset.map(fromGPS: session.target), anchor: MapPin.anchor
                     ) {
                         MapPin(showsActiveDot: activeIsAtPin)
                             .opacity(markersHidden ? 0 : 1)
@@ -665,13 +668,14 @@ struct MapScreen: View {
                 }
                 if mapReady, let current = route.route {
                     // A long straight line follows the earth's curve; a road is drawn as it is.
-                    MapPolyline(coordinates: current.line,
+                    MapPolyline(coordinates: drawnLine.points(of: current),
                                 contourStyle: current.mode == .straight ? .geodesic : .straight)
                         .stroke(Color.blue.opacity(0.6), lineWidth: 4)
                 }
                 // Anchored at the status line's position, which changes every 3 seconds: each new anchor
                 // is a moment MapKit moves the annotation, a chance for a one-frame jump.
-                if mapReady, route.isMoving, let anchor = route.statusPosition ?? route.shownPosition {
+                if mapReady, route.isMoving, let position = route.statusPosition ?? route.shownPosition {
+                    let anchor = MapOffset.map(fromGPS: position)
                     Annotation(String(localized: "Active"), coordinate: anchor) {
                         MovingDot(route: route, proxy: proxy, anchor: anchor)
                             .opacity(markersHidden ? 0 : 1)
@@ -679,7 +683,7 @@ struct MapScreen: View {
                     }
                     .annotationTitles(.hidden)
                 } else if mapReady, let active = route.shownPosition ?? session.active, !activeIsAtPin {
-                    Annotation(String(localized: "Active"), coordinate: active) {
+                    Annotation(String(localized: "Active"), coordinate: MapOffset.map(fromGPS: active)) {
                         ActiveDot()
                             .opacity(markersHidden ? 0 : 1)
                             .accessibilityLabel("Active location")
@@ -747,7 +751,8 @@ struct MapScreen: View {
     }
 
     private func dropPinAtCenter() {
-        guard let center = mapCenter else { return }
+        guard let mapCenter else { return }
+        let center = MapOffset.gps(fromMap: mapCenter)
         cancelSearch()
         locateTask?.cancel()
         session.target = center
@@ -766,7 +771,7 @@ struct MapScreen: View {
         searchFocused = false
         cancelSearch()
         locateTask?.cancel()
-        session.target = coordinate
+        session.target = MapOffset.gps(fromMap: coordinate)
         session.targetName = nil
         droppedPins += 1
     }
@@ -1250,10 +1255,11 @@ struct MapScreen: View {
         return session.active != nil ? String(localized: "Show active location") : String(localized: "Show my location")
     }
 
-    /// Keeps the moving point in the middle, turned in the direction of travel.
+    /// Keeps the moving point, a GPS position, in the middle, turned in the direction of travel.
     private func followCamera(to point: CLLocationCoordinate2D) {
-        let target = MapCameraPosition.camera(
-            MapCamera(centerCoordinate: point, distance: cameraDistance, heading: route.heading ?? 0, pitch: 0))
+        let target = MapCameraPosition.camera(MapCamera(
+            centerCoordinate: MapOffset.map(fromGPS: point), distance: cameraDistance,
+            heading: route.heading ?? 0, pitch: 0))
         if reduceMotion {
             camera = target
         } else {
@@ -1293,9 +1299,11 @@ struct MapScreen: View {
     // Only read for its authorization status; one instance instead of a new one per state change.
     private static let locationManager = CLLocationManager()
 
-    /// Only the part of the map between the top bar and the panel counts as visible.
-    private func isVisible(_ c: CLLocationCoordinate2D) -> Bool {
+    /// Only the part of the map between the top bar and the panel counts as visible. `gps` is a GPS
+    /// position; the region is the map's.
+    private func isVisible(_ gps: CLLocationCoordinate2D) -> Bool {
         guard let r = visibleRegion, r.span.latitudeDelta > 0, mapBottom > 0 else { return false }
+        let c = MapOffset.map(fromGPS: gps)
         // Wrapped to -180...180, so a point just across the antimeridian is not half a world away.
         var dLon = (c.longitude - r.center.longitude).truncatingRemainder(dividingBy: 360)
         if dLon > 180 { dLon -= 360 } else if dLon < -180 { dLon += 360 }
@@ -1312,8 +1320,10 @@ struct MapScreen: View {
         return y > topBarBottom && y < min(panelTop, mapBottom)
     }
 
+    /// `coordinate` is a GPS position; the camera goes to where the map draws it.
     private func fly(to coordinate: CLLocationCoordinate2D, duration: Double = 1.0) {
-        let target = MapCameraPosition.camera(MapCamera(centerCoordinate: coordinate, distance: zoom))
+        let target = MapCameraPosition.camera(
+            MapCamera(centerCoordinate: MapOffset.map(fromGPS: coordinate), distance: zoom))
         flyingUntil = Date().addingTimeInterval(reduceMotion ? 0.3 : duration + 0.3)
         if reduceMotion {
             camera = target
@@ -1374,8 +1384,8 @@ struct MapScreen: View {
         timeout.cancel()
         guard !Task.isCancelled else { return }
         if let coordinate {
-            // A fix is a GPS position; on an offset map in mainland China the dot is drawn shifted.
-            fly(to: MapOffset.map(fromGPS: coordinate))
+            // A fix is a GPS position, like the places fly(to:) takes.
+            fly(to: coordinate)
         } else if reduceMotion {
             camera = .userLocation(fallback: camera)
         } else {
@@ -2038,7 +2048,7 @@ private struct MovingDot: View {
 
     private func shift() -> CGSize {
         guard let current = route.route, let point = current.path.point(at: route.traveled),
-              let here = proxy.convert(point.coordinate, to: .global),
+              let here = proxy.convert(MapOffset.map(fromGPS: point.coordinate), to: .global),
               let base = proxy.convert(anchor, to: .global) else { return last.value }
         last.value = CGSize(width: here.x - base.x, height: here.y - base.y)
         return last.value
@@ -2047,6 +2057,21 @@ private struct MovingDot: View {
 
 private final class LastShift {
     var value = CGSize.zero
+}
+
+/// The line of a route as the map draws it, converted once per route and map offset: a route can
+/// have thousands of points, and the map redraws about once a second while it moves.
+private final class DrawnLine {
+    private var key: (route: UUID, offset: Bool)?
+    private var drawn: [CLLocationCoordinate2D] = []
+
+    func points(of route: RoutePlayer.Route) -> [CLLocationCoordinate2D] {
+        let offset = MapOffset.isActive
+        if let key, key.route == route.id, key.offset == offset { return drawn }
+        key = (route.id, offset)
+        drawn = offset ? route.line.map { MapOffset.map(fromGPS: $0) } : route.line
+        return drawn
+    }
 }
 
 /// As tall as its content, at most `maxHeight`. A scroll view asked without a height reports its content's.

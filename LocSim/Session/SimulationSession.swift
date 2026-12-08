@@ -238,8 +238,6 @@ final class SimulationSession: ObservableObject {
             guard let self else { return }
             write("map offset now \(MapOffset.state.mode.rawValue)")
             mapOffsetChanged()
-            // Coordinates shown in widgets and the Live Activity may read differently now.
-            coordinateFormatChanged()
         }
         keepAlive.onFix = { [weak self] fix in
             let coordinate = fix.coordinate
@@ -832,13 +830,10 @@ final class SimulationSession: ObservableObject {
         syncActivity()
     }
 
-    /// The probe found out that the map is, or is not, offset: a place in mainland China went to the
-    /// device converted the other way, so it is sent again.
+    /// The probe found out that the map is, or is not, offset, or the debug screen chose it. Places are
+    /// kept as GPS positions, so nothing is sent again; only what the map draws moves.
     func mapOffsetChanged() {
-        guard let held, !isSimulated, state == .active, !clearing, !route.isMoving,
-              ChinaOffset.isInMainland(held.geo) else { return }
-        write("sending again for the new map offset")
-        if busy { resendAfterWork = true } else { Task { await resend() } }
+        MapOffsetProbe.shared.mapOffsetChanged()
     }
 
     /// Applies a new resend interval now instead of after the current wait.
@@ -1314,16 +1309,15 @@ final class SimulationSession: ObservableObject {
         if !link.isOpen {
             try await reopen(started)
         }
-        // Map positions in mainland China may be offset; the device takes GPS positions.
-        let gps = MapOffset.device(c)
+        // A GPS position, as the device takes it; see MapOffset.
         do {
-            try await link.set(latitude: gps.latitude, longitude: gps.longitude)
+            try await link.set(latitude: c.latitude, longitude: c.longitude)
         } catch let error where !(error is CancellationError) {
             try ensureCurrent(started)
             write("send failed: \(error.localizedDescription)")
             renewLinkIfStuck()
             try await reopen(started)
-            try await link.set(latitude: gps.latitude, longitude: gps.longitude)
+            try await link.set(latitude: c.latitude, longitude: c.longitude)
         }
         sentAt = Date()
     }
@@ -1550,8 +1544,7 @@ final class SimulationSession: ObservableObject {
         // A Set or resend in progress sends anyway.
         // A moving route sends every second anyway.
         guard let held, !isSimulated, state == .active, !busy, !clearing, !route.isMoving else { return }
-        // The fix is a GPS position, as sent.
-        let distance = fix.distance(to: MapOffset.device(held))
+        let distance = fix.distance(to: held)
         // A coarse fix that may still be at the simulated place is no reset.
         guard distance - max(0, accuracy) > KeepAlive.jump else { return }
         // A reset that keeps coming back must not turn into a send loop.

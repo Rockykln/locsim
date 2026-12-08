@@ -14,6 +14,7 @@ enum RoutePlanner {
     }
 
     /// The way from `start` to `destination`. On roads Apple Maps calculates it and receives both points.
+    /// Start, destination and the plan are GPS positions; Apple Maps takes and gives map positions.
     static func plan(
         from start: CLLocationCoordinate2D, to destination: CLLocationCoordinate2D, mode: RoutePlayer.Mode,
         unit: RouteSpeed.Unit
@@ -23,8 +24,8 @@ enum RoutePlanner {
         }
         let request = MKDirections.Request()
         // MKMapItem(location:address:) needs iOS 26.
-        request.source = MKMapItem(placemark: MKPlacemark(coordinate: start))
-        request.destination = MKMapItem(placemark: MKPlacemark(coordinate: destination))
+        request.source = MKMapItem(placemark: MKPlacemark(coordinate: MapOffset.map(fromGPS: start)))
+        request.destination = MKMapItem(placemark: MKPlacemark(coordinate: MapOffset.map(fromGPS: destination)))
         request.transportType = mode == .walking ? .walking : .automobile
         request.requestsAlternateRoutes = false
         // Road numbers mean different roads by country: an A road is a motorway in Germany, not in
@@ -34,9 +35,10 @@ enum RoutePlanner {
         guard let route = response.routes.first, route.polyline.pointCount > 0 else {
             throw MKError(.directionsNotFound)
         }
+        let toGPS = roadConversion(response)
         let steps = route.steps.map { step in
             RouteStepInfo(instruction: step.instructions, distance: step.distance,
-                          points: coordinates(of: step.polyline).map { GeoPoint($0) },
+                          points: coordinates(of: step.polyline).map { GeoPoint(toGPS($0)) },
                           byCar: step.transportType.contains(.automobile))
         }
         let facts = RouteFacts(hasHighways: route.hasHighways, expectedTravelTime: route.expectedTravelTime)
@@ -47,7 +49,7 @@ enum RoutePlanner {
         let classified = RoadClassifier.legs(steps, facts: facts, countryCode: country.code)
         var legs = classified
         if legs.allSatisfy({ $0.points.isEmpty }) {
-            legs = [RouteLeg(points: coordinates(of: route.polyline).map { GeoPoint($0) }, road: .other)]
+            legs = [RouteLeg(points: coordinates(of: route.polyline).map { GeoPoint(toGPS($0)) }, road: .other)]
         }
         // The road starts and ends near the two points, not on them; without these the location would jump.
         let made = RoutePlan.make(start: GeoPoint(start), legs: legs, end: GeoPoint(destination)) { road in
@@ -64,12 +66,23 @@ enum RoutePlanner {
             plan.debug = debugLines(route, response, steps: steps, legs: classified, country: country)
             // Far from both points would mean Apple read them in another coordinate system (China).
             let road = coordinates(of: route.polyline)
-            if let first = road.first, let last = road.last {
+            if let first = road.first.map(toGPS), let last = road.last.map(toGPS) {
                 plan.debug.append("route road ends: \(Int(first.distance(to: start))) m from start, "
                                   + "\(Int(last.distance(to: destination))) m from destination")
             }
         }
         return plan
+    }
+
+    /// Apple Maps gives the road in map positions, converted point by point where they lie. A route
+    /// that MapKit puts wholly outside mainland China, e.g. within Hong Kong, is taken as it is.
+    private static func roadConversion(
+        _ response: MKDirections.Response
+    ) -> (CLLocationCoordinate2D) -> CLLocationCoordinate2D {
+        let codes = [response.source.placemark.countryCode, response.destination.placemark.countryCode]
+            .map { $0?.trimmingCharacters(in: .whitespaces).uppercased() ?? "" }
+        guard MapOffset.isActive, codes.contains("") || codes.contains("CN") else { return { $0 } }
+        return { MapOffset.gps(fromMap: $0) }
     }
 
     /// On an iPhone in China, Apple Maps plans routes only within mainland China (seen on the Apple
