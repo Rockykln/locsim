@@ -2015,7 +2015,6 @@ private enum Metrics {
 
 private let longPressDuration = 0.3
 
-/// As tall as its content, at most `maxHeight`. A scroll view asked without a height reports its content's.
 /// The moving point of a route. MapKit places the annotation at the position the map last got,
 /// every few seconds, and does not animate it; inside it the dot moves on to where the route is
 /// now, 20 times a second, smooth enough at any speed. Both points go through the same conversion, so an error the
@@ -2048,6 +2047,7 @@ private final class LastShift {
     var value = CGSize.zero
 }
 
+/// As tall as its content, at most `maxHeight`. A scroll view asked without a height reports its content's.
 private struct CappedHeight: Layout {
     let maxHeight: CGFloat
 

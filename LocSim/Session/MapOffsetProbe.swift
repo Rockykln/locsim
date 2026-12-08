@@ -29,6 +29,8 @@ final class MapOffsetProbe: NSObject, ObservableObject, CLLocationManagerDelegat
     private weak var mapView: MKMapView?
     private var timer: Timer?
     private var startedAt = Date.distantPast
+    /// The fix of the last comparison: the timer would otherwise count a standing fix twice.
+    private var comparedFix: Date?
 
     /// Long enough for the fix of a new Set to arrive and be compared twice.
     static let duration: TimeInterval = 20
@@ -85,13 +87,14 @@ final class MapOffsetProbe: NSObject, ObservableObject, CLLocationManagerDelegat
         guard let fix, now.timeIntervalSince(fix.timestamp) < 5,
               let shown = mapView?.userLocation.location else { return }
         // The same moment: a moving iPhone would otherwise look offset.
-        guard abs(shown.timestamp.timeIntervalSince(fix.timestamp)) <= 1 else { return }
+        guard abs(shown.timestamp.timeIntervalSince(fix.timestamp)) <= 1, fix.timestamp != comparedFix else { return }
         guard let found = MapOffsetCheck.compare(fix: GeoPoint(fix.coordinate), map: GeoPoint(shown.coordinate)) else {
             // Outside mainland China nothing is to be learned, unless a Set is still on its way.
             if fix.timestamp.timeIntervalSince(startedAt) > Self.settle,
                !ChinaOffset.isInMainland(GeoPoint(fix.coordinate)) { stop() }
             return
         }
+        comparedFix = fix.timestamp
         lastComparison = Comparison(result: found.result, toFix: found.toFix, toOffset: found.toOffset, at: now)
         let before = MapOffset.state
         var state = before
