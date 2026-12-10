@@ -69,7 +69,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "GPX 文件"
+            "value" : "GPX文件"
           }
         }
       }
@@ -122,7 +122,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "用于查找此设备的 Remote Pairing 服务。"
+            "value" : "用于查找此设备的Remote Pairing服务。"
           }
         }
       }
@@ -175,7 +175,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在地图上显示你的位置。模拟位置期间，LocSim 会在后台检查 iOS 是否已将其恢复为你的真实位置，如果是，则重新设定模拟位置。"
+            "value" : "在地图上显示你的位置。模拟位置期间，LocSim会在后台检查iOS是否已将其恢复为你的真实位置，如果是，则重新设定模拟位置。"
           }
         }
       }
