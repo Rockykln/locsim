@@ -46,7 +46,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ 到达"
+            "value" : "%@到达"
           }
         }
       }
@@ -653,7 +653,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "打开 LocSim 检查位置"
+            "value" : "打开LocSim检查位置"
           }
         }
       }
@@ -700,7 +700,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "打开 LocSim 并设定此位置"
+            "value" : "打开LocSim并设定此位置"
           }
         }
       }
@@ -747,7 +747,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "打开 LocSim 并再次模拟上一个位置。"
+            "value" : "打开LocSim并再次模拟上一个位置。"
           }
         }
       }
@@ -1029,7 +1029,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "显示是否正在模拟位置。轻点收藏地点即可在 LocSim 中设定。"
+            "value" : "显示是否正在模拟位置。轻点收藏地点即可在LocSim中设定。"
           }
         }
       }
@@ -1310,7 +1310,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "自 %@ 起"
+            "value" : "自%@起"
           }
         }
       }

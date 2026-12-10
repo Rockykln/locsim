@@ -46,7 +46,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@\n\n错误 %@"
+            "value" : "%@\n\n错误%@"
           }
         }
       }
@@ -140,7 +140,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "东经 %@ 度"
+            "value" : "东经%@度"
           }
         }
       }
@@ -187,7 +187,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "北纬 %@ 度"
+            "value" : "北纬%@度"
           }
         }
       }
@@ -234,7 +234,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "南纬 %@ 度"
+            "value" : "南纬%@度"
           }
         }
       }
@@ -281,7 +281,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "西经 %@ 度"
+            "value" : "西经%@度"
           }
         }
       }
@@ -328,7 +328,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ 为空或大小异常。"
+            "value" : "“%@”为空或大小异常。"
           }
         }
       }
@@ -375,7 +375,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "缺少 %@。请选择 Restore 文件夹，或同时选择该磁盘映像的所有文件。"
+            "value" : "缺少“%@”。请选择“Restore”文件夹，或同时选择该磁盘映像的所有文件。"
           }
         }
       }
@@ -422,7 +422,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "剩余 %1$@ · %2$@"
+            "value" : "剩余%1$@ · %2$@"
           }
         }
       }
@@ -469,7 +469,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ / %2$@ · 剩余 %3$@"
+            "value" : "%1$@ / %2$@ · 剩余%3$@"
           }
         }
       }
@@ -516,7 +516,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ / %2$@ · 剩余 %3$@ · %4$@ 到达"
+            "value" : "%1$@ / %2$@ · 剩余%3$@ · %4$@到达"
           }
         }
       }
@@ -657,7 +657,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld 星（满分 5 星）"
+            "value" : "%lld星（满分5星）"
           }
         }
       }
@@ -704,7 +704,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "移动一小时后需要休息：静止 15 分钟，或恢复真实位置 5 分钟。%@ 后可再次移动。"
+            "value" : "移动一小时后需要休息：静止15分钟，或恢复真实位置5分钟。%@后可再次移动。"
           }
         }
       }
@@ -797,7 +797,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "只需用电脑和 USB 线进行一次性配置，之后 LocSim 无需电脑即可使用。"
+            "value" : "只需用电脑和USB线进行一次性配置，之后LocSim无需电脑即可使用。"
           }
         }
       }
@@ -844,7 +844,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“文件”App 的 LocSim 文件夹中仍有一个配对文件：%@。它包含此设备的密钥，并会包含在设备备份中。如果不再需要，请在那里将其删除。"
+            "value" : "“文件”App的LocSim文件夹中仍有一个配对文件：%@。它包含此设备的密钥，并会包含在设备备份中。如果不再需要，请在那里将其删除。"
           }
         }
       }
@@ -938,7 +938,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "用户在 LocSim 中收藏的地点"
+            "value" : "用户在LocSim中收藏的地点"
           }
         }
       }
@@ -985,7 +985,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "测试的 App 处于前台时，路线需要此项才能继续。"
+            "value" : "测试的App处于前台时，路线需要此项才能继续。"
           }
         }
       }
@@ -1032,7 +1032,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "路线比固定位置更耗电：LocSim 会不断发送新的位置点，地图也会随之移动。"
+            "value" : "路线比固定位置更耗电：LocSim会不断发送新的位置点，地图也会随之移动。"
           }
         }
       }
@@ -1264,7 +1264,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "约 16 MB。LocSim 会在下载前再次询问。"
+            "value" : "约16 MB。LocSim会在下载前再次询问。"
           }
         }
       }
@@ -1310,7 +1310,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "开源许可"
+            "value" : "版权声明"
           }
         }
       }
@@ -1450,7 +1450,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "将 %lld 个地点添加到个人收藏"
+            "value" : "将%lld个地点添加到个人收藏"
           }
         }
       }
@@ -1497,7 +1497,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "将 1 个地点添加到个人收藏"
+            "value" : "将1个地点添加到个人收藏"
           }
         }
       }
@@ -1591,7 +1591,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "已将 %lld 个地点添加到个人收藏。"
+            "value" : "已将%lld个地点添加到个人收藏。"
           }
         }
       }
@@ -1638,7 +1638,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "已将 1 个地点添加到个人收藏。"
+            "value" : "已将1个地点添加到个人收藏。"
           }
         }
       }
@@ -1685,7 +1685,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "根据识别出的道路调整速度，可能会有偏差。"
+            "value" : "根据识别出的道路调整速度，但识别可能有误。"
           }
         }
       }
@@ -1731,7 +1731,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "允许通过无线局域网连接"
+            "value" : "允许通过Wi-Fi连接"
           }
         }
       }
@@ -1777,7 +1777,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "请前往“设置”>“隐私与安全性”>“本地网络”，允许 LocSim 访问本地网络，然后重试。"
+            "value" : "请前往“设置”>“隐私与安全”>“本地网络”，允许LocSim访问本地网络，然后重试。"
           }
         }
       }
@@ -1870,7 +1870,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "请在“设置”中允许 LocSim 访问位置，以便显示你的位置。"
+            "value" : "请在“设置”中允许LocSim访问位置，以便显示你的位置。"
           }
         }
       }
@@ -2056,7 +2056,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "已选择其他 VPN"
+            "value" : "已选择其他VPN"
           }
         }
       }
@@ -2197,7 +2197,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "路线由 Apple 地图查找，Apple 地图会因此收到起点和终点。"
+            "value" : "路线由Apple地图查找，Apple地图会因此收到起点和终点。"
           }
         }
       }
@@ -2244,7 +2244,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在中国，Apple 地图只能查找中国大陆境内的路线。请尝试“直线”。"
+            "value" : "在中国，Apple地图只能查找中国大陆境内的路线。请尝试“直线”。"
           }
         }
       }
@@ -2385,7 +2385,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "按记录速度，%lld 倍速 · %@"
+            "value" : "按记录速度，%lld倍速 · %@"
           }
         }
       }
@@ -2432,7 +2432,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "按记录速度，2 倍速"
+            "value" : "按记录速度，2倍速"
           }
         }
       }
@@ -2479,7 +2479,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "按记录速度，4 倍速"
+            "value" : "按记录速度，4倍速"
           }
         }
       }
@@ -2573,7 +2573,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "你可以从“设置”前往 GitHub Discussions 提问或分享想法，任何语言均可。"
+            "value" : "你可以在LocSim设置中前往GitHub Discussions提问或分享想法，任何语言均可。"
           }
         }
       }
@@ -2808,7 +2808,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在 LocSim 上架 App Store 之前，我们想了解它对你来说效果如何：七个简短问题，大约两分钟。每个问题都可以不答。"
+            "value" : "在LocSim上架App Store之前，我们想了解它对你来说效果如何：七个简短问题，大约两分钟。每个问题都可以不答。"
           }
         }
       }
@@ -3043,7 +3043,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "休息结束。路线可以再次移动。"
+            "value" : "休息结束。可以继续沿路线移动。"
           }
         }
       }
@@ -3090,7 +3090,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "BuildManifest.plist 不是开发者磁盘映像的清单文件。"
+            "value" : "“BuildManifest.plist”不是开发者磁盘映像的清单文件。"
           }
         }
       }
@@ -4083,7 +4083,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "位置未能清除完成。设备可能仍在模拟 %@。"
+            "value" : "位置未能清除完成。设备可能仍在模拟%@。"
           }
         }
       }
@@ -5682,7 +5682,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "删除 DDI 文件"
+            "value" : "删除DDI文件"
           }
         }
       }
@@ -5728,7 +5728,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "要删除 DDI 文件吗？"
+            "value" : "要删除DDI文件吗？"
           }
         }
       }
@@ -5775,7 +5775,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "90 天内删除"
+            "value" : "90天内删除"
           }
         }
       }
@@ -6240,7 +6240,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "来自 Mac 的磁盘映像"
+            "value" : "来自Mac的磁盘映像"
           }
         }
       }
@@ -6473,7 +6473,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "下载 DDI 文件"
+            "value" : "下载DDI文件"
           }
         }
       }
@@ -6659,7 +6659,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在地图中心放置标记"
+            "value" : "在地图中心放置大头针"
           }
         }
       }
@@ -6706,7 +6706,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "标记的位置"
+            "value" : "已放置的大头针"
           }
         }
       }
@@ -6800,7 +6800,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "每条回答最迟 90 天后删除，LocSim 上架 App Store 时全部删除。你的 IP 地址不会与回答一起存储。"
+            "value" : "每条回答最迟90天后删除，LocSim上架App Store时全部删除。你的IP地址不会与回答一起存储。"
           }
         }
       }
@@ -6893,7 +6893,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "开启开发者模式"
+            "value" : "启用开发者模式"
           }
         }
       }
@@ -7079,7 +7079,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "请输入 %lld 到 %@ 之间的速度。"
+            "value" : "请输入%lld到%@之间的速度。"
           }
         }
       }
@@ -7125,7 +7125,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "无需任何配置，即可体验地图、搜索和个人收藏。此 iPhone 的位置不会改变。"
+            "value" : "无需任何配置，即可体验地图、搜索和个人收藏。此iPhone的位置不会改变。"
           }
         }
       }
@@ -7640,7 +7640,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "例如 48.8566, 2.3522"
+            "value" : "例如：48.8566, 2.3522"
           }
         }
       }
@@ -7686,7 +7686,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "请释放此 iPhone 上的存储空间，然后重试。"
+            "value" : "请释放此iPhone上的存储空间，然后重试。"
           }
         }
       }
@@ -8014,7 +8014,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "GPX 文件"
+            "value" : "GPX文件"
           }
         }
       }
@@ -8061,7 +8061,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "GPX 文件"
+            "value" : "GPX文件"
           }
         }
       }
@@ -8154,7 +8154,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "很难，但完成了"
+            "value" : "很难，但最终完成了"
           }
         }
       }
@@ -8248,7 +8248,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "帮助完善 LocSim"
+            "value" : "帮助完善LocSim"
           }
         }
       }
@@ -8342,7 +8342,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "帮助将 LocSim 翻译成你的语言。只需懂母语和英语，无需技术知识。"
+            "value" : "帮助将LocSim翻译成你的语言。只需懂母语和英语，无需技术知识。"
           }
         }
       }
@@ -8716,7 +8716,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iCloud 同步"
+            "value" : "iCloud同步"
           }
         }
       }
@@ -8762,7 +8762,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "如果“设置”中的 LocSim 没有“语言”选项，请先在“通用”>“语言与地区”中添加另一种语言。"
+            "value" : "如果“设置”中的LocSim没有“语言”选项，请先在“通用”>“语言与地区”中添加另一种语言。"
           }
         }
       }
@@ -8809,7 +8809,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "如果已连接 StosVPN 或 LocalDevVPN，LocSim 会直接使用它并保持开启，而不再为自己的 VPN 将其关闭。"
+            "value" : "如果已连接StosVPN或LocalDevVPN，LocSim会直接使用它并保持连接，而不再为自己的VPN将其关闭。"
           }
         }
       }
@@ -8903,7 +8903,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "导入 GPX 文件"
+            "value" : "导入GPX文件"
           }
         }
       }
@@ -9089,7 +9089,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "导入于 %@"
+            "value" : "导入于%@"
           }
         }
       }
@@ -9275,7 +9275,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "导入的磁盘映像安装失败。安装需要互联网连接；如果仍然失败，请在 LocSim 设置中将其移除，以改用下载的磁盘映像。"
+            "value" : "导入的磁盘映像安装失败。安装需要互联网连接；如果仍然失败，请在LocSim设置中将其移除，以改用下载的磁盘映像。"
           }
         }
       }
@@ -9322,7 +9322,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "除了下载，LocSim 也可以使用装有 Xcode 的 Mac 上的开发者磁盘映像：在“设置”中通过“导入磁盘映像…”选择即可（未下载磁盘映像时才会显示）。"
+            "value" : "除了下载，LocSim也可以使用装有Xcode的Mac上的开发者磁盘映像：在LocSim设置中通过“导入磁盘映像…”选择即可（未下载磁盘映像时才会显示）。"
           }
         }
       }
@@ -9368,7 +9368,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS 未提供该磁盘映像。LocSim 可以从 GitHub 下载，约 16 MB。"
+            "value" : "iOS未提供该磁盘映像。LocSim可以从GitHub下载它（约16 MB）。"
           }
         }
       }
@@ -9415,7 +9415,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iPad 布局"
+            "value" : "iPad布局"
           }
         }
       }
@@ -9554,7 +9554,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "请连接无线局域网。如果仍然失败，请在“访达”中启用“连接无线局域网时显示此 iPhone”，在 Windows 上则在“Apple 设备”App 中启用。另外，请前往“设置”>“隐私与安全性”>“本地网络”，允许 LocSim 访问本地网络。"
+            "value" : "请连接无线局域网。如果仍然失败，请在“访达”中勾选“接入Wi-Fi时显示此iPhone”，在Windows上则在“Apple设备”App中勾选。另外，请前往“设置”>“隐私与安全”>“本地网络”，允许LocSim访问本地网络。"
           }
         }
       }
@@ -10249,7 +10249,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "位置服务不可用"
+            "value" : "位置模拟服务不可用"
           }
         }
       }
@@ -10388,7 +10388,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "LocSim 会添加一个 VPN 配置以连接此 iPhone，iOS 会请求你允许。iOS 也可能请求位置访问权限，以便 LocSim 在后台时模拟位置保持不变。如果已选择其他 VPN，iOS 会将其关闭；之后请在“设置”中重新选择。"
+            "value" : "LocSim会添加一个VPN配置以连接此iPhone，iOS会请求你允许。iOS也可能请求位置访问权限，以便LocSim在后台时模拟位置保持不变。如果已选择其他VPN，iOS会将其关闭；之后请在“设置”中重新选择。"
           }
         }
       }
@@ -10435,7 +10435,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "LocSim 在后台无法连接此 iPhone，因此已恢复真实位置。请打开 LocSim 重新设定。"
+            "value" : "LocSim在后台无法连接此iPhone，因此已恢复真实位置。请打开LocSim重新设定位置。"
           }
         }
       }
@@ -10481,7 +10481,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "LocSim 无法启动与此 iPhone 的连接。请在 iOS 询问时允许 VPN 配置，然后重试。"
+            "value" : "LocSim无法启动与此iPhone的连接。请在iOS询问时允许VPN配置，然后重试。"
           }
         }
       }
@@ -10527,7 +10527,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "LocSim 尚未完成配置。请打开 LocSim 并按配置步骤操作。"
+            "value" : "LocSim尚未完成配置。请打开LocSim并按配置步骤操作。"
           }
         }
       }
@@ -10574,7 +10574,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "LocSim 现已支持简体中文。它会使用 iPhone 的语言，或在“设置”App 中为 LocSim 选择的语言。"
+            "value" : "LocSim现已支持简体中文。它会使用iPhone的语言，或在“设置”App中为LocSim选择的语言。"
           }
         }
       }
@@ -10621,7 +10621,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "LocSim 需要你先回答一个问题。请打开 LocSim 并回答其中的问题，之后它会设定位置。（%@）"
+            "value" : "LocSim需要你先回答一个问题。请打开LocSim并回答其中的问题，之后它会设定位置。（%@）"
           }
         }
       }
@@ -10668,7 +10668,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "LocSim 正在模拟 %@。"
+            "value" : "LocSim正在模拟%@。"
           }
         }
       }
@@ -10715,7 +10715,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "模拟位置在后台结束时，以及路线休息后可以再次移动时，LocSim 会通知你。"
+            "value" : "模拟位置在后台结束时，以及路线休息后可以再次移动时，LocSim会通知你。"
           }
         }
       }
@@ -10762,7 +10762,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "之后 LocSim 将重新使用从 GitHub 下载的磁盘映像。"
+            "value" : "之后LocSim将重新使用从GitHub下载的磁盘映像。"
           }
         }
       }
@@ -10809,7 +10809,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "LocSim 会使用导入的磁盘映像，而不是下载。iOS 会在安装时检查其签名。"
+            "value" : "LocSim会使用导入的磁盘映像，而不是下载。iOS会在安装时检查其签名。"
           }
         }
       }
@@ -10855,7 +10855,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "LocSim 的本地连接基于 StosVPN。"
+            "value" : "LocSim的本地连接基于StosVPN。"
           }
         }
       }
@@ -10901,7 +10901,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "位置生效期间，LocSim 的本地连接会取代它。之后请在“设置”中重新选择你的 VPN。"
+            "value" : "位置生效期间，LocSim的本地连接会取代它。之后请在“设置”中重新选择你的VPN。"
           }
         }
       }
@@ -10947,7 +10947,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "位置生效期间，LocSim 的本地连接会取代它。请在地图上轻点“设定位置”，然后轻点“继续”，之后在“设置”中重新选择你的 VPN。"
+            "value" : "位置生效期间，LocSim的本地连接会取代它。请在地图上轻点“设定位置”，然后轻点“继续”，之后在“设置”中重新选择你的VPN。"
           }
         }
       }
@@ -11226,7 +11226,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "中国大陆的地图显示的地点与其 GPS 位置相差 100 到 700 米。此设置决定输入、粘贴和显示的坐标使用两者中的哪一种。在地图上选取或通过搜索找到的地点会自动转换。"
+            "value" : "中国大陆的地图显示的地点与其GPS位置相差100到700米。此设置决定输入、粘贴和显示的坐标使用两者中的哪一种。在地图上选取或通过搜索找到的地点会自动转换。"
           }
         }
       }
@@ -11507,7 +11507,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "将模拟位置分小步移动到标记处。"
+            "value" : "将模拟位置分小步移动到大头针处。"
           }
         }
       }
@@ -11601,7 +11601,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "正从 %@ 出发"
+            "value" : "正从%@出发"
           }
         }
       }
@@ -11648,7 +11648,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "正前往 %@"
+            "value" : "正前往%@"
           }
         }
       }
@@ -11788,7 +11788,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "需要帮助？可以在 GitHub Discussions 中提问，任何语言均可。"
+            "value" : "需要帮助？可以在GitHub Discussions中提问，任何语言均可。"
           }
         }
       }
@@ -11834,7 +11834,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在 iOS 未提供时需要。约 16 MB，来自 GitHub，可以提前在此下载。"
+            "value" : "在iOS未提供时需要。约16 MB，来自GitHub，可以提前在此下载。"
           }
         }
       }
@@ -12112,7 +12112,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "不含姓名、电子邮件地址、位置或设备标识符。随附发送的有 App 版本、iPhone 机型、iOS 版本、语言，以及仅为本问卷生成的随机数。请勿在自由文本中填写个人信息。"
+            "value" : "不含姓名、电子邮件地址、位置或设备标识符。随附发送的有App版本、iPhone机型、iOS版本、语言，以及仅为本问卷生成的随机数。请勿在自由文本中填写个人信息。"
           }
         }
       }
@@ -12484,7 +12484,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "以后再说"
+            "value" : "以后"
           }
         }
       }
@@ -12672,7 +12672,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在你于最后一题后轻点“发送”之前，不会发送任何内容。发送即表示你同意按此处及隐私政策所述处理你的回答。你可以随时撤回同意。"
+            "value" : "只有在最后一题后轻点“发送”，才会发送内容。发送即表示你同意按此处及隐私政策所述处理你的回答。你可以随时撤回同意。"
           }
         }
       }
@@ -12905,7 +12905,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "请在电脑上的“访达”或“Apple 设备”App 中开启“连接无线局域网时显示此 iPhone”。"
+            "value" : "请在电脑上的“访达”或“Apple设备”App中勾选“接入Wi-Fi时显示此iPhone”。"
           }
         }
       }
@@ -12952,7 +12952,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "一次性付费，超过 %@"
+            "value" : "一次性付费，超过%@"
           }
         }
       }
@@ -12999,7 +12999,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "一次性付费，最多 %@"
+            "value" : "一次性付费，最多%@"
           }
         }
       }
@@ -13046,7 +13046,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "共 %2$lld 个地点，只有 %1$lld 个能放入个人收藏。"
+            "value" : "共%2$lld个地点，只有%1$lld个能放入个人收藏。"
           }
         }
       }
@@ -13093,7 +13093,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "只接受免费"
+            "value" : "只有免费才会用"
           }
         }
       }
@@ -13140,7 +13140,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "你可以从“文件”App、隔空投送或个人收藏中的“导入 GPX 文件”打开 GPX 文件，并将其中的地点添加到个人收藏。“导出个人收藏”可将你的个人收藏共享为 GPX 文件。"
+            "value" : "你可以从“文件”App、隔空投送或个人收藏中的“导入GPX文件”打开GPX文件，并将其中的地点添加到个人收藏。“导出个人收藏”可将你的个人收藏共享为GPX文件。"
           }
         }
       }
@@ -13186,7 +13186,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "打开设置"
+            "value" : "打开“设置”"
           }
         }
       }
@@ -13278,7 +13278,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "打开 LocSim，并根据坐标或包含坐标的地图链接模拟位置。"
+            "value" : "打开LocSim，并根据坐标或包含坐标的地图链接模拟位置。"
           }
         }
       }
@@ -13325,7 +13325,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "打开 LocSim 并再次模拟上一个位置。"
+            "value" : "打开LocSim并再次模拟上一个位置。"
           }
         }
       }
@@ -13371,7 +13371,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "打开 LocSim 并模拟已存储的收藏地点。"
+            "value" : "打开LocSim并模拟已保存的收藏地点。"
           }
         }
       }
@@ -13418,7 +13418,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "打开 LocSim，按名称或地址查找地点并模拟其位置。也支持坐标和地图链接。"
+            "value" : "打开LocSim，按名称或地址查找地点并模拟其位置。也支持坐标和地图链接。"
           }
         }
       }
@@ -13465,7 +13465,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "或者在装有 Xcode 的 Mac 上，从 /Library/Developer/DeveloperDiskImages/iOS_DDI 导入 Restore 文件夹。"
+            "value" : "或者在装有Xcode的Mac上，从“/Library/Developer/DeveloperDiskImages/iOS_DDI”导入“Restore”文件夹。"
           }
         }
       }
@@ -13696,7 +13696,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“文件”App 的 LocSim 文件夹中仍有配对文件：%@。它们包含此设备的密钥，并会包含在设备备份中。如果不再需要，请在那里将其删除。"
+            "value" : "“文件”App的LocSim文件夹中仍有配对文件：%@。它们包含此设备的密钥，并会包含在设备备份中。如果不再需要，请在那里将其删除。"
           }
         }
       }
@@ -13975,7 +13975,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "已在地图中心放置标记：%@"
+            "value" : "已在地图中心放置大头针：%@"
           }
         }
       }
@@ -14022,7 +14022,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "标记：%@"
+            "value" : "大头针：%@"
           }
         }
       }
@@ -14210,7 +14210,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "播放 GPX 文件中的轨迹或路线，可按记录速度、2 倍速、4 倍速或你选择的速度播放。"
+            "value" : "播放GPX文件中的轨迹或路线，可按记录速度、2倍速、4倍速或你选择的速度播放。"
           }
         }
       }
@@ -14351,7 +14351,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "正在播放 %@"
+            "value" : "正在播放%@"
           }
         }
       }
@@ -14398,7 +14398,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "播放时会先设定轨迹的起点，然后沿轨迹移动。"
+            "value" : "播放时会先将位置设定到轨迹起点，然后沿轨迹移动。"
           }
         }
       }
@@ -14584,7 +14584,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "端口 %lld"
+            "value" : "端口%lld"
           }
         }
       }
@@ -14630,7 +14630,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "端口必须是 1 到 65535 之间的数字。留空则自动查找。"
+            "value" : "端口必须是1到65535之间的数字。留空则自动查找。"
           }
         }
       }
@@ -14723,7 +14723,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "预览：此 iPhone 的位置不会改变。"
+            "value" : "预览：此iPhone的位置不会改变。"
           }
         }
       }
@@ -14863,7 +14863,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "第 %lld 题，共 %lld 题"
+            "value" : "第%lld题，共%lld题"
           }
         }
       }
@@ -14956,7 +14956,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "请在 App 切换器中退出 LocSim，以恢复真实位置。"
+            "value" : "请在App切换器中退出LocSim，以恢复真实位置。"
           }
         }
       }
@@ -16086,7 +16086,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "返回 LocSim 正在模拟的地点，包括其名称和坐标。如果没有模拟位置，则会失败。"
+            "value" : "返回LocSim正在模拟的地点，包括其名称和坐标。如果没有模拟位置，则会失败。"
           }
         }
       }
@@ -16133,7 +16133,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "LocSim 正在模拟位置时返回“是”，否则返回“否”。"
+            "value" : "LocSim正在模拟位置时返回“是”，否则返回“否”。"
           }
         }
       }
@@ -16368,7 +16368,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "路线已暂停休息。%@ 后可再次移动。"
+            "value" : "路线已暂停休息。%@后可再次移动。"
           }
         }
       }
@@ -16556,7 +16556,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "路线最长为 %@。"
+            "value" : "路线最长为%@。"
           }
         }
       }
@@ -16603,7 +16603,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "路线可以再次移动。打开 LocSim 以继续。"
+            "value" : "可以继续沿路线移动。打开LocSim以继续。"
           }
         }
       }
@@ -16743,7 +16743,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "请在 Mac、Windows 或 Linux 电脑上运行配置指南中的脚本。"
+            "value" : "请在Mac、Windows或Linux电脑上运行配置指南中的脚本。"
           }
         }
       }
@@ -16789,7 +16789,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "请运行配置脚本，或在 LocSim 设置的“配对”中导入配对文件。"
+            "value" : "请运行配置脚本，或在LocSim设置的“配对”中导入配对文件。"
           }
         }
       }
@@ -16835,7 +16835,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rust 库"
+            "value" : "Rust库"
           }
         }
       }
@@ -16881,7 +16881,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "idevice 中的 Rust 库"
+            "value" : "idevice中的Rust库"
           }
         }
       }
@@ -16974,7 +16974,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "存储"
+            "value" : "保存"
           }
         }
       }
@@ -17021,7 +17021,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "用坐标旁边的星形按钮存储地点，或导入 GPX 文件。"
+            "value" : "用坐标旁边的星形按钮保存地点，或导入GPX文件。"
           }
         }
       }
@@ -17627,7 +17627,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "将位置设为 ${coordinates}"
+            "value" : "将位置设为${coordinates}"
           }
         }
       }
@@ -17674,7 +17674,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "将位置设为 ${favorite}"
+            "value" : "将位置设为${favorite}"
           }
         }
       }
@@ -17721,7 +17721,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "将位置设为 ${place}"
+            "value" : "将位置设为${place}"
           }
         }
       }
@@ -18000,7 +18000,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“设置”>“隐私与安全性”>“开发者模式”。如果没有这个开关，配置指南会说明如何让它显示出来。"
+            "value" : "“设置”>“隐私与安全”>“开发者模式”。如果没有这个开关，配置指南会说明如何让它显示出来。"
           }
         }
       }
@@ -18139,7 +18139,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "不支持 Google 地图短链接。请打开链接，然后从浏览器拷贝完整地址。"
+            "value" : "不支持Google地图短链接。请打开链接，然后从浏览器拷贝完整地址。"
           }
         }
       }
@@ -18324,7 +18324,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "显示标记"
+            "value" : "显示大头针"
           }
         }
       }
@@ -18605,7 +18605,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "社交或交友 App"
+            "value" : "社交或交友App"
           }
         }
       }
@@ -18886,7 +18886,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "第 %lld 步"
+            "value" : "第%lld步"
           }
         }
       }
@@ -18932,7 +18932,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "第 %lld 步，已完成"
+            "value" : "第%lld步，已完成"
           }
         }
       }
@@ -19026,7 +19026,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "StosVPN 和 LocalDevVPN"
+            "value" : "StosVPN和LocalDevVPN"
           }
         }
       }
@@ -19400,7 +19400,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "测试 App 或网站"
+            "value" : "测试App或网站"
           }
         }
       }
@@ -19586,7 +19586,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "与设备的连接已关闭。请检查无线局域网。位置生效期间，LocSim 会自动重新连接。"
+            "value" : "与设备的连接已关闭。请检查无线局域网。位置生效期间，LocSim会自动重新连接。"
           }
         }
       }
@@ -19725,7 +19725,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "设备未接受配对文件。请检查 LocSim 设置中的主机名是否与配置脚本使用的主机名一致，或创建新的配对文件，例如在清除受信任的电脑后。"
+            "value" : "设备未接受配对文件。请检查LocSim设置中的主机名是否与配置脚本使用的主机名一致，或创建新的配对文件，例如在清除受信任的电脑后。"
           }
         }
       }
@@ -19818,7 +19818,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "设备未提供位置模拟。请在 LocSim 设置的“开发者磁盘映像”中开启“自动装载”，或重启设备。"
+            "value" : "设备未提供位置模拟。请在LocSim设置的“开发者磁盘映像”中打开“自动装载”，或重启设备。"
           }
         }
       }
@@ -19864,7 +19864,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "无法读取磁盘映像的状态。请检查开发者模式是否已开启。"
+            "value" : "无法读取磁盘映像的状态。请检查开发者模式是否已打开。"
           }
         }
       }
@@ -20004,7 +20004,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "该文件包含超过 50,000 个点。"
+            "value" : "该文件包含超过50,000个点。"
           }
         }
       }
@@ -20098,7 +20098,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "该文件大于 10 MB。"
+            "value" : "该文件大于10 MB。"
           }
         }
       }
@@ -20145,7 +20145,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "你选取的文件仍保留在原位置。它包含此设备的密钥；如果它位于 iCloud 云盘或其他共享位置，请将其删除。"
+            "value" : "你选取的文件仍保留在原位置。它包含此设备的密钥；如果它位于iCloud云盘或其他共享位置，请将其删除。"
           }
         }
       }
@@ -20238,7 +20238,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此 iPhone 的位置不会改变。"
+            "value" : "此iPhone的位置不会改变。"
           }
         }
       }
@@ -20469,7 +20469,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此 iPhone 上的最近位置将被删除。"
+            "value" : "此iPhone上的所有最近位置都将被删除。"
           }
         }
       }
@@ -20515,7 +20515,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "配置脚本会将其拷贝到 LocSim 中。也可以通过隔空投送或“访达”拷贝，然后在此导入。"
+            "value" : "配置脚本会将其拷贝到LocSim中。也可以通过隔空投送或“访达”拷贝，然后在此导入。"
           }
         }
       }
@@ -20609,7 +20609,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "时区已随模拟地点更改为 %@。轻点查看详细信息。"
+            "value" : "时区已随模拟地点更改为%@。轻点查看详细信息。"
           }
         }
       }
@@ -20656,7 +20656,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "时区会随模拟地点变化，当前为 %@。要保留真实时区，请关闭“设置”>“隐私与安全性”>“定位服务”>“系统服务”>“设定时区”。"
+            "value" : "时区会随模拟地点变化，当前为%@。要保留真实时区，请关闭“设置”>“隐私与安全”>“定位服务”>“系统服务”>“设定时区”。"
           }
         }
       }
@@ -20750,7 +20750,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此磁盘映像不适用于此 iOS 版本。请使用最新版 Xcode 中的磁盘映像。"
+            "value" : "此磁盘映像不适用于此iOS版本。请使用最新版Xcode中的磁盘映像。"
           }
         }
       }
@@ -20797,7 +20797,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此 GPX 文件不包含地点、路线或轨迹。"
+            "value" : "此GPX文件不包含地点、路线或轨迹。"
           }
         }
       }
@@ -20844,7 +20844,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此 iPhone"
+            "value" : "此iPhone"
           }
         }
       }
@@ -20891,7 +20891,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此 iPhone 已发送过回答。谢谢！"
+            "value" : "此iPhone已发送过回答。谢谢！"
           }
         }
       }
@@ -20937,7 +20937,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "这是 Lockdown 配对文件。LocSim 需要配置脚本生成的 RPPairing 文件。"
+            "value" : "这是Lockdown配对文件。LocSim需要配置脚本生成的RPPairing文件。"
           }
         }
       }
@@ -20984,7 +20984,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "这不是 GPX 文件。"
+            "value" : "这不是GPX文件。"
           }
         }
       }
@@ -21125,7 +21125,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "要继续，请在“设置”中允许 LocSim 访问位置。"
+            "value" : "要继续，请在“设置”中允许LocSim访问位置。"
           }
         }
       }
@@ -21172,7 +21172,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "要继续，请在“设置”中开启“在后台保持位置”。"
+            "value" : "要继续，请在LocSim设置中打开“在后台保持位置”。"
           }
         }
       }
@@ -21313,7 +21313,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "轨迹 %lld"
+            "value" : "轨迹%lld"
           }
         }
       }
@@ -21407,7 +21407,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "轨迹最长为 %@。"
+            "value" : "轨迹最长为%@。"
           }
         }
       }
@@ -21454,7 +21454,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "轨迹最多可移动 %@。请选择更快的速度。"
+            "value" : "轨迹的移动时间最长为%@。请选择更快的速度。"
           }
         }
       }
@@ -21594,7 +21594,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "请在“设置”>“隐私与安全性”>“开发者模式”中开启，等待设备重启后再试。"
+            "value" : "请在“设置”>“隐私与安全”>“开发者模式”中将其打开，等待设备重启后再试。"
           }
         }
       }
@@ -22152,7 +22152,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "欢迎使用 LocSim"
+            "value" : "欢迎使用LocSim"
           }
         }
       }
@@ -22246,7 +22246,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "你用 LocSim 做什么？"
+            "value" : "你用LocSim做什么？"
           }
         }
       }
@@ -22293,7 +22293,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "你还用 LocSim 做什么？"
+            "value" : "你还用LocSim做什么？"
           }
         }
       }
@@ -22528,7 +22528,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "LocSim 新功能"
+            "value" : "LocSim新功能"
           }
         }
       }
@@ -22574,7 +22574,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "首次设定位置时，iOS 会询问是否添加 VPN 配置。LocSim 仅用它来连接此 iPhone，不会有任何流量经由它离开设备。如果已选择其他 VPN，iOS 会将其关闭。iOS 也可能请求位置访问权限，以便 LocSim 在后台时模拟位置保持不变。"
+            "value" : "首次设定位置时，iOS会询问是否添加VPN配置。LocSim仅用它来连接此iPhone，不会有任何流量经由它离开设备。如果已选择其他VPN，iOS会将其关闭。iOS也可能请求位置访问权限，以便LocSim在后台时模拟位置保持不变。"
           }
         }
       }
@@ -22715,7 +22715,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "设定位置后，放置一个标记并轻点“移动到此处”。位置会沿直线或沿道路移动到那里，可选驾车或步行。"
+            "value" : "设定位置后，放置一个大头针并轻点“移动到此处”。位置会沿直线或沿道路移动到那里，可选驾车或步行。"
           }
         }
       }
@@ -22855,7 +22855,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "你愿意在 App Store 为 LocSim 付费吗？"
+            "value" : "你愿意在App Store为LocSim付费吗？"
           }
         }
       }
@@ -22948,7 +22948,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "你也可以稍后在“设置”中参与，截止日期为 %@。"
+            "value" : "你也可以稍后在LocSim设置中参与，截止日期为%@。"
           }
         }
       }
@@ -23041,7 +23041,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "只有在你轻点“发送”后，你的回答才会连同 App 版本、iPhone 机型、iOS 版本、语言和仅为本问卷生成的随机数一起发送。"
+            "value" : "只有在你轻点“发送”后，你的回答才会连同App版本、iPhone机型、iOS版本、语言和仅为本问卷生成的随机数一起发送。"
           }
         }
       }
@@ -23088,7 +23088,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "你的回答已发送，将帮助我们为 App Store 完善 LocSim。"
+            "value" : "你的回答已发送，将帮助我们为App Store完善LocSim。"
           }
         }
       }
@@ -23228,7 +23228,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“问题与想法”会打开 GitHub Discussions。"
+            "value" : "“问题与想法”会打开GitHub Discussions。"
           }
         }
       }

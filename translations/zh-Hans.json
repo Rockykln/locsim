@@ -5,7 +5,7 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "%@\n\nError %@",
       "comment": "Alert message: error message, then the error code",
-      "translation": "%@\n\n错误 %@"
+      "translation": "%@\n\n错误%@"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -17,55 +17,55 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "%@ degrees east",
       "comment": "VoiceOver reading of a longitude",
-      "translation": "东经 %@ 度"
+      "translation": "东经%@度"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "%@ degrees north",
       "comment": "VoiceOver reading of a latitude",
-      "translation": "北纬 %@ 度"
+      "translation": "北纬%@度"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "%@ degrees south",
       "comment": "VoiceOver reading of a latitude",
-      "translation": "南纬 %@ 度"
+      "translation": "南纬%@度"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "%@ degrees west",
       "comment": "VoiceOver reading of a longitude",
-      "translation": "西经 %@ 度"
+      "translation": "西经%@度"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "%@ is empty or has an unexpected size.",
       "comment": "%@ is a file name, e.g. Image.dmg",
-      "translation": "%@ 为空或大小异常。"
+      "translation": "“%@”为空或大小异常。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "%@ is missing. Select the Restore folder, or all files of the disk image together.",
       "comment": "%@ is a file name, e.g. Image.dmg",
-      "translation": "缺少 %@。请选择 Restore 文件夹，或同时选择该磁盘映像的所有文件。"
+      "translation": "缺少“%@”。请选择“Restore”文件夹，或同时选择该磁盘映像的所有文件。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "%@ left · %@",
       "comment": "Live Activity during a route: distance left and speed, e.g. 12.3 km left · 80 km/h",
-      "translation": "剩余 %1$@ · %2$@"
+      "translation": "剩余%1$@ · %2$@"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "%@ of %@ · %@ left",
       "comment": "Route progress, e.g. 1.2 km of 3.4 km · 4 min left",
-      "translation": "%1$@ / %2$@ · 剩余 %3$@"
+      "translation": "%1$@ / %2$@ · 剩余%3$@"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "%@ of %@ · %@ left · arrival %@",
       "comment": "Route progress while moving, e.g. 1.2 km of 3.4 km · 4 min left · arrival 14:32",
-      "translation": "%1$@ / %2$@ · 剩余 %3$@ · %4$@ 到达"
+      "translation": "%1$@ / %2$@ · 剩余%3$@ · %4$@到达"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -83,13 +83,13 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "%lld of 5 stars",
       "comment": "Survey, VoiceOver: the rating of a feature, e.g. 4 of 5 stars",
-      "translation": "%lld 星（满分 5 星）"
+      "translation": "%lld星（满分5星）"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "A break is needed after an hour of movement: 15 minutes standing still or 5 minutes on the real location. Possible again in %@.",
       "comment": "Routes: after an hour of movement the location has to rest; the time left until it may move again",
-      "translation": "移动一小时后需要休息：静止 15 分钟，或恢复真实位置 5 分钟。%@ 后可再次移动。"
+      "translation": "移动一小时后需要休息：静止15分钟，或恢复真实位置5分钟。%@后可再次移动。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -100,13 +100,13 @@
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "A one-time setup with a computer and a USB cable. After that, LocSim works without a computer.",
-      "translation": "只需用电脑和 USB 线进行一次性配置，之后 LocSim 无需电脑即可使用。"
+      "translation": "只需用电脑和USB线进行一次性配置，之后LocSim无需电脑即可使用。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "A pairing file is still in LocSim's folder in Files: %@. It contains a key for this device and is part of device backups. Delete it there if you no longer need it.",
       "comment": "Settings, Pairing footer; the file names follow",
-      "translation": "“文件”App 的 LocSim 文件夹中仍有一个配对文件：%@。它包含此设备的密钥，并会包含在设备备份中。如果不再需要，请在那里将其删除。"
+      "translation": "“文件”App的LocSim文件夹中仍有一个配对文件：%@。它包含此设备的密钥，并会包含在设备备份中。如果不再需要，请在那里将其删除。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -118,19 +118,19 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "A place the person saved as a favorite in LocSim",
       "comment": "App Intent parameter description",
-      "translation": "用户在 LocSim 中收藏的地点"
+      "translation": "用户在LocSim中收藏的地点"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "A route needs this to go on while the app you test is in front.",
       "comment": "Route sheet footer below Keep Location in Background",
-      "translation": "测试的 App 处于前台时，路线需要此项才能继续。"
+      "translation": "测试的App处于前台时，路线需要此项才能继续。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "A route uses more battery than a location that stays in place: LocSim keeps sending new points, and the map follows along.",
       "comment": "Route sheet: battery note before starting a route",
-      "translation": "路线比固定位置更耗电：LocSim 会不断发送新的位置点，地图也会随之移动。"
+      "translation": "路线比固定位置更耗电：LocSim会不断发送新的位置点，地图也会随之移动。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -157,12 +157,12 @@
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "About 16 MB. LocSim asks again before it downloads them.",
-      "translation": "约 16 MB。LocSim 会在下载前再次询问。"
+      "translation": "约16 MB。LocSim会在下载前再次询问。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Acknowledgements",
-      "translation": "开源许可"
+      "translation": "版权声明"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -179,13 +179,13 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Add %lld Places to Favorites",
       "comment": "GPX import: button, several places chosen, e.g. Add 12 Places to Favorites",
-      "translation": "将 %lld 个地点添加到个人收藏"
+      "translation": "将%lld个地点添加到个人收藏"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Add 1 Place to Favorites",
       "comment": "GPX import: button, one place chosen",
-      "translation": "将 1 个地点添加到个人收藏"
+      "translation": "将1个地点添加到个人收藏"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -197,29 +197,29 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Added %lld places to Favorites.",
       "comment": "GPX import: after adding, also read by VoiceOver, e.g. Added 12 places to Favorites.",
-      "translation": "已将 %lld 个地点添加到个人收藏。"
+      "translation": "已将%lld个地点添加到个人收藏。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Added 1 place to Favorites.",
       "comment": "GPX import: after adding, also read by VoiceOver",
-      "translation": "已将 1 个地点添加到个人收藏。"
+      "translation": "已将1个地点添加到个人收藏。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Adjusts the speed to the roads it recognizes. It can be wrong.",
       "comment": "Route sheet footer for the automatic speed",
-      "translation": "根据识别出的道路调整速度，可能会有偏差。"
+      "translation": "根据识别出的道路调整速度，但识别可能有误。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Allow connections over Wi-Fi",
-      "translation": "允许通过无线局域网连接"
+      "translation": "允许通过Wi-Fi连接"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Allow Local Network for LocSim under Settings > Privacy & Security > Local Network, then try again.",
-      "translation": "请前往“设置”>“隐私与安全性”>“本地网络”，允许 LocSim 访问本地网络，然后重试。"
+      "translation": "请前往“设置”>“隐私与安全”>“本地网络”，允许LocSim访问本地网络，然后重试。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -230,7 +230,7 @@
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Allow location access for LocSim in Settings to show your position.",
-      "translation": "请在“设置”中允许 LocSim 访问位置，以便显示你的位置。"
+      "translation": "请在“设置”中允许LocSim访问位置，以便显示你的位置。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -252,7 +252,7 @@
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Another VPN is selected",
-      "translation": "已选择其他 VPN"
+      "translation": "已选择其他VPN"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -270,13 +270,13 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Apple Maps finds the route and receives the start and the destination.",
       "comment": "Route sheet footer for routes on roads",
-      "translation": "路线由 Apple 地图查找，Apple 地图会因此收到起点和终点。"
+      "translation": "路线由Apple地图查找，Apple地图会因此收到起点和终点。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Apple Maps in China finds routes only within mainland China. Try Straight Line.",
       "comment": "Route sheet: no route, on an iPhone in China, with a point outside mainland China (Hong Kong, Macau, Taiwan and other countries are outside)",
-      "translation": "在中国，Apple 地图只能查找中国大陆境内的路线。请尝试“直线”。"
+      "translation": "在中国，Apple地图只能查找中国大陆境内的路线。请尝试“直线”。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -294,19 +294,19 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "As Recorded, %lld× · %@",
       "comment": "Route bar of a GPX track at its recorded speeds played faster, with the factor and the speed now, e.g. As Recorded, 4× · 72 km/h",
-      "translation": "按记录速度，%lld 倍速 · %@"
+      "translation": "按记录速度，%lld倍速 · %@"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "As Recorded, 2× Faster",
       "comment": "Speed choice for a GPX track: the recorded speeds, twice as fast",
-      "translation": "按记录速度，2 倍速"
+      "translation": "按记录速度，2倍速"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "As Recorded, 4× Faster",
       "comment": "Speed choice for a GPX track: the recorded speeds, four times as fast",
-      "translation": "按记录速度，4 倍速"
+      "translation": "按记录速度，4倍速"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -318,7 +318,7 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Ask a question or share an idea in GitHub Discussions, in any language, from Settings.",
       "comment": "What's New page: the Questions & Ideas link in Settings",
-      "translation": "你可以从“设置”前往 GitHub Discussions 提问或分享想法，任何语言均可。"
+      "translation": "你可以在LocSim设置中前往GitHub Discussions提问或分享想法，任何语言均可。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -348,7 +348,7 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Before LocSim comes to the App Store, we would like to know how it works for you: seven short questions, about two minutes. Every question is optional.",
       "comment": "Survey invitation: introduction",
-      "translation": "在 LocSim 上架 App Store 之前，我们想了解它对你来说效果如何：七个简短问题，大约两分钟。每个问题都可以不答。"
+      "translation": "在LocSim上架App Store之前，我们想了解它对你来说效果如何：七个简短问题，大约两分钟。每个问题都可以不答。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -378,13 +378,13 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Break over. Routes can move again.",
       "comment": "VoiceOver announcement when the break of routes after an hour of movement ends",
-      "translation": "休息结束。路线可以再次移动。"
+      "translation": "休息结束。可以继续沿路线移动。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "BuildManifest.plist is not the manifest of a Developer Disk Image.",
       "comment": "Disk image import: the picked manifest file is not valid",
-      "translation": "BuildManifest.plist 不是开发者磁盘映像的清单文件。"
+      "translation": "“BuildManifest.plist”不是开发者磁盘映像的清单文件。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -506,7 +506,7 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Clearing the location did not finish. The device may still simulate %@.",
       "comment": "Shortcuts result when the last Clear did not finish, followed by the place",
-      "translation": "位置未能清除完成。设备可能仍在模拟 %@。"
+      "translation": "位置未能清除完成。设备可能仍在模拟%@。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -696,18 +696,18 @@
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Delete DDI Files",
-      "translation": "删除 DDI 文件"
+      "translation": "删除DDI文件"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Delete the DDI files?",
-      "translation": "要删除 DDI 文件吗？"
+      "translation": "要删除DDI文件吗？"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Deleted Within 90 Days",
       "comment": "Survey invitation: point about how long answers are kept",
-      "translation": "90 天内删除"
+      "translation": "90天内删除"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -762,7 +762,7 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Disk Image from a Mac",
       "comment": "What's New: title of the row about importing the Developer Disk Image",
-      "translation": "来自 Mac 的磁盘映像"
+      "translation": "来自Mac的磁盘映像"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -790,7 +790,7 @@
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Download DDI Files",
-      "translation": "下载 DDI 文件"
+      "translation": "下载DDI文件"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -812,13 +812,13 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Drop Pin at Map Center",
       "comment": "VoiceOver action",
-      "translation": "在地图中心放置标记"
+      "translation": "在地图中心放置大头针"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Dropped pin",
       "comment": "Name of a location without a place name",
-      "translation": "标记的位置"
+      "translation": "已放置的大头针"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -830,7 +830,7 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Each answer is deleted after 90 days at the latest, and all of them when LocSim comes to the App Store. Your IP address is not stored with the answers.",
       "comment": "Survey invitation: storage and deletion",
-      "translation": "每条回答最迟 90 天后删除，LocSim 上架 App Store 时全部删除。你的 IP 地址不会与回答一起存储。"
+      "translation": "每条回答最迟90天后删除，LocSim上架App Store时全部删除。你的IP地址不会与回答一起存储。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -841,7 +841,7 @@
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Enable Developer Mode",
-      "translation": "开启开发者模式"
+      "translation": "启用开发者模式"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -863,12 +863,12 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Enter a speed from %lld to %@.",
       "comment": "Route speed: allowed range, e.g. from 1 to 200 km/h",
-      "translation": "请输入 %lld 到 %@ 之间的速度。"
+      "translation": "请输入%lld到%@之间的速度。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Explore the map, search and favorites without any setup. The location of this iPhone does not change.",
-      "translation": "无需任何配置，即可体验地图、搜索和个人收藏。此 iPhone 的位置不会改变。"
+      "translation": "无需任何配置，即可体验地图、搜索和个人收藏。此iPhone的位置不会改变。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -932,12 +932,12 @@
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "For example 48.8566, 2.3522",
-      "translation": "例如 48.8566, 2.3522"
+      "translation": "例如：48.8566, 2.3522"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Free up storage on this iPhone, then try again.",
-      "translation": "请释放此 iPhone 上的存储空间，然后重试。"
+      "translation": "请释放此iPhone上的存储空间，然后重试。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -978,13 +978,13 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "GPX Files",
       "comment": "What's New: title of the row about opening GPX files",
-      "translation": "GPX 文件"
+      "translation": "GPX文件"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "GPX files",
       "comment": "Survey: feature rated under “How well does it work for you?”",
-      "translation": "GPX 文件"
+      "translation": "GPX文件"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -995,7 +995,7 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Hard, but I made it",
       "comment": "Survey: answer to “How did the setup go?”",
-      "translation": "很难，但完成了"
+      "translation": "很难，但最终完成了"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1007,7 +1007,7 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Help Shape LocSim",
       "comment": "Survey invitation: title",
-      "translation": "帮助完善 LocSim"
+      "translation": "帮助完善LocSim"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1019,7 +1019,7 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Help translate LocSim into your language. All you need is your native language and English, no technical knowledge.",
       "comment": "What's New: asks for help with translations; the link below it opens GitHub Discussions",
-      "translation": "帮助将 LocSim 翻译成你的语言。只需懂母语和英语，无需技术知识。"
+      "translation": "帮助将LocSim翻译成你的语言。只需懂母语和英语，无需技术知识。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1065,18 +1065,18 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "iCloud Sync",
       "comment": "Settings switch: share favorites through iCloud",
-      "translation": "iCloud 同步"
+      "translation": "iCloud同步"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "If Settings shows no Language option for LocSim, add another language under General > Language & Region first.",
-      "translation": "如果“设置”中的 LocSim 没有“语言”选项，请先在“通用”>“语言与地区”中添加另一种语言。"
+      "translation": "如果“设置”中的LocSim没有“语言”选项，请先在“通用”>“语言与地区”中添加另一种语言。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "If StosVPN or LocalDevVPN is connected, LocSim uses it and leaves it on, instead of turning it off for its own VPN.",
       "comment": "What's New: another app's loopback VPN is used instead of LocSim's own",
-      "translation": "如果已连接 StosVPN 或 LocalDevVPN，LocSim 会直接使用它并保持开启，而不再为自己的 VPN 将其关闭。"
+      "translation": "如果已连接StosVPN或LocalDevVPN，LocSim会直接使用它并保持连接，而不再为自己的VPN将其关闭。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1088,7 +1088,7 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Import GPX File",
       "comment": "Favorites: opens the file picker for a GPX file",
-      "translation": "导入 GPX 文件"
+      "translation": "导入GPX文件"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1110,7 +1110,7 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Imported %@",
       "comment": "Developer Disk Image files; %@ is the date they were imported",
-      "translation": "导入于 %@"
+      "translation": "导入于%@"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1132,24 +1132,24 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Installing the imported disk image failed. It needs an internet connection; if it keeps failing, remove it in LocSim's settings to use the download.",
       "comment": "Error LS-302 when the user's own imported disk image is used",
-      "translation": "导入的磁盘映像安装失败。安装需要互联网连接；如果仍然失败，请在 LocSim 设置中将其移除，以改用下载的磁盘映像。"
+      "translation": "导入的磁盘映像安装失败。安装需要互联网连接；如果仍然失败，请在LocSim设置中将其移除，以改用下载的磁盘映像。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Instead of the download, LocSim can use the Developer Disk Image from a Mac with Xcode: choose it in Settings with Import Disk Image…, which shows while no disk image is downloaded.",
       "comment": "What's New: the Developer Disk Image can be imported; “Import Disk Image…” is the button in Settings",
-      "translation": "除了下载，LocSim 也可以使用装有 Xcode 的 Mac 上的开发者磁盘映像：在“设置”中通过“导入磁盘映像…”选择即可（未下载磁盘映像时才会显示）。"
+      "translation": "除了下载，LocSim也可以使用装有Xcode的Mac上的开发者磁盘映像：在LocSim设置中通过“导入磁盘映像…”选择即可（未下载磁盘映像时才会显示）。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "iOS has not provided it. LocSim can download it from GitHub, about 16 MB.",
-      "translation": "iOS 未提供该磁盘映像。LocSim 可以从 GitHub 下载，约 16 MB。"
+      "translation": "iOS未提供该磁盘映像。LocSim可以从GitHub下载它（约16 MB）。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "iPad layout",
       "comment": "Survey: answer to “What would you like?”",
-      "translation": "iPad 布局"
+      "translation": "iPad布局"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1165,7 +1165,7 @@
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Join a Wi-Fi network. If it keeps failing, enable Show this iPhone when on Wi-Fi in Finder, or in the Apple Devices app on Windows. Also allow Local Network for LocSim under Settings > Privacy & Security > Local Network.",
-      "translation": "请连接无线局域网。如果仍然失败，请在“访达”中启用“连接无线局域网时显示此 iPhone”，在 Windows 上则在“Apple 设备”App 中启用。另外，请前往“设置”>“隐私与安全性”>“本地网络”，允许 LocSim 访问本地网络。"
+      "translation": "请连接无线局域网。如果仍然失败，请在“访达”中勾选“接入Wi-Fi时显示此iPhone”，在Windows上则在“Apple设备”App中勾选。另外，请前往“设置”>“隐私与安全”>“本地网络”，允许LocSim访问本地网络。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1245,7 +1245,7 @@
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Location service unavailable",
-      "translation": "位置服务不可用"
+      "translation": "位置模拟服务不可用"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1261,74 +1261,74 @@
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "LocSim adds a VPN configuration to reach this iPhone, and iOS asks to allow it. iOS may also ask for location access, so the simulated location holds while LocSim is in the background. If another VPN is selected, iOS turns it off; select it again in Settings afterwards.",
-      "translation": "LocSim 会添加一个 VPN 配置以连接此 iPhone，iOS 会请求你允许。iOS 也可能请求位置访问权限，以便 LocSim 在后台时模拟位置保持不变。如果已选择其他 VPN，iOS 会将其关闭；之后请在“设置”中重新选择。"
+      "translation": "LocSim会添加一个VPN配置以连接此iPhone，iOS会请求你允许。iOS也可能请求位置访问权限，以便LocSim在后台时模拟位置保持不变。如果已选择其他VPN，iOS会将其关闭；之后请在“设置”中重新选择。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "LocSim could not reach this iPhone in the background, so the real location is back. Open LocSim to set it again.",
       "comment": "Notification text after Simulated Location Ended; an error code follows in parentheses",
-      "translation": "LocSim 在后台无法连接此 iPhone，因此已恢复真实位置。请打开 LocSim 重新设定。"
+      "translation": "LocSim在后台无法连接此iPhone，因此已恢复真实位置。请打开LocSim重新设定位置。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "LocSim could not start its connection to this iPhone. Allow the VPN configuration when iOS asks and try again.",
-      "translation": "LocSim 无法启动与此 iPhone 的连接。请在 iOS 询问时允许 VPN 配置，然后重试。"
+      "translation": "LocSim无法启动与此iPhone的连接。请在iOS询问时允许VPN配置，然后重试。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "LocSim is not set up yet. Open LocSim and follow the setup steps.",
-      "translation": "LocSim 尚未完成配置。请打开 LocSim 并按配置步骤操作。"
+      "translation": "LocSim尚未完成配置。请打开LocSim并按配置步骤操作。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "LocSim is now also in Simplified Chinese. It uses your iPhone's language, or the one set for LocSim in the Settings app.",
       "comment": "What's New: LocSim is available in Simplified Chinese; “Settings app” is the iOS Settings app",
-      "translation": "LocSim 现已支持简体中文。它会使用 iPhone 的语言，或在“设置”App 中为 LocSim 选择的语言。"
+      "translation": "LocSim现已支持简体中文。它会使用iPhone的语言，或在“设置”App中为LocSim选择的语言。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "LocSim needs an answer first. Open LocSim and answer the question there; then it sets the location. (%@)",
       "comment": "Shortcuts error when the Set waits for an answer in LocSim; %@ is the error code, e.g. LS-207",
-      "translation": "LocSim 需要你先回答一个问题。请打开 LocSim 并回答其中的问题，之后它会设定位置。（%@）"
+      "translation": "LocSim需要你先回答一个问题。请打开LocSim并回答其中的问题，之后它会设定位置。（%@）"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "LocSim simulates %@.",
       "comment": "Siri and Shortcuts dialog after setting a location",
-      "translation": "LocSim 正在模拟 %@。"
+      "translation": "LocSim正在模拟%@。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "LocSim tells you when the simulated location ended in the background, and when a route may move again after its break.",
       "comment": "What's New page: the notifications LocSim sends",
-      "translation": "模拟位置在后台结束时，以及路线休息后可以再次移动时，LocSim 会通知你。"
+      "translation": "模拟位置在后台结束时，以及路线休息后可以再次移动时，LocSim会通知你。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "LocSim then uses the download from GitHub again.",
       "comment": "Message of the question before removing the imported disk image",
-      "translation": "之后 LocSim 将重新使用从 GitHub 下载的磁盘映像。"
+      "translation": "之后LocSim将重新使用从GitHub下载的磁盘映像。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "LocSim uses the imported image instead of downloading it. iOS checks its signature when installing it.",
       "comment": "Settings footer while an imported disk image is used",
-      "translation": "LocSim 会使用导入的磁盘映像，而不是下载。iOS 会在安装时检查其签名。"
+      "translation": "LocSim会使用导入的磁盘映像，而不是下载。iOS会在安装时检查其签名。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "LocSim's local connection is based on StosVPN.",
-      "translation": "LocSim 的本地连接基于 StosVPN。"
+      "translation": "LocSim的本地连接基于StosVPN。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "LocSim's local connection replaces it while a location is active. Select your VPN again in Settings afterwards.",
-      "translation": "位置生效期间，LocSim 的本地连接会取代它。之后请在“设置”中重新选择你的 VPN。"
+      "translation": "位置生效期间，LocSim的本地连接会取代它。之后请在“设置”中重新选择你的VPN。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "LocSim's local connection replaces it while a location is active. Tap Set Location on the map, then Continue, and select your VPN again in Settings afterwards.",
-      "translation": "位置生效期间，LocSim 的本地连接会取代它。请在地图上轻点“设定位置”，然后轻点“继续”，之后在“设置”中重新选择你的 VPN。"
+      "translation": "位置生效期间，LocSim的本地连接会取代它。请在地图上轻点“设定位置”，然后轻点“继续”，之后在“设置”中重新选择你的VPN。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1361,7 +1361,7 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Maps in mainland China show places 100 to 700 m from their GPS position. This sets which of the two typed, pasted and shown coordinates use. Places picked on the map or found in search are converted automatically.",
       "comment": "Settings: footer of Coordinates in China; mainland China excludes Hong Kong, Macau and Taiwan",
-      "translation": "中国大陆的地图显示的地点与其 GPS 位置相差 100 到 700 米。此设置决定输入、粘贴和显示的坐标使用两者中的哪一种。在地图上选取或通过搜索找到的地点会自动转换。"
+      "translation": "中国大陆的地图显示的地点与其GPS位置相差100到700米。此设置决定输入、粘贴和显示的坐标使用两者中的哪一种。在地图上选取或通过搜索找到的地点会自动转换。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1396,7 +1396,7 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Moves the simulated location to the pin in small steps.",
       "comment": "Accessibility hint of Move Here",
-      "translation": "将模拟位置分小步移动到标记处。"
+      "translation": "将模拟位置分小步移动到大头针处。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1408,13 +1408,13 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Moving from %@",
       "comment": "Route bar title while the route moves toward the pin shown right above: names the place it started at",
-      "translation": "正从 %@ 出发"
+      "translation": "正从%@出发"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Moving to %@",
       "comment": "Route bar title when the pin was moved elsewhere during the route: names the destination",
-      "translation": "正前往 %@"
+      "translation": "正前往%@"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1431,12 +1431,12 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Need help? Ask in GitHub Discussions, in any language.",
       "comment": "Setup screen: footer below Ask a Question",
-      "translation": "需要帮助？可以在 GitHub Discussions 中提问，任何语言均可。"
+      "translation": "需要帮助？可以在GitHub Discussions中提问，任何语言均可。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Needed if iOS does not provide it. About 16 MB from GitHub, can be downloaded here in advance.",
-      "translation": "在 iOS 未提供时需要。约 16 MB，来自 GitHub，可以提前在此下载。"
+      "translation": "在iOS未提供时需要。约16 MB，来自GitHub，可以提前在此下载。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1468,7 +1468,7 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "No name, email address, location or device identifier. Sent along are the app version, iPhone model, iOS version, language and a random number made only for the survey. Please don't enter personal data in the free text.",
       "comment": "Survey invitation: what is sent",
-      "translation": "不含姓名、电子邮件地址、位置或设备标识符。随附发送的有 App 版本、iPhone 机型、iOS 版本、语言，以及仅为本问卷生成的随机数。请勿在自由文本中填写个人信息。"
+      "translation": "不含姓名、电子邮件地址、位置或设备标识符。随附发送的有App版本、iPhone机型、iOS版本、语言，以及仅为本问卷生成的随机数。请勿在自由文本中填写个人信息。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1512,7 +1512,7 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Not Now",
       "comment": "Survey: closes it without answering",
-      "translation": "以后再说"
+      "translation": "以后"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1536,7 +1536,7 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Nothing is sent until you tap Send after the last question. By sending, you agree that your answers are processed as described here and in the privacy policy. You can withdraw your consent at any time.",
       "comment": "Survey invitation: consent",
-      "translation": "在你于最后一题后轻点“发送”之前，不会发送任何内容。发送即表示你同意按此处及隐私政策所述处理你的回答。你可以随时撤回同意。"
+      "translation": "只有在最后一题后轻点“发送”，才会发送内容。发送即表示你同意按此处及隐私政策所述处理你的回答。你可以随时撤回同意。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1564,42 +1564,42 @@
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "On the computer, turn on Show this iPhone when on Wi-Fi in Finder or the Apple Devices app.",
-      "translation": "请在电脑上的“访达”或“Apple 设备”App 中开启“连接无线局域网时显示此 iPhone”。"
+      "translation": "请在电脑上的“访达”或“Apple设备”App中勾选“接入Wi-Fi时显示此iPhone”。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Once, more than %@",
       "comment": "Survey: price answer; %@ is an amount in the local currency, e.g. 6 €",
-      "translation": "一次性付费，超过 %@"
+      "translation": "一次性付费，超过%@"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Once, up to %@",
       "comment": "Survey: price answer; %@ is an amount in the local currency, e.g. 3 €",
-      "translation": "一次性付费，最多 %@"
+      "translation": "一次性付费，最多%@"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Only %lld of %lld places fit in Favorites.",
       "comment": "GPX import: the favorites list has a size limit, e.g. Only 40 of 120 places fit in Favorites.",
-      "translation": "共 %2$lld 个地点，只有 %1$lld 个能放入个人收藏。"
+      "translation": "共%2$lld个地点，只有%1$lld个能放入个人收藏。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Only if it's free",
       "comment": "Survey: answer to “Would you pay for LocSim in the App Store?”",
-      "translation": "只接受免费"
+      "translation": "只有免费才会用"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Open GPX files from Files, AirDrop or Import in Favorites and add their places to your favorites. Export Favorites shares yours as a GPX file.",
       "comment": "What's New: opening GPX files",
-      "translation": "你可以从“文件”App、隔空投送或个人收藏中的“导入 GPX 文件”打开 GPX 文件，并将其中的地点添加到个人收藏。“导出个人收藏”可将你的个人收藏共享为 GPX 文件。"
+      "translation": "你可以从“文件”App、隔空投送或个人收藏中的“导入GPX文件”打开GPX文件，并将其中的地点添加到个人收藏。“导出个人收藏”可将你的个人收藏共享为GPX文件。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Open Settings",
-      "translation": "打开设置"
+      "translation": "打开“设置”"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1609,30 +1609,30 @@
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Opens LocSim and simulates a location from coordinates or a map link that contains them.",
-      "translation": "打开 LocSim，并根据坐标或包含坐标的地图链接模拟位置。"
+      "translation": "打开LocSim，并根据坐标或包含坐标的地图链接模拟位置。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Opens LocSim and simulates the last location again.",
       "comment": "Control Center button and intent description",
-      "translation": "打开 LocSim 并再次模拟上一个位置。"
+      "translation": "打开LocSim并再次模拟上一个位置。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Opens LocSim and simulates the location of a saved favorite.",
-      "translation": "打开 LocSim 并模拟已存储的收藏地点。"
+      "translation": "打开LocSim并模拟已保存的收藏地点。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Opens LocSim, finds a place by its name or address and simulates its location. Coordinates and map links work too.",
       "comment": "App Intent description",
-      "translation": "打开 LocSim，按名称或地址查找地点并模拟其位置。也支持坐标和地图链接。"
+      "translation": "打开LocSim，按名称或地址查找地点并模拟其位置。也支持坐标和地图链接。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Or import the Restore folder from /Library/Developer/DeveloperDiskImages/iOS_DDI on a Mac with Xcode.",
       "comment": "Settings footer: where the disk image files are on a Mac; keep the path as is",
-      "translation": "或者在装有 Xcode 的 Mac 上，从 /Library/Developer/DeveloperDiskImages/iOS_DDI 导入 Restore 文件夹。"
+      "translation": "或者在装有Xcode的Mac上，从“/Library/Developer/DeveloperDiskImages/iOS_DDI”导入“Restore”文件夹。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1658,7 +1658,7 @@
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Pairing files are still in LocSim's folder in Files: %@. They contain a key for this device and are part of device backups. Delete them there if you no longer need them.",
-      "translation": "“文件”App 的 LocSim 文件夹中仍有配对文件：%@。它们包含此设备的密钥，并会包含在设备备份中。如果不再需要，请在那里将其删除。"
+      "translation": "“文件”App的LocSim文件夹中仍有配对文件：%@。它们包含此设备的密钥，并会包含在设备备份中。如果不再需要，请在那里将其删除。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1691,13 +1691,13 @@
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Pin dropped at map center: %@",
-      "translation": "已在地图中心放置标记：%@"
+      "translation": "已在地图中心放置大头针：%@"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Pin: %@",
       "comment": "VoiceOver announcement after choosing a place; the place name or spoken coordinates. 'Pin' is the dropped pin (Markierter Ort / Lieu marqué / Ubicación marcada / Segnaposto)",
-      "translation": "标记：%@"
+      "translation": "大头针：%@"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1721,7 +1721,7 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Play a track or route from a GPX file at the speeds it was recorded at, 2× or 4× faster, or at a speed you choose.",
       "comment": "What's New: playing GPX tracks",
-      "translation": "播放 GPX 文件中的轨迹或路线，可按记录速度、2 倍速、4 倍速或你选择的速度播放。"
+      "translation": "播放GPX文件中的轨迹或路线，可按记录速度、2倍速、4倍速或你选择的速度播放。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1739,13 +1739,13 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Playing %@",
       "comment": "Route bar title while a GPX track plays, with its name",
-      "translation": "正在播放 %@"
+      "translation": "正在播放%@"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Playing sets the first point of the track, then moves along it.",
       "comment": "GPX import: what Play Track does",
-      "translation": "播放时会先设定轨迹的起点，然后沿轨迹移动。"
+      "translation": "播放时会先将位置设定到轨迹起点，然后沿轨迹移动。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1767,12 +1767,12 @@
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Port %lld",
-      "translation": "端口 %lld"
+      "translation": "端口%lld"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Port must be a number from 1 to 65535. Leave it empty to find it automatically.",
-      "translation": "端口必须是 1 到 65535 之间的数字。留空则自动查找。"
+      "translation": "端口必须是1到65535之间的数字。留空则自动查找。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1783,7 +1783,7 @@
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Preview: the location of this iPhone does not change.",
-      "translation": "预览：此 iPhone 的位置不会改变。"
+      "translation": "预览：此iPhone的位置不会改变。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1800,7 +1800,7 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Question %lld of %lld",
       "comment": "Survey: progress, e.g. Question 2 of 7",
-      "translation": "第 %lld 题，共 %lld 题"
+      "translation": "第%lld题，共%lld题"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1811,7 +1811,7 @@
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Quit LocSim in the App Switcher to restore the real location.",
-      "translation": "请在 App 切换器中退出 LocSim，以恢复真实位置。"
+      "translation": "请在App切换器中退出LocSim，以恢复真实位置。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1947,13 +1947,13 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Returns the place LocSim simulates, with its name and coordinates. Fails when no location is simulated.",
       "comment": "Shortcuts action description",
-      "translation": "返回 LocSim 正在模拟的地点，包括其名称和坐标。如果没有模拟位置，则会失败。"
+      "translation": "返回LocSim正在模拟的地点，包括其名称和坐标。如果没有模拟位置，则会失败。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Returns true while LocSim simulates a location, otherwise false.",
       "comment": "Shortcuts action description",
-      "translation": "LocSim 正在模拟位置时返回“是”，否则返回“否”。"
+      "translation": "LocSim正在模拟位置时返回“是”，否则返回“否”。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1983,7 +1983,7 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Route paused for a break. Possible again in %@.",
       "comment": "VoiceOver announcement when a route pauses after an hour of movement, e.g. Possible again in 15 min",
-      "translation": "路线已暂停休息。%@ 后可再次移动。"
+      "translation": "路线已暂停休息。%@后可再次移动。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2007,13 +2007,13 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Routes can be up to %@ long.",
       "comment": "Route sheet: the route is longer than allowed, e.g. 100 km",
-      "translation": "路线最长为 %@。"
+      "translation": "路线最长为%@。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Routes can move again. Open LocSim to go on.",
       "comment": "Notification text after Break Over",
-      "translation": "路线可以再次移动。打开 LocSim 以继续。"
+      "translation": "可以继续沿路线移动。打开LocSim以继续。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2030,22 +2030,22 @@
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Run the script from the setup guide on a Mac, Windows or Linux computer.",
-      "translation": "请在 Mac、Windows 或 Linux 电脑上运行配置指南中的脚本。"
+      "translation": "请在Mac、Windows或Linux电脑上运行配置指南中的脚本。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Run the setup script, or import a pairing file in LocSim's settings under Pairing.",
-      "translation": "请运行配置脚本，或在 LocSim 设置的“配对”中导入配对文件。"
+      "translation": "请运行配置脚本，或在LocSim设置的“配对”中导入配对文件。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Rust Libraries",
-      "translation": "Rust 库"
+      "translation": "Rust库"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Rust Libraries in idevice",
-      "translation": "idevice 中的 Rust 库"
+      "translation": "idevice中的Rust库"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2056,13 +2056,13 @@
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Save",
-      "translation": "存储"
+      "translation": "保存"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Save a place with the star next to its coordinates, or import a GPX file.",
       "comment": "Favorites, when there are none",
-      "translation": "用坐标旁边的星形按钮存储地点，或导入 GPX 文件。"
+      "translation": "用坐标旁边的星形按钮保存地点，或导入GPX文件。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2135,19 +2135,19 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Set location to ${coordinates}",
       "comment": "Shortcuts parameter summary",
-      "translation": "将位置设为 ${coordinates}"
+      "translation": "将位置设为${coordinates}"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Set location to ${favorite}",
       "comment": "Shortcuts parameter summary",
-      "translation": "将位置设为 ${favorite}"
+      "translation": "将位置设为${favorite}"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Set location to ${place}",
       "comment": "Shortcuts parameter summary",
-      "translation": "将位置设为 ${place}"
+      "translation": "将位置设为${place}"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2180,7 +2180,7 @@
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Settings > Privacy & Security > Developer Mode. If the switch is missing, the setup guide shows how to make it appear.",
-      "translation": "“设置”>“隐私与安全性”>“开发者模式”。如果没有这个开关，配置指南会说明如何让它显示出来。"
+      "translation": "“设置”>“隐私与安全”>“开发者模式”。如果没有这个开关，配置指南会说明如何让它显示出来。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2196,7 +2196,7 @@
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Short Google Maps links are not supported. Open the link and copy the full address from the browser.",
-      "translation": "不支持 Google 地图短链接。请打开链接，然后从浏览器拷贝完整地址。"
+      "translation": "不支持Google地图短链接。请打开链接，然后从浏览器拷贝完整地址。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2217,7 +2217,7 @@
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Show pin",
-      "translation": "显示标记"
+      "translation": "显示大头针"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2252,7 +2252,7 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Social or dating apps",
       "comment": "Survey: answer to “What do you use LocSim for?”",
-      "translation": "社交或交友 App"
+      "translation": "社交或交友App"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2287,12 +2287,12 @@
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Step %lld",
-      "translation": "第 %lld 步"
+      "translation": "第%lld步"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Step %lld, done",
-      "translation": "第 %lld 步，已完成"
+      "translation": "第%lld步，已完成"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2304,7 +2304,7 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "StosVPN and LocalDevVPN",
       "comment": "What's New: title of the row about using another app's loopback VPN; app names stay as they are",
-      "translation": "StosVPN 和 LocalDevVPN"
+      "translation": "StosVPN和LocalDevVPN"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2350,7 +2350,7 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Testing apps or websites",
       "comment": "Survey: answer to “What do you use LocSim for?”",
-      "translation": "测试 App 或网站"
+      "translation": "测试App或网站"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2372,7 +2372,7 @@
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "The connection to the device closed. Check Wi-Fi. LocSim reconnects on its own while a location is active.",
-      "translation": "与设备的连接已关闭。请检查无线局域网。位置生效期间，LocSim 会自动重新连接。"
+      "translation": "与设备的连接已关闭。请检查无线局域网。位置生效期间，LocSim会自动重新连接。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2388,7 +2388,7 @@
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "The device did not accept the pairing file. Check that the hostname in LocSim's settings matches the one used by the setup script, or create a new file, for example after clearing trusted computers.",
-      "translation": "设备未接受配对文件。请检查 LocSim 设置中的主机名是否与配置脚本使用的主机名一致，或创建新的配对文件，例如在清除受信任的电脑后。"
+      "translation": "设备未接受配对文件。请检查LocSim设置中的主机名是否与配置脚本使用的主机名一致，或创建新的配对文件，例如在清除受信任的电脑后。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2399,12 +2399,12 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "The device did not provide location simulation. Turn on Mount Automatically in LocSim's settings under Developer Disk Image, or restart the device.",
       "comment": "Error LS-400: what to do when the location service is missing",
-      "translation": "设备未提供位置模拟。请在 LocSim 设置的“开发者磁盘映像”中开启“自动装载”，或重启设备。"
+      "translation": "设备未提供位置模拟。请在LocSim设置的“开发者磁盘映像”中打开“自动装载”，或重启设备。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "The disk image state could not be read. Check that Developer Mode is on.",
-      "translation": "无法读取磁盘映像的状态。请检查开发者模式是否已开启。"
+      "translation": "无法读取磁盘映像的状态。请检查开发者模式是否已打开。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2421,7 +2421,7 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "The file has more than 50,000 points.",
       "comment": "GPX import: why the file was not opened",
-      "translation": "该文件包含超过 50,000 个点。"
+      "translation": "该文件包含超过50,000个点。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2433,13 +2433,13 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "The file is larger than 10 MB.",
       "comment": "GPX import: why the file was not opened",
-      "translation": "该文件大于 10 MB。"
+      "translation": "该文件大于10 MB。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "The file you picked stays where it was. It contains a key for this device; delete it if it is in iCloud Drive or another shared place.",
       "comment": "Settings, Pairing footer after importing a file picked in Files",
-      "translation": "你选取的文件仍保留在原位置。它包含此设备的密钥；如果它位于 iCloud 云盘或其他共享位置，请将其删除。"
+      "translation": "你选取的文件仍保留在原位置。它包含此设备的密钥；如果它位于iCloud云盘或其他共享位置，请将其删除。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2450,7 +2450,7 @@
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "The location of this iPhone does not change.",
-      "translation": "此 iPhone 的位置不会改变。"
+      "translation": "此iPhone的位置不会改变。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2476,12 +2476,12 @@
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "The recent locations on this iPhone are deleted.",
-      "translation": "此 iPhone 上的最近位置将被删除。"
+      "translation": "此iPhone上的所有最近位置都将被删除。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "The setup script copies it into LocSim. Otherwise, copy it with AirDrop or Finder and import it here.",
-      "translation": "配置脚本会将其拷贝到 LocSim 中。也可以通过隔空投送或“访达”拷贝，然后在此导入。"
+      "translation": "配置脚本会将其拷贝到LocSim中。也可以通过隔空投送或“访达”拷贝，然后在此导入。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2493,13 +2493,13 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "The time zone changed to %@ with the simulated place. Tap for details.",
       "comment": "Notice on the map; %@ is a time zone name such as Central European Time",
-      "translation": "时区已随模拟地点更改为 %@。轻点查看详细信息。"
+      "translation": "时区已随模拟地点更改为%@。轻点查看详细信息。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "The time zone follows the simulated place and is now %@. To keep the real time zone, turn off Settings > Privacy & Security > Location Services > System Services > Setting Time Zone.",
       "comment": "Notification text and alert message; %@ is a time zone name. The path names the iOS Settings screens in the user's language.",
-      "translation": "时区会随模拟地点变化，当前为 %@。要保留真实时区，请关闭“设置”>“隐私与安全性”>“定位服务”>“系统服务”>“设定时区”。"
+      "translation": "时区会随模拟地点变化，当前为%@。要保留真实时区，请关闭“设置”>“隐私与安全”>“定位服务”>“系统服务”>“设定时区”。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2511,36 +2511,36 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "This disk image does not work with this iOS version. Use the one from a current Xcode.",
       "comment": "Disk image import: the files are for an older or newer way of installing it",
-      "translation": "此磁盘映像不适用于此 iOS 版本。请使用最新版 Xcode 中的磁盘映像。"
+      "translation": "此磁盘映像不适用于此iOS版本。请使用最新版Xcode中的磁盘映像。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "This GPX file has no places, routes or tracks.",
       "comment": "GPX import: the file holds nothing LocSim can use",
-      "translation": "此 GPX 文件不包含地点、路线或轨迹。"
+      "translation": "此GPX文件不包含地点、路线或轨迹。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "This iPhone",
       "comment": "VPN settings: where the tunnel goes",
-      "translation": "此 iPhone"
+      "translation": "此iPhone"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "This iPhone has already sent its answers. Thank you!",
       "comment": "Survey: text when this iPhone sent before",
-      "translation": "此 iPhone 已发送过回答。谢谢！"
+      "translation": "此iPhone已发送过回答。谢谢！"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "This is a lockdown pairing file. LocSim needs the RPPairing file from the setup script.",
-      "translation": "这是 Lockdown 配对文件。LocSim 需要配置脚本生成的 RPPairing 文件。"
+      "translation": "这是Lockdown配对文件。LocSim需要配置脚本生成的RPPairing文件。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "This is not a GPX file.",
       "comment": "GPX import: why the file was not opened",
-      "translation": "这不是 GPX 文件。"
+      "translation": "这不是GPX文件。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2558,13 +2558,13 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "To go on, allow location access for LocSim in Settings.",
       "comment": "Route bar, paused route: Resume needs location access, given in the iOS Settings",
-      "translation": "要继续，请在“设置”中允许 LocSim 访问位置。"
+      "translation": "要继续，请在“设置”中允许LocSim访问位置。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "To go on, turn on Keep Location in Background in Settings.",
       "comment": "Route bar, paused route: Resume needs this setting of LocSim (same name as there)",
-      "translation": "要继续，请在“设置”中开启“在后台保持位置”。"
+      "translation": "要继续，请在LocSim设置中打开“在后台保持位置”。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2582,7 +2582,7 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Track %lld",
       "comment": "Name of an unnamed track in a GPX file, e.g. Track 2",
-      "translation": "轨迹 %lld"
+      "translation": "轨迹%lld"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2594,13 +2594,13 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Tracks can be up to %@ long.",
       "comment": "GPX import: the track is longer than allowed, e.g. 100 km",
-      "translation": "轨迹最长为 %@。"
+      "translation": "轨迹最长为%@。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Tracks can move for up to %@. Choose a faster speed.",
       "comment": "GPX import: the track would move longer than allowed, e.g. 1 hr",
-      "translation": "轨迹最多可移动 %@。请选择更快的速度。"
+      "translation": "轨迹的移动时间最长为%@。请选择更快的速度。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2617,7 +2617,7 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Turn it on under Settings > Privacy & Security > Developer Mode and let the device restart, then try again.",
       "comment": "Error LS-304; \"it\" is Developer Mode, named in the title",
-      "translation": "请在“设置”>“隐私与安全性”>“开发者模式”中开启，等待设备重启后再试。"
+      "translation": "请在“设置”>“隐私与安全”>“开发者模式”中将其打开，等待设备重启后再试。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2683,7 +2683,7 @@
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Welcome to LocSim",
-      "translation": "欢迎使用 LocSim"
+      "translation": "欢迎使用LocSim"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2695,13 +2695,13 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "What do you use LocSim for?",
       "comment": "Survey: question",
-      "translation": "你用 LocSim 做什么？"
+      "translation": "你用LocSim做什么？"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "What else do you use LocSim for?",
       "comment": "Survey: page after Something else in the first question",
-      "translation": "你还用 LocSim 做什么？"
+      "translation": "你还用LocSim做什么？"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2731,12 +2731,12 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "What's New in LocSim",
       "comment": "Title of the page with new features, shown once after an update",
-      "translation": "LocSim 新功能"
+      "translation": "LocSim新功能"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "When you first set a location, iOS asks to add a VPN configuration. LocSim only uses it to reach this iPhone; no traffic leaves the device through it. If another VPN is selected, iOS turns it off. iOS may also ask for location access, so the simulated location holds while LocSim is in the background.",
-      "translation": "首次设定位置时，iOS 会询问是否添加 VPN 配置。LocSim 仅用它来连接此 iPhone，不会有任何流量经由它离开设备。如果已选择其他 VPN，iOS 会将其关闭。iOS 也可能请求位置访问权限，以便 LocSim 在后台时模拟位置保持不变。"
+      "translation": "首次设定位置时，iOS会询问是否添加VPN配置。LocSim仅用它来连接此iPhone，不会有任何流量经由它离开设备。如果已选择其他VPN，iOS会将其关闭。iOS也可能请求位置访问权限，以便LocSim在后台时模拟位置保持不变。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2754,7 +2754,7 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "With a location set, drop a pin and tap Move Here. The location moves there in a straight line or along roads, by car or on foot.",
       "comment": "What's New page: the Move Here button; use the same button name as there",
-      "translation": "设定位置后，放置一个标记并轻点“移动到此处”。位置会沿直线或沿道路移动到那里，可选驾车或步行。"
+      "translation": "设定位置后，放置一个大头针并轻点“移动到此处”。位置会沿直线或沿道路移动到那里，可选驾车或步行。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2771,7 +2771,7 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Would you pay for LocSim in the App Store?",
       "comment": "Survey: question",
-      "translation": "你愿意在 App Store 为 LocSim 付费吗？"
+      "translation": "你愿意在App Store为LocSim付费吗？"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2782,7 +2782,7 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "You can also take part later in Settings, until %@.",
       "comment": "Survey invitation; %@ is the last day, e.g. 31 January 2027",
-      "translation": "你也可以稍后在“设置”中参与，截止日期为 %@。"
+      "translation": "你也可以稍后在LocSim设置中参与，截止日期为%@。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2793,13 +2793,13 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Your answers are sent only when you tap Send, together with the app version, iPhone model, iOS version, language and a random number made only for the survey.",
       "comment": "Survey: below the last question",
-      "translation": "只有在你轻点“发送”后，你的回答才会连同 App 版本、iPhone 机型、iOS 版本、语言和仅为本问卷生成的随机数一起发送。"
+      "translation": "只有在你轻点“发送”后，你的回答才会连同App版本、iPhone机型、iOS版本、语言和仅为本问卷生成的随机数一起发送。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Your answers were sent. They help shape LocSim for the App Store.",
       "comment": "Survey: text after sending",
-      "translation": "你的回答已发送，将帮助我们为 App Store 完善 LocSim。"
+      "translation": "你的回答已发送，将帮助我们为App Store完善LocSim。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2816,13 +2816,13 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "“Questions & Ideas” opens GitHub Discussions.",
       "comment": "Settings: footer of the Help section; use the same name as the row above it",
-      "translation": "“问题与想法”会打开 GitHub Discussions。"
+      "translation": "“问题与想法”会打开GitHub Discussions。"
     },
     {
       "catalog": "LocSimWidgets/Localizable.xcstrings",
       "english": "Arrival %@",
       "comment": "When a route arrives, e.g. Arrival 3:42 PM",
-      "translation": "%@ 到达"
+      "translation": "%@到达"
     },
     {
       "catalog": "LocSimWidgets/Localizable.xcstrings",
@@ -2896,19 +2896,19 @@
       "catalog": "LocSimWidgets/Localizable.xcstrings",
       "english": "Open LocSim to check the location",
       "comment": "Live Activity when LocSim was suspended and the simulation may have ended",
-      "translation": "打开 LocSim 检查位置"
+      "translation": "打开LocSim检查位置"
     },
     {
       "catalog": "LocSimWidgets/Localizable.xcstrings",
       "english": "Opens LocSim and sets this location",
       "comment": "VoiceOver hint for a favorite in the widget",
-      "translation": "打开 LocSim 并设定此位置"
+      "translation": "打开LocSim并设定此位置"
     },
     {
       "catalog": "LocSimWidgets/Localizable.xcstrings",
       "english": "Opens LocSim and simulates the last location again.",
       "comment": "Control Center button and intent description",
-      "translation": "打开 LocSim 并再次模拟上一个位置。"
+      "translation": "打开LocSim并再次模拟上一个位置。"
     },
     {
       "catalog": "LocSimWidgets/Localizable.xcstrings",
@@ -2944,7 +2944,7 @@
       "catalog": "LocSimWidgets/Localizable.xcstrings",
       "english": "Shows whether a location is simulated. Tap a favorite to set it in LocSim.",
       "comment": "Widget description in the widget gallery",
-      "translation": "显示是否正在模拟位置。轻点收藏地点即可在 LocSim 中设定。"
+      "translation": "显示是否正在模拟位置。轻点收藏地点即可在LocSim中设定。"
     },
     {
       "catalog": "LocSimWidgets/Localizable.xcstrings",
@@ -2979,7 +2979,7 @@
       "catalog": "LocSimWidgets/Localizable.xcstrings",
       "english": "Since %@",
       "comment": "When the simulated location was set, e.g. Since 9:16 AM",
-      "translation": "自 %@ 起"
+      "translation": "自%@起"
     },
     {
       "catalog": "LocSimWidgets/Localizable.xcstrings",
@@ -2991,19 +2991,19 @@
       "catalog": "LocSim/InfoPlist.xcstrings",
       "english": "GPX File",
       "comment": "Kind of document LocSim opens, as the system shows it",
-      "translation": "GPX 文件"
+      "translation": "GPX文件"
     },
     {
       "catalog": "LocSim/InfoPlist.xcstrings",
       "key": "NSLocalNetworkUsageDescription",
       "english": "Finds the Remote Pairing service of this device.",
-      "translation": "用于查找此设备的 Remote Pairing 服务。"
+      "translation": "用于查找此设备的Remote Pairing服务。"
     },
     {
       "catalog": "LocSim/InfoPlist.xcstrings",
       "key": "NSLocationWhenInUseUsageDescription",
       "english": "Shows your position on the map. While a location is simulated, LocSim checks in the background whether iOS has reset it to your real location, and sets the simulated one again.",
-      "translation": "在地图上显示你的位置。模拟位置期间，LocSim 会在后台检查 iOS 是否已将其恢复为你的真实位置，如果是，则重新设定模拟位置。"
+      "translation": "在地图上显示你的位置。模拟位置期间，LocSim会在后台检查iOS是否已将其恢复为你的真实位置，如果是，则重新设定模拟位置。"
     }
   ]
 }
