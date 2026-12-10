@@ -19,6 +19,8 @@ Fixes:
 - Favorites that a list from iCloud removes are all kept for Restore Removed Favorites; before,
   only 200 were
 - The survey invitation no longer appears while the first connection is still being set up
+- Simplified Chinese reviewed throughout: iOS settings are named as on a Chinese iPhone, and the
+  wording is clearer
 
 ## 1.0 (14), 7 December 2026
 
