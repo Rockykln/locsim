@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>配置 – LocSim</title>
-<meta name="description" content="一次性配置 LocSim：开发者模式、Wi-Fi 连接和配对文件，使用 Mac、Windows 或 Linux 电脑完成。">
+<meta name="description" content="一次性配置 LocSim：在 iOS 27 上直接在 iPhone 上完成，其他版本使用 Mac、Windows 或 Linux 电脑和 USB 线。">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#fbfafd" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#fbfafd" media="(prefers-color-scheme: dark)">
@@ -24,7 +24,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LocSim">
 <meta property="og:title" content="配置 – LocSim">
-<meta property="og:description" content="一次性配置 LocSim：开发者模式、Wi-Fi 连接和配对文件，使用 Mac、Windows 或 Linux 电脑完成。">
+<meta property="og:description" content="一次性配置 LocSim：在 iOS 27 上直接在 iPhone 上完成，其他版本使用 Mac、Windows 或 Linux 电脑和 USB 线。">
 <meta property="og:url" content="https://locsim.rockykln.com/zh/setup/">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:locale:alternate" content="en_US">
@@ -43,7 +43,7 @@
 <script src="/theme.js"></script>
 <script src="/clipboard.js" defer></script>
 <script src="/copy.js" defer></script>
-<script id="discord:component-embed" type="application/json">{"component":{"type":17,"accent_color":12102639,"components":[{"type":10,"content":"## 配置 – LocSim\n一次性配置 LocSim：开发者模式、Wi-Fi 连接和配对文件，使用 Mac、Windows 或 Linux 电脑完成。"},{"type":12,"items":[{"media":{"url":"https://locsim.rockykln.com/og.jpg?v=5"},"description":"配置 – LocSim"}]},{"type":1,"components":[{"type":2,"style":5,"label":"加入测试版","url":"https://testflight.apple.com/join/vyrbctky"},{"type":2,"style":5,"label":"GitHub","url":"https://github.com/Rockykln/locsim"}]}]}}</script>
+<script id="discord:component-embed" type="application/json">{"component":{"type":17,"accent_color":12102639,"components":[{"type":10,"content":"## 配置 – LocSim\n一次性配置 LocSim：在 iOS 27 上直接在 iPhone 上完成，其他版本使用 Mac、Windows 或 Linux 电脑和 USB 线。"},{"type":12,"items":[{"media":{"url":"https://locsim.rockykln.com/og.jpg?v=5"},"description":"配置 – LocSim"}]},{"type":1,"components":[{"type":2,"style":5,"label":"加入测试版","url":"https://testflight.apple.com/join/vyrbctky"},{"type":2,"style":5,"label":"GitHub","url":"https://github.com/Rockykln/locsim"}]}]}}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳到主要内容</a>
@@ -53,53 +53,112 @@
 </header>
 <main id="main">
 <div class="doc wrap"><article><h1>配置</h1>
-<p class="lead">这些步骤只需完成一次，需要一台 Mac、Windows 或 Linux 电脑和一根 USB 线。之后 LocSim 无需电脑即可使用。</p>
-<h2>开始之前</h2>
-<ul>
-<li>iPhone 上已安装 LocSim（iOS 17.4 或更高版本）。</li>
-<li>设备已通过 USB 连接电脑、已解锁，并且已信任此电脑。</li>
-</ul>
-<h2>1. 启用开发者模式</h2>
-<p>前往“设置”&gt;“隐私与安全”&gt;“开发者模式”，打开开关，按提示重启设备，然后确认打开。在 iOS 26 及更早版本中，“隐私与安全”名为“隐私与安全性”。</p>
-<p>只有在设备连接过 Xcode 之后，这个开关才会出现。没有 Xcode 时（例如在 Windows 或 Linux 上），可以用 <a href="https://github.com/doronz88/pymobiledevice3">pymobiledevice3</a> 让它显示出来：</p>
-<pre><code>pymobiledevice3 amfi reveal-developer-mode</code></pre>
-<h2>2. 允许通过 Wi-Fi 连接</h2>
-<p>如果不打开此选项，设备不会在网络上提供配对。</p>
-<ul>
-<li><strong>Mac：</strong>在“访达”中选择设备，然后勾选“接入 Wi-Fi 时显示此 iPhone”。</li>
-<li><strong>Windows：</strong>在“Apple 设备”App 中勾选同一选项。</li>
-<li><strong>Linux：</strong><code>pymobiledevice3 lockdown wifi-connections on</code></li>
-</ul>
-<h2>3. 创建配对文件</h2>
-<p>脚本会下载 <code>idevice-tools</code>，验证其校验和，然后生成 <code>rppairing.plist</code>。你可以先<a href="https://github.com/Rockykln/locsim/tree/e17c08af42abb4d54602838de40e405aaf548a32/tools">阅读脚本</a>。</p>
-<h3>Mac 和 Linux</h3>
-<pre><code>curl -fLO https://raw.githubusercontent.com/Rockykln/locsim/e17c08af42abb4d54602838de40e405aaf548a32/tools/make-pairing.sh</code></pre>
-<p class="checksum">可选，运行前检查：<code>shasum -a 256 make-pairing.sh</code>（Linux：<code>sha256sum make-pairing.sh</code>）必须显示：<code data-sha="make-pairing.sh">edd555376e9df9b78a3576074d343d59d58bbcf304229631ec9a93ed1c2dae62</code></p>
-<pre><code>bash make-pairing.sh</code></pre>
-<p>Linux 还需要 x86_64 电脑、<code>usbmuxd</code> 和 glibc 2.38 或更高版本：Debian 13、Ubuntu 24.04、Fedora 39 或更高版本。</p>
-<h3>Windows</h3>
-<p>需要 64 位 Windows（ARM 电脑需要 Windows 11），以及“Apple 设备”App 或 iTunes。在 PowerShell 中运行：</p>
-<pre><code>curl.exe -fLO https://raw.githubusercontent.com/Rockykln/locsim/e17c08af42abb4d54602838de40e405aaf548a32/tools/make-pairing.ps1</code></pre>
-<p class="checksum">可选检查：<code>Get-FileHash make-pairing.ps1</code> 必须显示：<code data-sha="make-pairing.ps1">51A4365E596C21425292D80442C3355DA7936C7EA59DB35051A4058F92D830F5</code></p>
-<pre><code>powershell -NoProfile -ExecutionPolicy Bypass -File make-pairing.ps1</code></pre>
-<h2>4. 将文件导入 LocSim</h2>
+<p class="lead">这些步骤只需完成一次。在 iOS 27 上只需 iPhone 本身；在 iOS 17.4 至 26 上，需要一台 Mac、Windows 或 Linux 电脑和一根 USB 线。之后 LocSim 无需电脑即可使用。</p>
+<p class="setup-choice">跳转到：<a href="#iphone">装有 iOS 27 的 iPhone</a> · <a href="#mac">Mac</a> · <a href="#windows">Windows</a> · <a href="#linux">Linux</a></p>
+<h2 id="iphone">在 iPhone 上配置（iOS 27）</h2>
+<p>无需电脑，也无需数据线。LocSim 会作为可配对的电脑显示在“设置”中，你在那里确认即可。</p>
 <ol>
-<li>如果已安装 LocSim，脚本会将文件拷贝到 App 中，并从电脑上删除。打开 LocSim，“设置”&gt;“配对”中会显示文件已导入。</li>
-<li>否则，请在“访达”或“Apple 设备”App 的“文件”标签页中，将 <code>rppairing.plist</code> 拷贝到 LocSim 文件夹；打开 LocSim 时，它会自动导入。也可以通过隔空投送将文件发送到设备，然后在 LocSim 的“设置”&gt;“配对”中导入。请勿使用云存储，完成后请从电脑上删除该文件，因为它可以用来访问设备。</li>
+<li>打开开发者模式：前往“设置”&gt;“隐私与安全”&gt;“开发者模式”，按提示重启设备，然后确认打开。如果没有这个开关，请参阅<a href="#developer-mode">下文</a>；这需要用一次电脑。</li>
+<li>在 LocSim 的配置步骤或“设置”&gt;“配对”中轻点“在此 iPhone 上配对”，然后轻点“开始配对”。iOS 询问时，请允许通知和访问本地网络。</li>
+<li>打开“设置”&gt;“隐私与安全”&gt;“开发者模式”，然后轻点 LocSim。输入你的设备密码，再输入 LocSim 显示的 6 位数代码；该代码也会以通知形式显示。</li>
+<li>返回 LocSim：配对文件已导入。继续阅读<a href="#first-location">设定第一个位置</a>。</li>
 </ol>
-<h2>5. 设定第一个位置</h2>
+<p>LocSim 会显示五分钟。配对文件在 iPhone 上生成，绝不会离开这台设备。</p>
+<h2 id="computer">使用电脑（iOS 17.4 或更高版本）</h2>
+<p>所需条件：</p>
+<ul>
+<li>iPhone 上已安装 LocSim。</li>
+<li>一根可传输数据的 USB 线；有些充电线不能传输数据。</li>
+<li>一台 Mac、Windows PC 或 Linux 电脑。大约需要 10 分钟。</li>
+</ul>
+<p>脚本会下载 <code>idevice-tools</code>，验证其校验和，生成配对文件 <code>rppairing.plist</code> 并将其拷贝到 LocSim。它不需要管理员权限。你可以先<a href="https://github.com/Rockykln/locsim/tree/e17c08af42abb4d54602838de40e405aaf548a32/tools">阅读脚本</a>。</p>
+<h3 id="mac">Mac</h3>
+<ol>
+<li>用 USB 连接 iPhone，将其解锁，并在询问时轻点“信任”。</li>
+<li>打开开发者模式：前往“设置”&gt;“隐私与安全”&gt;“开发者模式”，按提示重启设备，然后确认打开。在 iOS 26 及更早版本中，“隐私与安全”名为“隐私与安全性”。如果没有这个开关，请参阅<a href="#developer-mode">下文</a>。</li>
+<li>在“访达”中选择 iPhone，然后勾选“接入 Wi-Fi 时显示此 iPhone”。如果不打开此选项，iPhone 不会在网络上提供配对。</li>
+<li><span>打开“终端”（“应用程序”&gt;“实用工具”），然后运行：</span>
+<pre><code>curl -fLO https://raw.githubusercontent.com/Rockykln/locsim/e17c08af42abb4d54602838de40e405aaf548a32/tools/make-pairing.sh</code></pre>
+<details><summary>可选：运行前检查脚本</summary><p>如果是已发布的脚本，会显示 <code>make-pairing.sh: OK</code>。</p><pre><code>echo "<span data-sha="make-pairing.sh">edd555376e9df9b78a3576074d343d59d58bbcf304229631ec9a93ed1c2dae62</span>  make-pairing.sh" | shasum -a 256 -c</code></pre></details>
+<pre><code>bash make-pairing.sh</code></pre></li>
+<li>脚本最后会显示 <code>Copied into LocSim and removed here.</code> 打开 LocSim，“设置”&gt;“配对”中会显示文件已导入。</li>
+</ol>
+<h3 id="windows">Windows</h3>
+<p>需要 64 位 Windows（ARM 电脑需要 Windows 11），以及 Microsoft Store 中的“Apple 设备”App 或 iTunes。</p>
+<ol>
+<li>用 USB 连接 iPhone，将其解锁，并在询问时轻点“信任”。</li>
+<li>打开开发者模式：前往“设置”&gt;“隐私与安全”&gt;“开发者模式”，按提示重启设备，然后确认打开。在 iOS 26 及更早版本中，“隐私与安全”名为“隐私与安全性”。如果没有这个开关，请参阅<a href="#developer-mode">下文</a>。</li>
+<li>在“Apple 设备”App 中选择 iPhone，然后勾选“接入 Wi-Fi 时显示此 iPhone”。如果不打开此选项，iPhone 不会在网络上提供配对。</li>
+<li><span>从“开始”菜单打开 PowerShell，然后运行：</span>
+<pre><code>curl.exe -fLO https://raw.githubusercontent.com/Rockykln/locsim/e17c08af42abb4d54602838de40e405aaf548a32/tools/make-pairing.ps1</code></pre>
+<details><summary>可选：运行前检查脚本</summary><p>如果是已发布的脚本，会显示 <code>True</code>。</p><pre><code>(Get-FileHash make-pairing.ps1).Hash -eq "<span data-sha="make-pairing.ps1">51A4365E596C21425292D80442C3355DA7936C7EA59DB35051A4058F92D830F5</span>"</code></pre></details>
+<pre><code>powershell -NoProfile -ExecutionPolicy Bypass -File make-pairing.ps1</code></pre>
+<p><code>-ExecutionPolicy Bypass</code> 只对这一次运行有效；Windows 的设置保持不变。</p></li>
+<li>脚本最后会显示 <code>Copied into LocSim and removed here.</code> 打开 LocSim，“设置”&gt;“配对”中会显示文件已导入。</li>
+</ol>
+<h3 id="linux">Linux</h3>
+<p>需要 glibc 2.38 或更高版本的 x86_64 电脑，例如 Debian 13、Ubuntu 24.04、Fedora 39 或更高版本，以及 <code>usbmuxd</code>、<code>curl</code> 和 <code>unzip</code> 软件包：</p>
+<ul>
+<li>Debian、Ubuntu：<code>sudo apt install usbmuxd curl unzip</code></li>
+<li>Fedora：<code>sudo dnf install usbmuxd curl unzip</code></li>
+<li>Arch Linux：<code>sudo pacman -S usbmuxd curl unzip</code></li>
+</ul>
+<ol>
+<li>用 USB 连接 iPhone，将其解锁，并在询问时轻点“信任”。</li>
+<li>打开开发者模式：前往“设置”&gt;“隐私与安全”&gt;“开发者模式”，按提示重启设备，然后确认打开。在 iOS 26 及更早版本中，“隐私与安全”名为“隐私与安全性”。如果没有这个开关，请参阅<a href="#developer-mode">下文</a>。</li>
+<li><span>用 pymobiledevice3 允许通过 Wi-Fi 连接（pipx 请参阅<a href="#developer-mode">下文</a>）。如果不打开此选项，iPhone 不会在网络上提供配对。</span>
+<pre><code>pipx run pymobiledevice3 lockdown wifi-connections on</code></pre></li>
+<li><span>在终端中运行：</span>
+<pre><code>curl -fLO https://raw.githubusercontent.com/Rockykln/locsim/e17c08af42abb4d54602838de40e405aaf548a32/tools/make-pairing.sh</code></pre>
+<details><summary>可选：运行前检查脚本</summary><p>如果是已发布的脚本，会显示 <code>make-pairing.sh: OK</code>。</p><pre><code>echo "<span data-sha="make-pairing.sh">edd555376e9df9b78a3576074d343d59d58bbcf304229631ec9a93ed1c2dae62</span>  make-pairing.sh" | sha256sum -c</code></pre></details>
+<pre><code>bash make-pairing.sh</code></pre></li>
+<li>脚本最后会显示 <code>Copied into LocSim and removed here.</code> 打开 LocSim，“设置”&gt;“配对”中会显示文件已导入。</li>
+</ol>
+<h3 id="developer-mode">如果没有开发者模式开关</h3>
+<p>只有在 iPhone 连接过 Xcode 之后，“设置”中才会出现这个开关。没有 Xcode 时，用 USB 连接 iPhone，然后通过 pipx 运行 <a href="https://github.com/doronz88/pymobiledevice3">pymobiledevice3</a> 让它显示出来：</p>
+<ul>
+<li><span>Mac（如果 macOS 提示安装命令行开发者工具，请同意安装，然后再次运行这些命令）：</span>
+<pre><code>python3 -m pip install --user pipx
+python3 -m pipx run pymobiledevice3 amfi reveal-developer-mode</code></pre></li>
+<li><span>Windows，使用 python.org 或 Microsoft Store 中的 Python：</span>
+<pre><code>py -m pip install --user pipx
+py -m pipx run pymobiledevice3 amfi reveal-developer-mode</code></pre></li>
+<li><span>Linux，先安装 pipx（<code>sudo apt install pipx</code>、<code>sudo dnf install pipx</code> 或 <code>sudo pacman -S python-pipx</code>）：</span>
+<pre><code>pipx run pymobiledevice3 amfi reveal-developer-mode</code></pre></li>
+</ul>
+<p>然后在 iPhone 上打开“设置”&gt;“隐私与安全”&gt;“开发者模式”。</p>
+<h3 id="script-errors">脚本的提示信息</h3>
+<p>如果成功，最后一行是 <code>Copied into LocSim and removed here. Open LocSim to finish.</code> 如果脚本显示以下提示信息并停止：</p>
+<div class="script-errors"><table><thead><tr><th scope="col">提示信息</th><th scope="col">解决方法</th></tr></thead><tbody>
+<tr><td><code>No iPhone or iPad is connected over USB.</code></td><td>使用可传输数据的线缆并换一个 USB 端口，然后解锁 iPhone。Windows：先打开一次“Apple 设备”App。Linux：检查 <code>usbmuxd</code> 是否在运行（<code>systemctl status usbmuxd</code>）。</td></tr>
+<tr><td><code>Pairing failed</code></td><td>解锁 iPhone，轻点“信任”并输入设备密码，然后再次运行脚本。开发者模式必须已打开。</td></tr>
+<tr><td><code>Could not copy the file into LocSim</code></td><td>安装 LocSim，保持 iPhone 解锁并再次运行脚本，或<a href="#copy-by-hand">手动拷贝文件</a>。</td></tr>
+<tr><td><code>More than one iPhone or iPad is connected over USB</code></td><td>断开其他设备。</td></tr>
+<tr><td><code>The Apple USB service (usbmuxd) does not answer</code></td><td>从 Microsoft Store 安装“Apple 设备”App 或安装 iTunes，并在 iPhone 已连接时打开一次，或重启电脑。</td></tr>
+<tr><td><code>This script needs curl</code>, <code>This script needs unzip</code></td><td>使用 <a href="#linux">Linux</a> 部分中的命令安装。</td></tr>
+<tr><td><code>needs glibc 2.38 or newer</code>, <code>Linux on ARM is not supported</code></td><td>请使用 x86_64 上较新的 Linux、Mac 或 Windows。</td></tr>
+<tr><td><code>This is WSL</code>, <code>This is Git Bash</code></td><td>请在 PowerShell 中按照 Windows 的步骤操作。</td></tr>
+<tr><td><code>下载失败</code>, <code>Could not download idevice-tools</code></td><td>检查网络连接。github.com 和 *.githubusercontent.com 必须可以访问，使用代理时也是如此。</td></tr>
+<tr><td><code>Checksum mismatch</code></td><td>下载内容在传输途中被修改，例如被代理修改；没有运行任何内容。请换一个网络重试。</td></tr>
+<tr><td><code>its programs are gone</code></td><td>杀毒软件删除了它们。请在“Windows 安全中心”&gt;“病毒和威胁防护”&gt;“保护历史记录”中查看。</td></tr>
+</tbody></table></div>
+<h3 id="copy-by-hand">如果文件没有拷贝到 LocSim</h3>
+<p>请在“访达”或“Apple 设备”App 的“文件”标签页中，将 <code>rppairing.plist</code> 拷贝到 LocSim 文件夹；打开 LocSim 时，它会自动导入。也可以通过隔空投送将文件发送到 iPhone，然后在 LocSim 的“设置”&gt;“配对”中导入。请勿使用云存储，完成后请从电脑上删除该文件，因为它可以用来访问 iPhone。</p>
+<h2 id="first-location">设定第一个位置</h2>
 <ol>
 <li>接入任意无线局域网并打开 LocSim。</li>
 <li>长按地图、搜索地点或输入坐标，然后轻点“设定位置”。</li>
 <li>iOS 询问时，请允许添加 VPN 配置、访问本地网络和访问位置。LocSim 只用 VPN 配置来访问这台 iPhone；如果选择了其他 VPN，iOS 会将其关闭。</li>
-<li>如果 iOS 未提供开发者磁盘映像，LocSim 会询问一次是否从 GitHub 下载（约 16 MB）。LocSim 也可以不下载，而是使用装有 Xcode 的 Mac 上 <code>/Library/Developer/DeveloperDiskImages/iOS_DDI</code> 中的“Restore”文件夹：将该文件夹拷贝到 iPhone，然后在 LocSim 设置中通过“导入磁盘映像…”选取它。</li>
+<li><span>如果 iOS 未提供开发者磁盘映像，LocSim 会询问一次是否从 GitHub 下载（约 16 MB）。</span>
+<details><summary>不下载时</summary><p>LocSim 也可以使用装有 Xcode 的 Mac 上 <code>/Library/Developer/DeveloperDiskImages/iOS_DDI</code> 中的“Restore”文件夹：将该文件夹拷贝到 iPhone，然后在 LocSim 设置中通过“导入磁盘映像…”选取它。</p></details></li>
 </ol>
 <p>请让 LocSim 在后台保持运行：关闭 LocSim 会恢复真实位置，与“清除”的效果相同。</p>
-<h2>需要重复的步骤</h2>
+<h2 id="repeat">需要重复的步骤</h2>
 <ul>
-<li><strong>重启或更新 iOS 后：</strong>无需任何操作，LocSim 会在需要时自行建立连接。</li>
-<li><strong>清除受信任电脑或“还原位置与隐私”后：</strong>重新创建配对文件（第 3 步和第 4 步）。</li>
-<li><strong>抹掉 iPhone 后：</strong>从第 1 步开始重新配置。</li>
+<li><strong>重启后：</strong>无需任何操作，LocSim 会在需要时自行建立连接。</li>
+<li><strong>更新 iOS 后：</strong>通常无需任何操作。如果配对文件不再有效，请创建新的配对文件；在 iOS 27 上可使用“在此 iPhone 上配对”。</li>
+<li><strong>清除受信任电脑或“还原位置与隐私”后：</strong>重新创建配对文件。</li>
+<li><strong>抹掉 iPhone 后：</strong>从头开始重新配置。</li>
 </ul>
 <p>遇到问题？请查看<a href="/zh/support/">支持</a>页面。</p>
 </article></div>

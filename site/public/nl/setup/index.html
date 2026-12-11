@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Installatie – LocSim</title>
-<meta name="description" content="Stel LocSim eenmalig in: ontwikkelaarsmodus, wifiverbindingen en het koppelingsbestand, met een Mac-, Windows- of Linux-computer.">
+<meta name="description" content="Stel LocSim eenmalig in: op iOS 27 op de iPhone zelf, anders met een Mac-, Windows- of Linux-computer en een USB-kabel.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#fbfafd" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#fbfafd" media="(prefers-color-scheme: dark)">
@@ -24,7 +24,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LocSim">
 <meta property="og:title" content="Installatie – LocSim">
-<meta property="og:description" content="Stel LocSim eenmalig in: ontwikkelaarsmodus, wifiverbindingen en het koppelingsbestand, met een Mac-, Windows- of Linux-computer.">
+<meta property="og:description" content="Stel LocSim eenmalig in: op iOS 27 op de iPhone zelf, anders met een Mac-, Windows- of Linux-computer en een USB-kabel.">
 <meta property="og:url" content="https://locsim.rockykln.com/nl/setup/">
 <meta property="og:locale" content="nl_NL">
 <meta property="og:locale:alternate" content="en_US">
@@ -43,7 +43,7 @@
 <script src="/theme.js"></script>
 <script src="/clipboard.js" defer></script>
 <script src="/copy.js" defer></script>
-<script id="discord:component-embed" type="application/json">{"component":{"type":17,"accent_color":12102639,"components":[{"type":10,"content":"## Installatie – LocSim\nStel LocSim eenmalig in: ontwikkelaarsmodus, wifiverbindingen en het koppelingsbestand, met een Mac-, Windows- of Linux-computer."},{"type":12,"items":[{"media":{"url":"https://locsim.rockykln.com/og.jpg?v=5"},"description":"Installatie – LocSim"}]},{"type":1,"components":[{"type":2,"style":5,"label":"Doe mee aan de bèta","url":"https://testflight.apple.com/join/vyrbctky"},{"type":2,"style":5,"label":"GitHub","url":"https://github.com/Rockykln/locsim"}]}]}}</script>
+<script id="discord:component-embed" type="application/json">{"component":{"type":17,"accent_color":12102639,"components":[{"type":10,"content":"## Installatie – LocSim\nStel LocSim eenmalig in: op iOS 27 op de iPhone zelf, anders met een Mac-, Windows- of Linux-computer en een USB-kabel."},{"type":12,"items":[{"media":{"url":"https://locsim.rockykln.com/og.jpg?v=5"},"description":"Installatie – LocSim"}]},{"type":1,"components":[{"type":2,"style":5,"label":"Doe mee aan de bèta","url":"https://testflight.apple.com/join/vyrbctky"},{"type":2,"style":5,"label":"GitHub","url":"https://github.com/Rockykln/locsim"}]}]}}</script>
 </head>
 <body>
 <a class="skip" href="#main">Naar de inhoud</a>
@@ -53,53 +53,112 @@
 </header>
 <main id="main">
 <div class="doc wrap"><article><h1>Installatie</h1>
-<p class="lead">Dit doe je één keer, met een Mac-, Windows- of Linux-computer en een USB-kabel. Daarna werkt LocSim zonder computer.</p>
-<h2>Voordat je begint</h2>
-<ul>
-<li>LocSim is geïnstalleerd op je iPhone (iOS 17.4 of nieuwer).</li>
-<li>Het apparaat is via USB aangesloten, ontgrendeld en vertrouwt de computer.</li>
-</ul>
-<h2>1. Schakel de ontwikkelaarsmodus in</h2>
-<p>Open Instellingen &gt; Privacy en beveiliging &gt; Ontwikkelaarsmodus, zet de schakelaar aan, herstart en bevestig.</p>
-<p>De schakelaar verschijnt pas nadat het apparaat met Xcode verbonden is geweest. Zonder Xcode, bijvoorbeeld op Windows of Linux, laat je hem verschijnen met <a href="https://github.com/doronz88/pymobiledevice3">pymobiledevice3</a>:</p>
-<pre><code>pymobiledevice3 amfi reveal-developer-mode</code></pre>
-<h2>2. Sta verbindingen via wifi toe</h2>
-<p>Zonder deze stap biedt het apparaat geen koppeling aan op het netwerk.</p>
-<ul>
-<li><strong>Mac:</strong> selecteer het apparaat in de Finder en zet <em>Toon deze iPhone als er wifi is</em> aan.</li>
-<li><strong>Windows:</strong> dezelfde optie in de Apple Apparaten-app.</li>
-<li><strong>Linux:</strong> <code>pymobiledevice3 lockdown wifi-connections on</code></li>
-</ul>
-<h2>3. Maak het koppelingsbestand</h2>
-<p>Het script downloadt <code>idevice-tools</code>, controleert de checksum en schrijft <code>rppairing.plist</code>. Je kunt <a href="https://github.com/Rockykln/locsim/tree/e17c08af42abb4d54602838de40e405aaf548a32/tools">de scripts</a> eerst lezen.</p>
-<h3>Mac en Linux</h3>
-<pre><code>curl -fLO https://raw.githubusercontent.com/Rockykln/locsim/e17c08af42abb4d54602838de40e405aaf548a32/tools/make-pairing.sh</code></pre>
-<p class="checksum">Optioneel, vóór het uitvoeren: <code>shasum -a 256 make-pairing.sh</code> (Linux: <code>sha256sum make-pairing.sh</code>) moet tonen: <code data-sha="make-pairing.sh">edd555376e9df9b78a3576074d343d59d58bbcf304229631ec9a93ed1c2dae62</code></p>
-<pre><code>bash make-pairing.sh</code></pre>
-<p>Linux (alleen x86_64) heeft ook <code>usbmuxd</code> en glibc 2.38 of nieuwer nodig: Debian 13, Ubuntu 24.04, Fedora 39 of nieuwer.</p>
-<h3>Windows</h3>
-<p>Vereist 64-bits Windows (op ARM Windows 11) en de Apple Apparaten-app of iTunes. In PowerShell:</p>
-<pre><code>curl.exe -fLO https://raw.githubusercontent.com/Rockykln/locsim/e17c08af42abb4d54602838de40e405aaf548a32/tools/make-pairing.ps1</code></pre>
-<p class="checksum">Optionele controle: <code>Get-FileHash make-pairing.ps1</code> moet tonen: <code data-sha="make-pairing.ps1">51A4365E596C21425292D80442C3355DA7936C7EA59DB35051A4058F92D830F5</code></p>
-<pre><code>powershell -NoProfile -ExecutionPolicy Bypass -File make-pairing.ps1</code></pre>
-<h2>4. Importeer het bestand in LocSim</h2>
+<p class="lead">Dit doe je één keer. Op iOS 27 is de iPhone genoeg; op iOS 17.4 tot en met 26 heb je een Mac-, Windows- of Linux-computer en een USB-kabel nodig. Daarna werkt LocSim zonder computer.</p>
+<p class="setup-choice">Ga naar: <a href="#iphone">iPhone met iOS 27</a> · <a href="#mac">Mac</a> · <a href="#windows">Windows</a> · <a href="#linux">Linux</a></p>
+<h2 id="iphone">Op de iPhone (iOS 27)</h2>
+<p>Zonder computer en zonder kabel. LocSim verschijnt in Instellingen als computer om mee te koppelen, en je bevestigt daar.</p>
 <ol>
-<li>Als LocSim is geïnstalleerd, kopieert het script het bestand naar de app en verwijdert het van de computer. Open LocSim; bij Instellingen &gt; Koppeling staat het bestand als geïmporteerd.</li>
-<li>Kopieer anders <code>rppairing.plist</code> naar de LocSim-map in het tabblad Bestanden van de Finder of de Apple Apparaten-app; LocSim neemt het bij het openen vanzelf over. Of stuur het met AirDrop naar het apparaat en importeer het bij LocSim &gt; Instellingen &gt; Koppeling. Gebruik geen cloudopslag en verwijder het bestand daarna van de computer, want het geeft toegang tot het apparaat.</li>
+<li>Schakel de ontwikkelaarsmodus in: Instellingen &gt; Privacy en beveiliging &gt; Ontwikkelaarsmodus, herstart en bevestig. Ontbreekt de schakelaar, zie dan <a href="#developer-mode">hieronder</a>; daarvoor heb je één keer een computer nodig.</li>
+<li>Tik in LocSim op ‘Koppel op deze iPhone’, in de configuratiestappen of bij Instellingen &gt; Koppeling, en daarna op ‘Start koppeling’. Sta meldingen en toegang tot het lokale netwerk toe als iOS erom vraagt.</li>
+<li>Open Instellingen &gt; Privacy en beveiliging &gt; Ontwikkelaarsmodus en tik op LocSim. Voer je toegangscode in en daarna de 6-cijferige code van LocSim; die verschijnt ook als melding.</li>
+<li>Ga terug naar LocSim: het koppelingsbestand is geïmporteerd. Ga verder met <a href="#first-location">Stel je eerste locatie in</a>.</li>
 </ol>
-<h2>5. Stel je eerste locatie in</h2>
+<p>LocSim blijft vijf minuten zichtbaar. Het koppelingsbestand wordt op de iPhone gemaakt en verlaat die nooit.</p>
+<h2 id="computer">Met een computer (iOS 17.4 en later)</h2>
+<p>Wat je nodig hebt:</p>
+<ul>
+<li>LocSim geïnstalleerd op de iPhone.</li>
+<li>Een USB-kabel die data overdraagt; sommige oplaadkabels doen dat niet.</li>
+<li>Een Mac, een Windows-pc of een Linux-computer. Het duurt ongeveer 10 minuten.</li>
+</ul>
+<p>Het script downloadt <code>idevice-tools</code>, controleert de checksum, maakt het koppelingsbestand <code>rppairing.plist</code> en kopieert het naar LocSim. Het heeft geen beheerdersrechten nodig. Je kunt <a href="https://github.com/Rockykln/locsim/tree/e17c08af42abb4d54602838de40e405aaf548a32/tools">de scripts</a> eerst lezen.</p>
+<h3 id="mac">Mac</h3>
+<ol>
+<li>Verbind de iPhone via USB, ontgrendel hem en tik op ‘Vertrouw’ als hij erom vraagt.</li>
+<li>Schakel de ontwikkelaarsmodus in: Instellingen &gt; Privacy en beveiliging &gt; Ontwikkelaarsmodus, herstart en bevestig. Ontbreekt de schakelaar, zie dan <a href="#developer-mode">hieronder</a>.</li>
+<li>Selecteer de iPhone in de Finder en zet <em>Toon deze iPhone als er wifi is</em> aan. Zonder deze instelling biedt de iPhone het koppelen niet aan op het netwerk.</li>
+<li><span>Open Terminal (Programma's &gt; Hulpprogramma's) en voer uit:</span>
+<pre><code>curl -fLO https://raw.githubusercontent.com/Rockykln/locsim/e17c08af42abb4d54602838de40e405aaf548a32/tools/make-pairing.sh</code></pre>
+<details><summary>Optioneel: controleer het script voordat je het uitvoert</summary><p>Is het het gepubliceerde script, dan toont dit <code>make-pairing.sh: OK</code>.</p><pre><code>echo "<span data-sha="make-pairing.sh">edd555376e9df9b78a3576074d343d59d58bbcf304229631ec9a93ed1c2dae62</span>  make-pairing.sh" | shasum -a 256 -c</code></pre></details>
+<pre><code>bash make-pairing.sh</code></pre></li>
+<li>Het script eindigt met <code>Copied into LocSim and removed here.</code> Open LocSim: bij Instellingen &gt; Koppeling staat het bestand als geïmporteerd.</li>
+</ol>
+<h3 id="windows">Windows</h3>
+<p>Vereist 64-bit Windows (op ARM Windows 11) en de Apple Apparaten-app uit de Microsoft Store, of iTunes.</p>
+<ol>
+<li>Verbind de iPhone via USB, ontgrendel hem en tik op ‘Vertrouw’ als hij erom vraagt.</li>
+<li>Schakel de ontwikkelaarsmodus in: Instellingen &gt; Privacy en beveiliging &gt; Ontwikkelaarsmodus, herstart en bevestig. Ontbreekt de schakelaar, zie dan <a href="#developer-mode">hieronder</a>.</li>
+<li>Selecteer de iPhone in de Apple Apparaten-app en zet <em>Toon deze iPhone als er wifi is</em> aan. Zonder deze instelling biedt de iPhone het koppelen niet aan op het netwerk.</li>
+<li><span>Open PowerShell via het menu Start en voer uit:</span>
+<pre><code>curl.exe -fLO https://raw.githubusercontent.com/Rockykln/locsim/e17c08af42abb4d54602838de40e405aaf548a32/tools/make-pairing.ps1</code></pre>
+<details><summary>Optioneel: controleer het script voordat je het uitvoert</summary><p>Is het het gepubliceerde script, dan toont dit <code>True</code>.</p><pre><code>(Get-FileHash make-pairing.ps1).Hash -eq "<span data-sha="make-pairing.ps1">51A4365E596C21425292D80442C3355DA7936C7EA59DB35051A4058F92D830F5</span>"</code></pre></details>
+<pre><code>powershell -NoProfile -ExecutionPolicy Bypass -File make-pairing.ps1</code></pre>
+<p><code>-ExecutionPolicy Bypass</code> geldt alleen voor deze ene keer; de instellingen van Windows blijven zoals ze zijn.</p></li>
+<li>Het script eindigt met <code>Copied into LocSim and removed here.</code> Open LocSim: bij Instellingen &gt; Koppeling staat het bestand als geïmporteerd.</li>
+</ol>
+<h3 id="linux">Linux</h3>
+<p>Vereist een x86_64-computer met glibc 2.38 of nieuwer, zoals Debian 13, Ubuntu 24.04 of Fedora 39 en later, en de pakketten usbmuxd, curl en unzip:</p>
+<ul>
+<li>Debian, Ubuntu: <code>sudo apt install usbmuxd curl unzip</code></li>
+<li>Fedora: <code>sudo dnf install usbmuxd curl unzip</code></li>
+<li>Arch Linux: <code>sudo pacman -S usbmuxd curl unzip</code></li>
+</ul>
+<ol>
+<li>Verbind de iPhone via USB, ontgrendel hem en tik op ‘Vertrouw’ als hij erom vraagt.</li>
+<li>Schakel de ontwikkelaarsmodus in: Instellingen &gt; Privacy en beveiliging &gt; Ontwikkelaarsmodus, herstart en bevestig. Ontbreekt de schakelaar, zie dan <a href="#developer-mode">hieronder</a>.</li>
+<li><span>Sta verbindingen via wifi toe met pymobiledevice3 (voor pipx, zie <a href="#developer-mode">hieronder</a>). Zonder deze instelling biedt de iPhone het koppelen niet aan op het netwerk.</span>
+<pre><code>pipx run pymobiledevice3 lockdown wifi-connections on</code></pre></li>
+<li><span>Voer in een terminal uit:</span>
+<pre><code>curl -fLO https://raw.githubusercontent.com/Rockykln/locsim/e17c08af42abb4d54602838de40e405aaf548a32/tools/make-pairing.sh</code></pre>
+<details><summary>Optioneel: controleer het script voordat je het uitvoert</summary><p>Is het het gepubliceerde script, dan toont dit <code>make-pairing.sh: OK</code>.</p><pre><code>echo "<span data-sha="make-pairing.sh">edd555376e9df9b78a3576074d343d59d58bbcf304229631ec9a93ed1c2dae62</span>  make-pairing.sh" | sha256sum -c</code></pre></details>
+<pre><code>bash make-pairing.sh</code></pre></li>
+<li>Het script eindigt met <code>Copied into LocSim and removed here.</code> Open LocSim: bij Instellingen &gt; Koppeling staat het bestand als geïmporteerd.</li>
+</ol>
+<h3 id="developer-mode">Als de schakelaar voor de ontwikkelaarsmodus ontbreekt</h3>
+<p>Instellingen toont de schakelaar pas nadat de iPhone met Xcode verbonden is geweest. Zonder Xcode verbind je de iPhone via USB en laat je de schakelaar verschijnen met <a href="https://github.com/doronz88/pymobiledevice3">pymobiledevice3</a>, gestart via pipx:</p>
+<ul>
+<li><span>Mac (biedt macOS aan de opdrachtregelontwikkelaarstools te installeren, ga dan akkoord en voer de opdrachten opnieuw uit):</span>
+<pre><code>python3 -m pip install --user pipx
+python3 -m pipx run pymobiledevice3 amfi reveal-developer-mode</code></pre></li>
+<li><span>Windows, met Python van python.org of uit de Microsoft Store:</span>
+<pre><code>py -m pip install --user pipx
+py -m pipx run pymobiledevice3 amfi reveal-developer-mode</code></pre></li>
+<li><span>Linux, nadat je pipx hebt geïnstalleerd (<code>sudo apt install pipx</code>, <code>sudo dnf install pipx</code> of <code>sudo pacman -S python-pipx</code>):</span>
+<pre><code>pipx run pymobiledevice3 amfi reveal-developer-mode</code></pre></li>
+</ul>
+<p>Open daarna op de iPhone Instellingen &gt; Privacy en beveiliging &gt; Ontwikkelaarsmodus.</p>
+<h3 id="script-errors">Wat het script meldt</h3>
+<p>Als het gelukt is, is de laatste regel <code>Copied into LocSim and removed here. Open LocSim to finish.</code> Stopt het in plaats daarvan met een melding:</p>
+<div class="script-errors"><table><thead><tr><th scope="col">Melding</th><th scope="col">Wat te doen</th></tr></thead><tbody>
+<tr><td><code>No iPhone or iPad is connected over USB.</code></td><td>Gebruik een kabel die data overdraagt en een andere USB-poort, en ontgrendel de iPhone. Windows: open de Apple Apparaten-app één keer. Linux: controleer of usbmuxd draait (<code>systemctl status usbmuxd</code>).</td></tr>
+<tr><td><code>Pairing failed</code></td><td>Ontgrendel de iPhone, tik op ‘Vertrouw’, voer de toegangscode in en start het script opnieuw. De ontwikkelaarsmodus moet aan staan.</td></tr>
+<tr><td><code>Could not copy the file into LocSim</code></td><td>Installeer LocSim, houd de iPhone ontgrendeld en start het script opnieuw, of <a href="#copy-by-hand">kopieer het bestand met de hand</a>.</td></tr>
+<tr><td><code>More than one iPhone or iPad is connected over USB</code></td><td>Koppel de andere apparaten los.</td></tr>
+<tr><td><code>The Apple USB service (usbmuxd) does not answer</code></td><td>Installeer de Apple Apparaten-app uit de Microsoft Store, of iTunes, en open die één keer met de iPhone aangesloten, of herstart de computer.</td></tr>
+<tr><td><code>This script needs curl</code>, <code>This script needs unzip</code></td><td>Installeer ze met de opdrachten in het gedeelte <a href="#linux">Linux</a>.</td></tr>
+<tr><td><code>needs glibc 2.38 or newer</code>, <code>Linux on ARM is not supported</code></td><td>Gebruik een nieuwere Linux op x86_64, een Mac of Windows.</td></tr>
+<tr><td><code>This is WSL</code>, <code>This is Git Bash</code></td><td>Volg de stappen voor Windows in PowerShell.</td></tr>
+<tr><td><code>Download failed</code>, <code>Could not download idevice-tools</code></td><td>Controleer de internetverbinding. github.com en *.githubusercontent.com moeten bereikbaar zijn, ook achter een proxy.</td></tr>
+<tr><td><code>Checksum mismatch</code></td><td>De download is onderweg gewijzigd, bijvoorbeeld door een proxy; er is niets uitgevoerd. Probeer een ander netwerk.</td></tr>
+<tr><td><code>its programs are gone</code></td><td>Antivirussoftware heeft ze verwijderd. Kijk bij Windows-beveiliging &gt; Bescherming tegen virussen en bedreigingen &gt; Beveiligingsgeschiedenis.</td></tr>
+</tbody></table></div>
+<h3 id="copy-by-hand">Als het bestand niet naar LocSim is gekopieerd</h3>
+<p>Kopieer <code>rppairing.plist</code> naar de LocSim-map in het tabblad Bestanden van de Finder of de Apple Apparaten-app; LocSim neemt het bij het openen vanzelf over. Of stuur het met AirDrop naar de iPhone en importeer het bij LocSim &gt; Instellingen &gt; Koppeling. Gebruik geen cloudopslag en verwijder het bestand daarna van de computer, want het geeft toegang tot de iPhone.</p>
+<h2 id="first-location">Stel je eerste locatie in</h2>
 <ol>
 <li>Maak verbinding met een wifinetwerk en open LocSim.</li>
 <li>Houd de kaart ingedrukt, zoek een plaats of voer coördinaten in en tik op ‘Stel locatie in’.</li>
 <li>Sta de VPN-configuratie, toegang tot het lokale netwerk en toegang tot je locatie toe als iOS erom vraagt. LocSim gebruikt de VPN-configuratie alleen om deze iPhone te bereiken; als er een andere VPN is geselecteerd, schakelt iOS die uit.</li>
-<li>Heeft iOS de Developer Disk Image niet geleverd, dan vraagt LocSim één keer of het die van GitHub mag downloaden, ongeveer 16 MB. In plaats van de download kan LocSim de map Restore uit <code>/Library/Developer/DeveloperDiskImages/iOS_DDI</code> op een Mac met Xcode gebruiken: kopieer de map naar de iPhone en kies hem met ‘Importeer schijfkopie…’ in de instellingen van LocSim.</li>
+<li><span>Heeft iOS de Developer Disk Image niet geleverd, dan vraagt LocSim één keer of het die van GitHub mag downloaden, ongeveer 16 MB.</span>
+<details><summary>Zonder de download</summary><p>LocSim kan de map Restore uit <code>/Library/Developer/DeveloperDiskImages/iOS_DDI</code> op een Mac met Xcode gebruiken: kopieer de map naar de iPhone en kies hem met ‘Importeer schijfkopie…’ in de instellingen van LocSim.</p></details></li>
 </ol>
 <p>Laat LocSim op de achtergrond draaien: sluiten zet de echte locatie terug, net als ‘Herstel’.</p>
-<h2>Wat je moet herhalen</h2>
+<h2 id="repeat">Wat je moet herhalen</h2>
 <ul>
-<li><strong>Na een herstart of iOS-update:</strong> niets, LocSim start zijn verbinding wanneer dat nodig is.</li>
-<li><strong>Na het wissen van vertrouwde computers of ‘Herstel locatie en privacy’:</strong> maak een nieuw koppelingsbestand (stap 3 en 4).</li>
-<li><strong>Na het wissen van de iPhone:</strong> stel alles opnieuw in vanaf stap 1.</li>
+<li><strong>Na een herstart:</strong> niets, LocSim start zijn verbinding wanneer dat nodig is.</li>
+<li><strong>Na een iOS-update:</strong> meestal niets. Werkt het koppelingsbestand niet meer, maak dan een nieuw; op iOS 27 met ‘Koppel op deze iPhone’.</li>
+<li><strong>Na het wissen van vertrouwde computers of ‘Herstel locatie en privacy’:</strong> maak een nieuw koppelingsbestand.</li>
+<li><strong>Na het wissen van de iPhone:</strong> stel alles opnieuw in vanaf het begin.</li>
 </ul>
 <p>Werkt iets niet? Zie <a href="/nl/support/">Support</a>.</p>
 </article></div>

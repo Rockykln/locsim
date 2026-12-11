@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Configurazione – LocSim</title>
-<meta name="description" content="Configura LocSim una volta: Modalità sviluppatore, connessioni Wi-Fi e file di abbinamento, con un computer Mac, Windows o Linux.">
+<meta name="description" content="Configura LocSim una volta: su iOS 27 direttamente sull’iPhone, altrimenti con un computer Mac, Windows o Linux e un cavo USB.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#fbfafd" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#fbfafd" media="(prefers-color-scheme: dark)">
@@ -24,7 +24,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LocSim">
 <meta property="og:title" content="Configurazione – LocSim">
-<meta property="og:description" content="Configura LocSim una volta: Modalità sviluppatore, connessioni Wi-Fi e file di abbinamento, con un computer Mac, Windows o Linux.">
+<meta property="og:description" content="Configura LocSim una volta: su iOS 27 direttamente sull’iPhone, altrimenti con un computer Mac, Windows o Linux e un cavo USB.">
 <meta property="og:url" content="https://locsim.rockykln.com/it/setup/">
 <meta property="og:locale" content="it_IT">
 <meta property="og:locale:alternate" content="en_US">
@@ -43,7 +43,7 @@
 <script src="/theme.js"></script>
 <script src="/clipboard.js" defer></script>
 <script src="/copy.js" defer></script>
-<script id="discord:component-embed" type="application/json">{"component":{"type":17,"accent_color":12102639,"components":[{"type":10,"content":"## Configurazione – LocSim\nConfigura LocSim una volta: Modalità sviluppatore, connessioni Wi-Fi e file di abbinamento, con un computer Mac, Windows o Linux."},{"type":12,"items":[{"media":{"url":"https://locsim.rockykln.com/og.jpg?v=5"},"description":"Configurazione – LocSim"}]},{"type":1,"components":[{"type":2,"style":5,"label":"Partecipa alla beta","url":"https://testflight.apple.com/join/vyrbctky"},{"type":2,"style":5,"label":"GitHub","url":"https://github.com/Rockykln/locsim"}]}]}}</script>
+<script id="discord:component-embed" type="application/json">{"component":{"type":17,"accent_color":12102639,"components":[{"type":10,"content":"## Configurazione – LocSim\nConfigura LocSim una volta: su iOS 27 direttamente sull’iPhone, altrimenti con un computer Mac, Windows o Linux e un cavo USB."},{"type":12,"items":[{"media":{"url":"https://locsim.rockykln.com/og.jpg?v=5"},"description":"Configurazione – LocSim"}]},{"type":1,"components":[{"type":2,"style":5,"label":"Partecipa alla beta","url":"https://testflight.apple.com/join/vyrbctky"},{"type":2,"style":5,"label":"GitHub","url":"https://github.com/Rockykln/locsim"}]}]}}</script>
 </head>
 <body>
 <a class="skip" href="#main">Vai al contenuto</a>
@@ -53,53 +53,112 @@
 </header>
 <main id="main">
 <div class="doc wrap"><article><h1>Configurazione</h1>
-<p class="lead">Lo fai una volta sola, con un computer Mac, Windows o Linux e un cavo USB. Dopo, LocSim funziona senza computer.</p>
-<h2>Prima di iniziare</h2>
-<ul>
-<li>LocSim è installato sul tuo iPhone (iOS 17.4 o versioni successive).</li>
-<li>Il dispositivo è collegato via USB, sbloccato e ha autorizzato il computer.</li>
-</ul>
-<h2>1. Attiva Modalità sviluppatore</h2>
-<p>Apri Impostazioni &gt; Privacy e sicurezza &gt; Modalità sviluppatore, attivala, riavvia e conferma.</p>
-<p>L’interruttore compare solo dopo che il dispositivo è stato collegato a Xcode. Senza Xcode, ad esempio su Windows o Linux, puoi farlo comparire con <a href="https://github.com/doronz88/pymobiledevice3">pymobiledevice3</a>:</p>
-<pre><code>pymobiledevice3 amfi reveal-developer-mode</code></pre>
-<h2>2. Consenti connessioni tramite Wi-Fi</h2>
-<p>Senza questa opzione, il dispositivo non offre l’abbinamento in rete.</p>
-<ul>
-<li><strong>Mac:</strong> seleziona il dispositivo nel Finder e attiva <em>Mostra questo iPhone quando connesso alla rete Wi-Fi</em>.</li>
-<li><strong>Windows:</strong> la stessa opzione nell’app Dispositivi Apple.</li>
-<li><strong>Linux:</strong> <code>pymobiledevice3 lockdown wifi-connections on</code></li>
-</ul>
-<h2>3. Crea il file di abbinamento</h2>
-<p>Lo script scarica <code>idevice-tools</code>, ne verifica il checksum e scrive <code>rppairing.plist</code>. Puoi prima <a href="https://github.com/Rockykln/locsim/tree/e17c08af42abb4d54602838de40e405aaf548a32/tools">leggere gli script</a>.</p>
-<h3>Mac e Linux</h3>
-<pre><code>curl -fLO https://raw.githubusercontent.com/Rockykln/locsim/e17c08af42abb4d54602838de40e405aaf548a32/tools/make-pairing.sh</code></pre>
-<p class="checksum">Facoltativo, prima di eseguirlo: <code>shasum -a 256 make-pairing.sh</code> (Linux: <code>sha256sum make-pairing.sh</code>) deve mostrare: <code data-sha="make-pairing.sh">edd555376e9df9b78a3576074d343d59d58bbcf304229631ec9a93ed1c2dae62</code></p>
-<pre><code>bash make-pairing.sh</code></pre>
-<p>Su Linux (solo x86_64) servono anche <code>usbmuxd</code> e glibc 2.38 o successiva: Debian 13, Ubuntu 24.04, Fedora 39 o successive.</p>
-<h3>Windows</h3>
-<p>Richiede Windows a 64 bit (su ARM, Windows 11) e l’app Dispositivi Apple o iTunes. In PowerShell:</p>
-<pre><code>curl.exe -fLO https://raw.githubusercontent.com/Rockykln/locsim/e17c08af42abb4d54602838de40e405aaf548a32/tools/make-pairing.ps1</code></pre>
-<p class="checksum">Verifica facoltativa: <code>Get-FileHash make-pairing.ps1</code> deve mostrare: <code data-sha="make-pairing.ps1">51A4365E596C21425292D80442C3355DA7936C7EA59DB35051A4058F92D830F5</code></p>
-<pre><code>powershell -NoProfile -ExecutionPolicy Bypass -File make-pairing.ps1</code></pre>
-<h2>4. Importa il file in LocSim</h2>
+<p class="lead">Lo fai una volta sola. Su iOS 27 basta l’iPhone; su iOS da 17.4 a 26 ti servono un computer Mac, Windows o Linux e un cavo USB. Dopo, LocSim funziona senza computer.</p>
+<p class="setup-choice">Vai a: <a href="#iphone">iPhone con iOS 27</a> · <a href="#mac">Mac</a> · <a href="#windows">Windows</a> · <a href="#linux">Linux</a></p>
+<h2 id="iphone">Sull’iPhone (iOS 27)</h2>
+<p>Senza computer e senza cavo. LocSim compare in Impostazioni come computer con cui abbinare l’iPhone, e tu confermi lì.</p>
 <ol>
-<li>Se LocSim è installato, lo script copia il file nell’app e lo elimina dal computer. Apri LocSim: in Impostazioni &gt; Abbinamento il file risulta importato.</li>
-<li>Altrimenti copia <code>rppairing.plist</code> nella cartella di LocSim nel pannello File del Finder o dell’app Dispositivi Apple; LocSim lo acquisisce da solo all’apertura. Oppure invialo al dispositivo con AirDrop e importalo da LocSim &gt; Impostazioni &gt; Abbinamento. Evita i servizi cloud e poi elimina il file dal computer, perché consente l’accesso al dispositivo.</li>
+<li>Attiva Modalità sviluppatore: Impostazioni &gt; Privacy e sicurezza &gt; Modalità sviluppatore, riavvia e conferma. Se l’interruttore non c’è, vedi <a href="#developer-mode">più sotto</a>; in quel caso serve una volta un computer.</li>
+<li>In LocSim, tocca “Abbina su questo iPhone”, nei passaggi di configurazione o in Impostazioni &gt; Abbinamento, poi “Avvia abbinamento”. Consenti le notifiche e l’accesso alla rete locale quando iOS lo chiede.</li>
+<li>Apri Impostazioni &gt; Privacy e sicurezza &gt; Modalità sviluppatore e tocca LocSim. Inserisci il tuo codice, poi il codice a 6 cifre di LocSim; compare anche in una notifica.</li>
+<li>Torna su LocSim: il file di abbinamento è importato. Continua con <a href="#first-location">Imposta la tua prima posizione</a>.</li>
 </ol>
-<h2>5. Imposta la tua prima posizione</h2>
+<p>LocSim resta visibile per cinque minuti. Il file di abbinamento viene creato sull’iPhone e non lo lascia mai.</p>
+<h2 id="computer">Con un computer (iOS 17.4 e successivi)</h2>
+<p>Cosa ti serve:</p>
+<ul>
+<li>LocSim installato sull’iPhone.</li>
+<li>Un cavo USB che trasmette dati; alcuni cavi di ricarica non lo fanno.</li>
+<li>Un Mac, un PC Windows o un computer Linux. Ci vogliono circa 10 minuti.</li>
+</ul>
+<p>Lo script scarica <code>idevice-tools</code>, ne verifica il checksum, crea il file di abbinamento <code>rppairing.plist</code> e lo copia in LocSim. Non servono diritti di amministratore. Puoi <a href="https://github.com/Rockykln/locsim/tree/e17c08af42abb4d54602838de40e405aaf548a32/tools">leggere gli script</a> prima.</p>
+<h3 id="mac">Mac</h3>
+<ol>
+<li>Collega l’iPhone via USB, sbloccalo e tocca “Autorizza” quando lo chiede.</li>
+<li>Attiva Modalità sviluppatore: Impostazioni &gt; Privacy e sicurezza &gt; Modalità sviluppatore, riavvia e conferma. Se l’interruttore non c’è, vedi <a href="#developer-mode">più sotto</a>.</li>
+<li>Nel Finder, seleziona l’iPhone e attiva <em>Mostra questo iPhone quando connesso alla rete Wi-Fi</em>. Senza questa opzione l’iPhone non offre l’abbinamento sulla rete.</li>
+<li><span>Apri Terminale (Applicazioni &gt; Utility) ed esegui:</span>
+<pre><code>curl -fLO https://raw.githubusercontent.com/Rockykln/locsim/e17c08af42abb4d54602838de40e405aaf548a32/tools/make-pairing.sh</code></pre>
+<details><summary>Facoltativo: verifica lo script prima di eseguirlo</summary><p>Se è lo script pubblicato, mostra <code>make-pairing.sh: OK</code>.</p><pre><code>echo "<span data-sha="make-pairing.sh">edd555376e9df9b78a3576074d343d59d58bbcf304229631ec9a93ed1c2dae62</span>  make-pairing.sh" | shasum -a 256 -c</code></pre></details>
+<pre><code>bash make-pairing.sh</code></pre></li>
+<li>Lo script termina con <code>Copied into LocSim and removed here.</code> Apri LocSim: in Impostazioni &gt; Abbinamento il file risulta importato.</li>
+</ol>
+<h3 id="windows">Windows</h3>
+<p>Richiede Windows a 64 bit (su ARM, Windows 11) e l’app Dispositivi Apple dal Microsoft Store, oppure iTunes.</p>
+<ol>
+<li>Collega l’iPhone via USB, sbloccalo e tocca “Autorizza” quando lo chiede.</li>
+<li>Attiva Modalità sviluppatore: Impostazioni &gt; Privacy e sicurezza &gt; Modalità sviluppatore, riavvia e conferma. Se l’interruttore non c’è, vedi <a href="#developer-mode">più sotto</a>.</li>
+<li>Nell’app Dispositivi Apple, seleziona l’iPhone e attiva <em>Mostra questo iPhone quando connesso alla rete Wi-Fi</em>. Senza questa opzione l’iPhone non offre l’abbinamento sulla rete.</li>
+<li><span>Apri PowerShell dal menu Start ed esegui:</span>
+<pre><code>curl.exe -fLO https://raw.githubusercontent.com/Rockykln/locsim/e17c08af42abb4d54602838de40e405aaf548a32/tools/make-pairing.ps1</code></pre>
+<details><summary>Facoltativo: verifica lo script prima di eseguirlo</summary><p>Se è lo script pubblicato, mostra <code>True</code>.</p><pre><code>(Get-FileHash make-pairing.ps1).Hash -eq "<span data-sha="make-pairing.ps1">51A4365E596C21425292D80442C3355DA7936C7EA59DB35051A4058F92D830F5</span>"</code></pre></details>
+<pre><code>powershell -NoProfile -ExecutionPolicy Bypass -File make-pairing.ps1</code></pre>
+<p><code>-ExecutionPolicy Bypass</code> vale solo per questa esecuzione; le impostazioni di Windows restano invariate.</p></li>
+<li>Lo script termina con <code>Copied into LocSim and removed here.</code> Apri LocSim: in Impostazioni &gt; Abbinamento il file risulta importato.</li>
+</ol>
+<h3 id="linux">Linux</h3>
+<p>Richiede un computer x86_64 con glibc 2.38 o più recente, come Debian 13, Ubuntu 24.04 o Fedora 39 e successivi, e i pacchetti usbmuxd, curl e unzip:</p>
+<ul>
+<li>Debian, Ubuntu: <code>sudo apt install usbmuxd curl unzip</code></li>
+<li>Fedora: <code>sudo dnf install usbmuxd curl unzip</code></li>
+<li>Arch Linux: <code>sudo pacman -S usbmuxd curl unzip</code></li>
+</ul>
+<ol>
+<li>Collega l’iPhone via USB, sbloccalo e tocca “Autorizza” quando lo chiede.</li>
+<li>Attiva Modalità sviluppatore: Impostazioni &gt; Privacy e sicurezza &gt; Modalità sviluppatore, riavvia e conferma. Se l’interruttore non c’è, vedi <a href="#developer-mode">più sotto</a>.</li>
+<li><span>Consenti le connessioni tramite Wi-Fi con pymobiledevice3 (per pipx vedi <a href="#developer-mode">più sotto</a>). Senza questa opzione l’iPhone non offre l’abbinamento sulla rete.</span>
+<pre><code>pipx run pymobiledevice3 lockdown wifi-connections on</code></pre></li>
+<li><span>In un terminale, esegui:</span>
+<pre><code>curl -fLO https://raw.githubusercontent.com/Rockykln/locsim/e17c08af42abb4d54602838de40e405aaf548a32/tools/make-pairing.sh</code></pre>
+<details><summary>Facoltativo: verifica lo script prima di eseguirlo</summary><p>Se è lo script pubblicato, mostra <code>make-pairing.sh: OK</code>.</p><pre><code>echo "<span data-sha="make-pairing.sh">edd555376e9df9b78a3576074d343d59d58bbcf304229631ec9a93ed1c2dae62</span>  make-pairing.sh" | sha256sum -c</code></pre></details>
+<pre><code>bash make-pairing.sh</code></pre></li>
+<li>Lo script termina con <code>Copied into LocSim and removed here.</code> Apri LocSim: in Impostazioni &gt; Abbinamento il file risulta importato.</li>
+</ol>
+<h3 id="developer-mode">Se l’interruttore di Modalità sviluppatore non c’è</h3>
+<p>Impostazioni mostra l’interruttore solo dopo che l’iPhone è stato collegato a Xcode. Senza Xcode, collega l’iPhone via USB e fallo comparire con <a href="https://github.com/doronz88/pymobiledevice3">pymobiledevice3</a>, avviato tramite pipx:</p>
+<ul>
+<li><span>Mac (se macOS propone di installare gli strumenti di sviluppo da riga di comando, accetta ed esegui di nuovo i comandi):</span>
+<pre><code>python3 -m pip install --user pipx
+python3 -m pipx run pymobiledevice3 amfi reveal-developer-mode</code></pre></li>
+<li><span>Windows, con Python da python.org o dal Microsoft Store:</span>
+<pre><code>py -m pip install --user pipx
+py -m pipx run pymobiledevice3 amfi reveal-developer-mode</code></pre></li>
+<li><span>Linux, dopo aver installato pipx (<code>sudo apt install pipx</code>, <code>sudo dnf install pipx</code> o <code>sudo pacman -S python-pipx</code>):</span>
+<pre><code>pipx run pymobiledevice3 amfi reveal-developer-mode</code></pre></li>
+</ul>
+<p>Poi apri Impostazioni &gt; Privacy e sicurezza &gt; Modalità sviluppatore sull’iPhone.</p>
+<h3 id="script-errors">Cosa dice lo script</h3>
+<p>Se ha funzionato, l’ultima riga è <code>Copied into LocSim and removed here. Open LocSim to finish.</code> Se invece si ferma con un messaggio:</p>
+<div class="script-errors"><table><thead><tr><th scope="col">Messaggio</th><th scope="col">Cosa fare</th></tr></thead><tbody>
+<tr><td><code>No iPhone or iPad is connected over USB.</code></td><td>Usa un cavo che trasmette dati e un’altra porta USB, e sblocca l’iPhone. Windows: apri una volta l’app Dispositivi Apple. Linux: controlla che usbmuxd sia in esecuzione (<code>systemctl status usbmuxd</code>).</td></tr>
+<tr><td><code>Pairing failed</code></td><td>Sblocca l’iPhone, tocca “Autorizza”, inserisci il codice ed esegui di nuovo lo script. Modalità sviluppatore deve essere attiva.</td></tr>
+<tr><td><code>Could not copy the file into LocSim</code></td><td>Installa LocSim, tieni l’iPhone sbloccato ed esegui di nuovo lo script, oppure <a href="#copy-by-hand">copia il file a mano</a>.</td></tr>
+<tr><td><code>More than one iPhone or iPad is connected over USB</code></td><td>Scollega gli altri dispositivi.</td></tr>
+<tr><td><code>The Apple USB service (usbmuxd) does not answer</code></td><td>Installa l’app Dispositivi Apple dal Microsoft Store, oppure iTunes, e aprila una volta con l’iPhone collegato, oppure riavvia il computer.</td></tr>
+<tr><td><code>This script needs curl</code>, <code>This script needs unzip</code></td><td>Installali con i comandi della sezione <a href="#linux">Linux</a>.</td></tr>
+<tr><td><code>needs glibc 2.38 or newer</code>, <code>Linux on ARM is not supported</code></td><td>Usa un Linux più recente su x86_64, un Mac o Windows.</td></tr>
+<tr><td><code>This is WSL</code>, <code>This is Git Bash</code></td><td>Segui i passaggi per Windows in PowerShell.</td></tr>
+<tr><td><code>Download failed</code>, <code>Could not download idevice-tools</code></td><td>Controlla la connessione a Internet. github.com e *.githubusercontent.com devono essere raggiungibili, anche dietro un proxy.</td></tr>
+<tr><td><code>Checksum mismatch</code></td><td>Il download è stato modificato lungo il percorso, ad esempio da un proxy; non è stato eseguito nulla. Prova con un’altra rete.</td></tr>
+<tr><td><code>its programs are gone</code></td><td>Un antivirus li ha rimossi. Guarda in Sicurezza di Windows &gt; Protezione da virus e minacce &gt; Cronologia protezione.</td></tr>
+</tbody></table></div>
+<h3 id="copy-by-hand">Se il file non è stato copiato in LocSim</h3>
+<p>Copia <code>rppairing.plist</code> nella cartella di LocSim nel pannello File del Finder o dell’app Dispositivi Apple; LocSim lo acquisisce da solo all’apertura. Oppure invialo all’iPhone con AirDrop e importalo da LocSim &gt; Impostazioni &gt; Abbinamento. Evita i servizi cloud e poi elimina il file dal computer, perché consente l’accesso all’iPhone.</p>
+<h2 id="first-location">Imposta la tua prima posizione</h2>
 <ol>
 <li>Connettiti a una rete Wi-Fi qualsiasi e apri LocSim.</li>
 <li>Tieni premuto sulla mappa, cerca un luogo o inserisci le coordinate, poi tocca “Imposta posizione”.</li>
 <li>Consenti la configurazione VPN, l’accesso alla rete locale e l’accesso alla posizione quando iOS lo chiede. LocSim usa la configurazione VPN solo per raggiungere questo iPhone; se è selezionata un’altra VPN, iOS la disattiva.</li>
-<li>Se iOS non ha fornito la Developer Disk Image, LocSim chiede una volta di scaricarla da GitHub, circa 16 MB. Invece del download, LocSim può usare la cartella Restore da <code>/Library/Developer/DeveloperDiskImages/iOS_DDI</code> di un Mac con Xcode: copia la cartella sull’iPhone e sceglila con “Importa immagine disco…” nelle impostazioni di LocSim.</li>
+<li><span>Se iOS non ha fornito la Developer Disk Image, LocSim chiede una volta di scaricarla da GitHub, circa 16 MB.</span>
+<details><summary>Senza il download</summary><p>LocSim può usare la cartella Restore da <code>/Library/Developer/DeveloperDiskImages/iOS_DDI</code> di un Mac con Xcode: copia la cartella sull’iPhone e sceglila con “Importa immagine disco…” nelle impostazioni di LocSim.</p></details></li>
 </ol>
 <p>Lascia LocSim attivo in background: chiuderlo riporta la posizione reale, come “Ripristina”.</p>
-<h2>Cosa devi ripetere</h2>
+<h2 id="repeat">Cosa devi ripetere</h2>
 <ul>
-<li><strong>Dopo un riavvio o un aggiornamento di iOS:</strong> niente, LocSim avvia la connessione quando serve.</li>
-<li><strong>Dopo la cancellazione dei computer autorizzati o “Ripristina posizione e privacy”:</strong> crea un nuovo file di abbinamento (passaggi 3 e 4).</li>
-<li><strong>Dopo aver inizializzato l’iPhone:</strong> ripeti la configurazione dal passaggio 1.</li>
+<li><strong>Dopo un riavvio:</strong> niente, LocSim avvia la connessione quando serve.</li>
+<li><strong>Dopo un aggiornamento di iOS:</strong> di solito niente. Se il file di abbinamento non funziona più, creane uno nuovo; su iOS 27 con “Abbina su questo iPhone”.</li>
+<li><strong>Dopo la cancellazione dei computer autorizzati o “Ripristina posizione e privacy”:</strong> crea un nuovo file di abbinamento.</li>
+<li><strong>Dopo aver inizializzato l’iPhone:</strong> ripeti la configurazione dall’inizio.</li>
 </ul>
 <p>Qualcosa non funziona? Vedi <a href="/it/support/">Supporto</a>.</p>
 </article></div>
