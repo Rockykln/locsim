@@ -9181,53 +9181,6 @@
         }
       }
     },
-    "If StosVPN or LocalDevVPN is connected, LocSim uses it and leaves it on, instead of turning it off for its own VPN." : {
-      "comment" : "What's New: another app's loopback VPN is used instead of LocSim's own",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ist StosVPN oder LocalDevVPN verbunden, nutzt LocSim es und lässt es an, statt es für das eigene VPN auszuschalten."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Si StosVPN o LocalDevVPN está conectada, LocSim la usa y la deja activada, en lugar de desactivarla para su propia VPN."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Si StosVPN ou LocalDevVPN est connecté, LocSim l’utilise et le laisse activé, au lieu de le couper pour son propre VPN."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Se StosVPN o LocalDevVPN è connessa, LocSim la usa e la lascia attiva, invece di disattivarla per la propria VPN."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Als StosVPN of LocalDevVPN verbonden is, gebruikt LocSim die VPN en laat hem aan, in plaats van hem uit te zetten voor zijn eigen VPN."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Se o StosVPN ou o LocalDevVPN estiver conectado, o LocSim usa essa VPN e a deixa ativada, em vez de desligá-la para a própria VPN."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "如果已连接StosVPN或LocalDevVPN，LocSim会直接使用它并保持连接，而不再为自己的VPN将其关闭。"
-          }
-        }
-      }
-    },
     "Import Disk Image…" : {
       "comment" : "Settings: picks Developer Disk Image files in Files instead of the download",
       "localizations" : {
@@ -20176,53 +20129,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "停止配对"
-          }
-        }
-      }
-    },
-    "StosVPN and LocalDevVPN" : {
-      "comment" : "What's New: title of the row about using another app's loopback VPN; app names stay as they are",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "StosVPN und LocalDevVPN"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "StosVPN y LocalDevVPN"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "StosVPN et LocalDevVPN"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "StosVPN e LocalDevVPN"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "StosVPN en LocalDevVPN"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "StosVPN e LocalDevVPN"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "StosVPN和LocalDevVPN"
           }
         }
       }

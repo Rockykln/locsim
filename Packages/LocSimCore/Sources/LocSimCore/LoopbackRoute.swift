@@ -13,15 +13,15 @@ public struct InterfaceAddress: Equatable, Sendable {
     }
 }
 
-/// What carries traffic to `TunnelAddress.peer`. StosVPN and LocalDevVPN route the same peer
-/// address back to this device, so their VPN can stand in for LocSim's own tunnel.
+/// What carries traffic to `TunnelAddress.peer`. Loopback VPNs of other apps route the same peer
+/// address back to this device, so such a VPN can stand in for LocSim's own tunnel.
 public enum LoopbackRoute: Equatable, Sendable {
     case noTunnel
     case ownTunnel
     case otherVPN
 
     /// `localAddress` is the address the system sends from to reach the peer. Only an active `utun`
-    /// interface with an address in 10.7.0.0/16 counts: StosVPN uses 10.7.0.0, current LocalDevVPN 10.7.1.1.
+    /// interface with an address in 10.7.0.0/16 counts, e.g. 10.7.0.0 or 10.7.1.1.
     /// A VPN that only covers the peer with a wider route sends from an address of its own network.
     public static func resolve(localAddress: String?, interfaces: [InterfaceAddress], ownRunning: Bool) -> LoopbackRoute {
         guard let localAddress, let bytes = octets(localAddress), bytes[0] == 10, bytes[1] == 7 else {

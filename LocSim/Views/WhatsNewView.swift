@@ -142,8 +142,6 @@ struct WhatsNewView: View {
     private static let items = [
         Item(version: 3, title: "Disk Image from a Mac", symbol: "externaldrive.fill.badge.plus", color: .gray,
              text: "Instead of the download, LocSim can use the Developer Disk Image from a Mac with Xcode: choose it in Settings with Import Disk Image…, which shows while no disk image is downloaded."),
-        Item(version: 3, title: "StosVPN and LocalDevVPN", symbol: "network", color: .teal,
-             text: "If StosVPN or LocalDevVPN is connected, LocSim uses it and leaves it on, instead of turning it off for its own VPN."),
         Item(version: 3, title: "Simplified Chinese", symbol: "character.book.closed.fill", color: .orange,
              text: "LocSim is now also in Simplified Chinese. It uses your iPhone's language, or the one set for LocSim in the Settings app."),
         Item(version: 2, title: "GPX Files", symbol: "square.and.arrow.down", color: .indigo,

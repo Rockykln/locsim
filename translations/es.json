@@ -104,6 +104,11 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "A one-time setup, on this iPhone or with a computer and a USB cable.",
+      "translation": "Una configuración única, en este iPhone o con un ordenador y un cable USB."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "A pairing file is still in LocSim's folder in Files: %@. It contains a key for this device and is part of device backups. Delete it there if you no longer need it.",
       "comment": "Settings, Pairing footer; the file names follow",
       "translation": "Todavía hay un archivo de emparejamiento en la carpeta de LocSim en Archivos: %@. Contiene una clave para este dispositivo y se incluye en sus copias de seguridad. Bórralo allí si ya no lo necesitas."
@@ -522,9 +527,19 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Code: %@",
+      "translation": "Código: %@"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Commit",
       "comment": "Git commit of the build",
       "translation": "Commit"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Connected. The code follows.",
+      "translation": "Conectado. El código aparecerá enseguida."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -648,6 +663,11 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Create the pairing file",
       "translation": "Crear el archivo de emparejamiento"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Created once on this iPhone or with the setup script on a computer.",
+      "translation": "Se crea una vez en este iPhone o con el script de configuración en un ordenador."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -861,9 +881,24 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Enter %@ in Settings.",
+      "translation": "Introduce %@ en Ajustes."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Enter a speed from %lld to %@.",
       "comment": "Route speed: allowed range, e.g. from 1 to 200 km/h",
       "translation": "Introduce una velocidad de %lld a %@."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Enter the codes",
+      "translation": "Introducir los códigos"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Enter this code in Settings.",
+      "translation": "Introduce este código en Ajustes."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -922,6 +957,11 @@
       "english": "Finding a route…",
       "comment": "Route sheet: Apple Maps is calculating the route",
       "translation": "Buscando una ruta…"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "First your passcode, then the 6-digit code from LocSim. It appears as a notification and on this screen.",
+      "translation": "Primero tu código y después el código de 6 dígitos de LocSim. Aparece en una notificación y en esta pantalla."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1069,14 +1109,13 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "If Settings shows no Language option for LocSim, add another language under General > Language & Region first.",
-      "translation": "Si Ajustes no muestra la opción Idioma para LocSim, añade primero otro idioma en General > Idioma y región."
+      "english": "If Developer Mode is off, turn it on first; the iPhone restarts. After an iOS update, pair again.",
+      "translation": "Si el modo de desarrollador está desactivado, actívalo primero; el iPhone se reiniciará. Después de actualizar iOS, vuelve a emparejar."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "If StosVPN or LocalDevVPN is connected, LocSim uses it and leaves it on, instead of turning it off for its own VPN.",
-      "comment": "What's New: another app's loopback VPN is used instead of LocSim's own",
-      "translation": "Si StosVPN o LocalDevVPN está conectada, LocSim la usa y la deja activada, en lugar de desactivarla para su propia VPN."
+      "english": "If Settings shows no Language option for LocSim, add another language under General > Language & Region first.",
+      "translation": "Si Ajustes no muestra la opción Idioma para LocSim, añade primero otro idioma en General > Idioma y región."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1144,6 +1183,11 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "iOS has not provided it. LocSim can download it from GitHub, about 16 MB.",
       "translation": "iOS no lo ha proporcionado. LocSim puede descargarlo de GitHub, unos 16 MB."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "iOS stopped LocSim in the background. Start again and enter the code soon after.",
+      "translation": "iOS detuvo LocSim en segundo plano. Vuelve a empezar e introduce el código poco después."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1287,9 +1331,24 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "LocSim is then listed in Settings for 5 minutes. Allow notifications and local network access when asked.",
+      "translation": "LocSim aparecerá entonces en Ajustes durante 5 minutos. Permite las notificaciones y el acceso a la red local cuando se te pida."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "LocSim needs an answer first. Open LocSim and answer the question there; then it sets the location. (%@)",
       "comment": "Shortcuts error when the Set waits for an answer in LocSim; %@ is the error code, e.g. LS-207",
       "translation": "LocSim necesita antes una respuesta. Abre LocSim y responde allí a la pregunta; después establecerá la ubicación. (%@)"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "LocSim needs Local Network access to be listed in Settings. Turn it on in Settings > Privacy & Security > Local Network.",
+      "translation": "LocSim necesita acceso a la red local para aparecer en Ajustes. Actívalo en Ajustes > Privacidad y seguridad > Red local."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "LocSim Pairing Code",
+      "translation": "Código de emparejamiento de LocSim"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1314,6 +1373,11 @@
       "english": "LocSim uses the imported image instead of downloading it. iOS checks its signature when installing it.",
       "comment": "Settings footer while an imported disk image is used",
       "translation": "LocSim usa la imagen de disco importada en lugar de descargarla. iOS comprueba su firma al instalarla."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "LocSim was listed for 5 minutes. Start again when you are ready.",
+      "translation": "LocSim estuvo visible durante 5 minutos. Vuelve a empezar cuando quieras."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1443,6 +1507,11 @@
       "english": "Next",
       "comment": "Survey: goes to the next question after an answer",
       "translation": "Siguiente"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "No computer needed. You confirm in Settings with your passcode and a code from LocSim. The pairing file stays on this iPhone.",
+      "translation": "No necesitas ordenador. Confirmas en Ajustes con tu código y un código de LocSim. El archivo de emparejamiento se queda en este iPhone."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1636,8 +1705,28 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Pair Again on This iPhone",
+      "translation": "Volver a emparejar en este iPhone"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Pair on This iPhone",
+      "translation": "Emparejar en este iPhone"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Paired. The pairing file is stored.",
+      "translation": "Emparejado. El archivo de emparejamiento se ha guardado."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Pairing",
       "translation": "Emparejamiento"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Pairing did not finish. Check the code and try again.",
+      "translation": "El emparejamiento no se completó. Comprueba el código y vuelve a intentarlo."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1669,6 +1758,11 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Pairing service unavailable",
       "translation": "Servicio de emparejamiento no disponible"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Pairing with LocSim",
+      "translation": "Emparejamiento con LocSim"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1790,6 +1884,11 @@
       "english": "Privacy",
       "comment": "Survey: answer to “What do you use LocSim for?”",
       "translation": "Privacidad"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Privacy & Security > Developer Mode. Tap LocSim and confirm.",
+      "translation": "Privacidad y seguridad > Modo de desarrollador. Toca LocSim y confirma."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2179,6 +2278,11 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Settings > Privacy & Security > Developer Mode",
+      "translation": "Ajustes > Privacidad y seguridad > Modo de desarrollador"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Settings > Privacy & Security > Developer Mode. If the switch is missing, the setup guide shows how to make it appear.",
       "translation": "Ajustes > Privacidad y seguridad > Modo de desarrollador. Si no aparece el interruptor, la guía de configuración explica cómo mostrarlo."
     },
@@ -2286,6 +2390,21 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Start pairing",
+      "translation": "Iniciar el emparejamiento"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Start Pairing",
+      "translation": "Iniciar emparejamiento"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Starting…",
+      "translation": "Iniciando…"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Step %lld",
       "translation": "Paso %lld"
     },
@@ -2302,9 +2421,8 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "StosVPN and LocalDevVPN",
-      "comment": "What's New: title of the row about using another app's loopback VPN; app names stay as they are",
-      "translation": "StosVPN y LocalDevVPN"
+      "english": "Stop Pairing",
+      "translation": "Detener emparejamiento"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2610,6 +2728,11 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Try Again",
+      "translation": "Reintentar"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Try Without a Device",
       "translation": "Probar sin dispositivo"
     },
@@ -2662,6 +2785,11 @@
       "english": "Voluntary",
       "comment": "Survey invitation: point about taking part being voluntary",
       "translation": "Participación voluntaria"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Waiting for Settings. Open Settings > Privacy & Security > Developer Mode and tap LocSim.",
+      "translation": "Esperando a Ajustes. Abre Ajustes > Privacidad y seguridad > Modo de desarrollador y toca LocSim."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2758,6 +2886,11 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Without a Computer",
+      "translation": "Sin ordenador"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Without location access, the simulation stops in the background. Tap to allow.",
       "translation": "Sin acceso a la ubicación, la simulación se detiene en segundo plano. Toca para permitirlo."
     },
@@ -2788,6 +2921,11 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "You can also tap Clear to try again.",
       "translation": "También puedes tocar “Restablecer” para volver a intentarlo."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "You confirm in Settings > Privacy & Security > Developer Mode. To use a computer instead, follow the steps below.",
+      "translation": "Confirmas en Ajustes > Privacidad y seguridad > Modo de desarrollador. Para usar un ordenador, sigue los pasos de abajo."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2996,8 +3134,8 @@
     {
       "catalog": "LocSim/InfoPlist.xcstrings",
       "key": "NSLocalNetworkUsageDescription",
-      "english": "Finds the Remote Pairing service of this device.",
-      "translation": "Busca el servicio Remote Pairing de este dispositivo."
+      "english": "Finds the Remote Pairing service of this device and lists LocSim in Settings to pair this device with it.",
+      "translation": "Busca el servicio Remote Pairing de este dispositivo y muestra LocSim en Ajustes para emparejar el dispositivo con LocSim."
     },
     {
       "catalog": "LocSim/InfoPlist.xcstrings",
