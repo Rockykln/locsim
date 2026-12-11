@@ -142,8 +142,6 @@ struct WhatsNewView: View {
     private static let items = [
         Item(version: 3, title: "Disk Image from a Mac", symbol: "externaldrive.fill.badge.plus", color: .gray,
              text: "Instead of the download, LocSim can use the Developer Disk Image from a Mac with Xcode: choose it in Settings with Import Disk Image…, which shows while no disk image is downloaded."),
-        Item(version: 3, title: "StosVPN and LocalDevVPN", symbol: "network", color: .teal,
-             text: "If StosVPN or LocalDevVPN is connected, LocSim uses it and leaves it on, instead of turning it off for its own VPN."),
         Item(version: 3, title: "Simplified Chinese", symbol: "character.book.closed.fill", color: .orange,
              text: "LocSim is now also in Simplified Chinese. It uses your iPhone's language, or the one set for LocSim in the Settings app."),
         Item(version: 2, title: "GPX Files", symbol: "square.and.arrow.down", color: .indigo,
@@ -166,11 +164,7 @@ struct WhatsNewView: View {
 
     private func row(_ item: Item) -> some View {
         HStack(alignment: .top, spacing: 14) {
-            Image(systemName: item.symbol)
-                .font(.system(size: 15, weight: .semibold))
-                .foregroundStyle(.white)
-                .frame(width: 32, height: 32)
-                .background(item.color.gradient, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+            RowTile(symbol: item.symbol, color: item.color)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 6) {
                 VStack(alignment: .leading, spacing: 3) {

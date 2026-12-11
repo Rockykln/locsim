@@ -8,11 +8,10 @@ struct WelcomeView: View {
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var importing = false
+    @State private var pairOnDevice = false
     // Read in onAppear: an initial value here would touch the disk every time the parent redraws.
     @State private var notes = PairingNotes()
     @State private var appeared = false
-    // Grows with the text size, so the step number is not cut off at the largest sizes.
-    @ScaledMetric(relativeTo: .headline) private var numberWidth: CGFloat = 22
     /// Opened from Settings rather than on first launch.
     var fromSettings = false
 
@@ -28,20 +27,32 @@ struct WelcomeView: View {
                             .font(.largeTitle.bold())
                             .accessibilityAddTraits(.isHeader)
                     }
-                    Text("A one-time setup with a computer and a USB cable. After that, LocSim works without a computer.")
-                        .foregroundStyle(.secondary)
+                    if OnDevicePairing.isSupported {
+                        Text("A one-time setup, on this iPhone or with a computer and a USB cable.")
+                            .foregroundStyle(.secondary)
+                    } else {
+                        Text("A one-time setup with a computer and a USB cable. After that, LocSim works without a computer.")
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                if OnDevicePairing.isSupported {
+                    Section {
+                        pairOnDeviceRow
+                    } header: {
+                        Text("On This iPhone")
+                    }
                 }
                 Section {
-                    step(1, "Enable Developer Mode",
-                         "Settings > Privacy & Security > Developer Mode. If the switch is missing, the setup guide shows how to make it appear.")
-                    step(2, "Allow connections over Wi-Fi",
-                         "On the computer, turn on Show this iPhone when on Wi-Fi in Finder or the Apple Devices app.")
-                    step(3, "Create the pairing file", "Run the script from the setup guide on a Mac, Windows or Linux computer.") {
+                    StepRow(number: 1, title: "Enable Developer Mode",
+                            text: "Settings > Privacy & Security > Developer Mode. If the switch is missing, the setup guide shows how to make it appear.")
+                    StepRow(number: 2, title: "Allow connections over Wi-Fi",
+                            text: "On the computer, turn on Show this iPhone when on Wi-Fi in Finder or the Apple Devices app.")
+                    StepRow(number: 3, title: "Create the pairing file", text: "Run the script from the setup guide on a Mac, Windows or Linux computer.") {
                         Link(destination: AppLinks.setupGuide) {
                             Label("Open Setup Guide", systemImage: "arrow.up.right")
                         }
                     }
-                    step(4, "Import the pairing file", "The setup script copies it into LocSim. Otherwise, copy it with AirDrop or Finder and import it here.", done: hasPairing) {
+                    StepRow(number: 4, title: "Import the pairing file", text: "The setup script copies it into LocSim. Otherwise, copy it with AirDrop or Finder and import it here.", done: hasPairing) {
                         Button {
                             importing = true
                         } label: {
@@ -53,11 +64,23 @@ struct WelcomeView: View {
                     }
                     if hasPairing {
                         PairingCheckRow {
-                            Label("Check Pairing File", systemImage: "checkmark.shield")
+                            HStack(spacing: 14) {
+                                RowTile(symbol: "checkmark.shield.fill", color: .green)
+                                    .accessibilityHidden(true)
+                                VStack(alignment: .leading, spacing: 3) {
+                                    Text("Check Pairing File")
+                                    PairingCheckResult()
+                                }
+                            }
                         }
+                        .foregroundStyle(.primary)
                     }
-                    step(5, "Allow the local connection",
-                         "When you first set a location, iOS asks to add a VPN configuration. LocSim only uses it to reach this iPhone; no traffic leaves the device through it. If another VPN is selected, iOS turns it off. iOS may also ask for location access, so the simulated location holds while LocSim is in the background.")
+                    StepRow(number: 5, title: "Allow the local connection",
+                            text: "When you first set a location, iOS asks to add a VPN configuration. LocSim only uses it to reach this iPhone; no traffic leaves the device through it. If another VPN is selected, iOS turns it off. iOS may also ask for location access, so the simulated location holds while LocSim is in the background.")
+                } header: {
+                    if OnDevicePairing.isSupported {
+                        Text("With a Computer")
+                    }
                 } footer: {
                     PairingFooter(notes: notes)
                 }
@@ -97,6 +120,9 @@ struct WelcomeView: View {
                 .padding()
             }
             .pairingImporter(isPresented: $importing, notes: $notes)
+            .sheet(isPresented: $pairOnDevice, onDismiss: readPairing) {
+                PairOnDeviceView().environmentObject(session)
+            }
             // The setup script copies the file in over USB while this screen is open.
             .task(id: hasPairing) {
                 while !hasPairing {
@@ -138,39 +164,36 @@ struct WelcomeView: View {
         appeared = true
     }
 
-    private func step<Action: View>(
-        _ number: Int, _ title: LocalizedStringKey, _ detail: LocalizedStringKey, done: Bool = false,
-        @ViewBuilder action: () -> Action
-    ) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: 12) {
-            Group {
-                if done {
-                    Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
-                        .accessibilityLabel(String(localized: "Step \(number), done"))
-                } else {
-                    Text(verbatim: "\(number)").foregroundStyle(.secondary).monospacedDigit()
-                        .accessibilityLabel(String(localized: "Step \(number)"))
+    /// iOS 27: the way without a computer, as a row like the steps; the whole row opens it.
+    private var pairOnDeviceRow: some View {
+        Button {
+            pairOnDevice = true
+        } label: {
+            HStack(alignment: .top, spacing: 14) {
+                RowTile(symbol: "iphone.radiowaves.left.and.right", color: .blue)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(hasPairing ? String(localized: "Pair Again on This iPhone") : String(localized: "Pair on This iPhone"))
+                        .font(.headline)
+                    Text("You confirm in Settings > Privacy & Security > Developer Mode. To use a computer instead, follow the steps below.")
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
+                Spacer(minLength: 8)
+                Image(systemName: "chevron.right")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.tertiary)
+                    .accessibilityHidden(true)
             }
-            .font(.headline)
-            .frame(width: numberWidth)
-            VStack(alignment: .leading, spacing: 6) {
-                Text(title).font(.headline)
-                Text(detail).font(.subheadline).foregroundStyle(.secondary)
-                // Each step has at most one action, so the whole row can take the tap: the
-                // button alone is less than 44 pt high.
-                action()
-            }
+            .padding(.vertical, 4)
         }
-        .padding(.vertical, 4)
-    }
-
-    private func step(_ number: Int, _ title: LocalizedStringKey, _ detail: LocalizedStringKey) -> some View {
-        step(number, title, detail) { EmptyView() }
+        // On the button: set inside its label, .primary and .secondary are shades of the tint.
+        .foregroundStyle(.primary)
     }
 }
 
-/// Tries the pairing file against the device and shows the result.
+/// Tries the pairing file against the device. The title puts PairingCheckResult under its text;
+/// the row ends in the state of the check, where the spinner turns while it runs.
 struct PairingCheckRow<Title: View>: View {
     @EnvironmentObject private var session: SimulationSession
     /// Off while another row for the same check is on screen.
@@ -185,16 +208,10 @@ struct PairingCheckRow<Title: View>: View {
                 if await session.needsVPNNotice() { vpnNotice = true } else { await session.checkPairing() }
             }
         } label: {
-            VStack(alignment: .leading, spacing: 8) {
-                HStack {
-                    title()
-                    Spacer(minLength: 8)
-                    if session.pairingCheck == .checking {
-                        ProgressView()
-                    }
-                }
-                result
-                    .font(.footnote)
+            HStack(spacing: 8) {
+                title()
+                Spacer(minLength: 8)
+                status
             }
         }
         .disabled(session.state == .connecting || session.state.isReconnecting || session.pairingCheck == .checking)
@@ -220,32 +237,60 @@ struct PairingCheckRow<Title: View>: View {
         }
     }
 
+    // The text under the title says the same, so VoiceOver skips the symbol.
     @ViewBuilder
-    private var result: some View {
+    private var status: some View {
+        switch session.pairingCheck {
+        case .notChecked:
+            EmptyView()
+        case .checking:
+            ProgressView()
+        case .valid:
+            statusSymbol("checkmark.circle.fill", .green)
+        case .rejected:
+            statusSymbol("xmark.circle.fill", .red)
+        case .unreachable:
+            statusSymbol("exclamationmark.triangle.fill", .orange)
+        }
+    }
+
+    private func statusSymbol(_ symbol: String, _ color: Color) -> some View {
+        Image(systemName: symbol)
+            .imageScale(.large)
+            .foregroundStyle(color)
+            .accessibilityHidden(true)
+    }
+}
+
+/// The result of the last check, under the title of a PairingCheckRow.
+struct PairingCheckResult: View {
+    @EnvironmentObject private var session: SimulationSession
+
+    var body: some View {
+        if let text {
+            Text(text)
+                .font(.subheadline)
+                // Gray also inside a tinted button, where .secondary would be a paler tint.
+                .foregroundStyle(Color.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    private var text: String? {
         switch session.pairingCheck {
         case .notChecked, .checking:
-            EmptyView()
+            return nil
         case .valid:
-            resultLabel(String(localized: "The pairing file works with this device."), "checkmark.circle.fill", .green)
+            return String(localized: "The pairing file works with this device.")
         case .rejected(let error):
-            resultLabel(error.messageWithCode, "xmark.circle.fill", .red)
+            return error.messageWithCode
         case .unreachable(let error) where [AppError.otherVPNCode, "LS-202", "LS-205", "LS-208", AppError.vpnNoticeCode]
             .contains(error.code):
             // These have one clear fix, which the general text below would not name. With the
             // title: "LocSim's local connection replaces it" needs "Another VPN is selected".
-            resultLabel(error.summary, "exclamationmark.triangle.fill", .orange)
+            return error.summary
         case .unreachable(let error):
-            resultLabel(String(localized: "Could not check. Allow the local connection, join a Wi-Fi network and try again. (\(error.code))"),
-                   "exclamationmark.triangle.fill", .orange)
-        }
-    }
-
-    // Only the icon is colored; colored footnote text is too faint to read.
-    private func resultLabel(_ text: String, _ symbol: String, _ color: Color) -> some View {
-        Label {
-            Text(text).foregroundStyle(.primary)
-        } icon: {
-            Image(systemName: symbol).foregroundStyle(color)
+            return String(localized: "Could not check. Allow the local connection, join a Wi-Fi network and try again. (\(error.code))")
         }
     }
 }

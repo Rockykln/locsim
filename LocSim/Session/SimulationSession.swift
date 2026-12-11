@@ -349,6 +349,27 @@ final class SimulationSession: ObservableObject {
         }
     }
 
+    /// Stores a pairing file made with this device in Settings. Returns the error to show, if any.
+    func storeCreatedPairing(_ data: Data) -> String? {
+        do {
+            if try PairingStore.importCreated(data) {
+                write("pairing file created on this device")
+                Task { await pairingFileReplaced() }
+            }
+            return nil
+        } catch {
+            let deviceError = error as? DeviceError ?? DeviceError(.pairingInvalid, error.localizedDescription)
+            let appError = AppError(deviceError)
+            write("pairing on this device: \(appError.code) \(appError.detail)")
+            return appError.summary
+        }
+    }
+
+    /// For the debug log; never the code or keys.
+    func notePairing(_ line: String) {
+        write("pairing on this device: \(line)")
+    }
+
     /// The message of a failure with the hint that depends on the state, the same in the app, in
     /// Settings and for Shortcuts: after all reconnects failed nothing reconnects by itself, and a
     /// Clear that did not finish can be tried again.

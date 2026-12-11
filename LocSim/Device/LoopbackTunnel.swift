@@ -3,8 +3,7 @@ import LocSimCore
 @preconcurrency import NetworkExtension
 
 /// Starts and stops LocSim's own tunnel extension. It only runs while a connection needs it.
-/// A loopback VPN of another app that is already connected, e.g. StosVPN or LocalDevVPN, is
-/// used instead and left as it is.
+/// A loopback VPN of another app that is already connected is used instead and left as it is.
 @MainActor
 final class LoopbackTunnel {
     private static var providerID: String { (Bundle.main.bundleIdentifier ?? "") + ".tunnel" }
@@ -184,7 +183,7 @@ final class LoopbackTunnel {
         return await otherVPNCarriesPeer()
     }
 
-    /// Whether a connected VPN of another app, e.g. StosVPN or LocalDevVPN, routes the peer back
+    /// Whether a connected VPN of another app routes the peer back
     /// to this device while LocSim's own tunnel is not running.
     private func otherVPNCarriesPeer() async -> Bool {
         let ownRunning = await ownTunnelRunning()

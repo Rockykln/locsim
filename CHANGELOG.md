@@ -4,6 +4,20 @@ What changed in each version that testers received through TestFlight.
 
 ## 1.0 (15), not released yet
 
+New:
+
+- iOS 27: Pair on This iPhone, in the setup steps and in Settings, creates the pairing file on
+  the iPhone. LocSim is listed in Settings > Privacy & Security > Developer Mode for five
+  minutes; you confirm there with your passcode and a 6-digit code that LocSim shows, also as a
+  notification. The file stays on the iPhone. Developer Mode has to be on; if its switch is
+  missing, the iPhone needs a computer once to make it appear. If the file stops working, for
+  example after an iOS update, pair again. LocSim asks before it replaces a pairing file, and
+  says when notifications are off, as the code then does not appear over Settings
+- The setup steps look like What's New: each step has a numbered tile that turns green once it
+  is done. Check Pairing File shows its result under the title, and how it went at the end of
+  the row
+- What's New no longer names other VPN apps
+
 Fixes:
 
 - With Developer Mode off, LocSim says so (LS-304) and how to turn it on, before it downloads the
@@ -18,7 +32,8 @@ Fixes:
   fixes, not from one fix counted twice
 - Favorites that a list from iCloud removes are all kept for Restore Removed Favorites; before,
   only 200 were
-- The survey invitation no longer appears while the first connection is still being set up
+- The survey invitation no longer appears while the first connection is still being set up, nor
+  in the preview (Try Without a Device); there the survey is in Settings. Its text is shorter
 - Simplified Chinese reviewed throughout: iOS settings are named as on a Chinese iPhone, and the
   wording is clearer
 

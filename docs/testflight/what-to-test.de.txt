@@ -1,9 +1,10 @@
-Build 15 sagt klar, wenn der Entwicklermodus aus ist, und behebt mehrere Probleme. Deine Favoriten und Einstellungen bleiben erhalten.
+Build 15 erstellt die Pairing-Datei unter iOS 27 direkt auf dem iPhone, sagt klar, wenn der Entwicklermodus aus ist, und behebt mehrere Probleme. Deine Favoriten und Einstellungen bleiben erhalten.
 
 Bitte testen:
+- iOS 27: „Auf diesem iPhone koppeln“, in den Einrichtungsschritten oder in LocSim unter Einstellungen > Pairing. Bei eingeschaltetem Entwicklermodus auf „Kopplung starten“ tippen, Einstellungen > Datenschutz & Sicherheit > Entwicklermodus öffnen, auf LocSim tippen und dann den Gerätecode und den 6-stelligen Code von LocSim eingeben. Danach auf „Pairing-Datei prüfen“ tippen und einen Standort setzen.
 - Entwicklermodus: Ist er aus, sagt LocSim das jetzt (LS-304) und wie man ihn einschaltet, statt mit LS-302 am Installieren des Disk Image zu scheitern.
 - GPX-Dateien: Namen und Zeiten als CDATA sowie Zeiten ohne Zeitzone werden jetzt gelesen; solche Tracks lassen sich mit ihren aufgezeichneten Geschwindigkeiten abspielen.
 
-Behoben: Export eines Favoriten mit vielen Emoji im Namen; beim schnellen Öffnen von zwei GPX-Dateien wurde die falsche gezeigt; alle Favoriten, die eine Liste aus iCloud entfernt, bleiben jetzt für „Entfernte Favoriten wiederherstellen“ erhalten; die Einladung zur Umfrage erscheint nicht mehr während der ersten Verbindung; in China entscheidet LocSim nur noch anhand von zwei verschiedenen Standortmessungen, ob die Karte verschoben ist.
+Behoben: Export eines Favoriten mit vielen Emoji im Namen; beim schnellen Öffnen von zwei GPX-Dateien wurde die falsche gezeigt; alle Favoriten, die eine Liste aus iCloud entfernt, bleiben jetzt für „Entfernte Favoriten wiederherstellen“ erhalten; die Einladung zur Umfrage erscheint nicht mehr während der ersten Verbindung und nicht bei „Ohne Gerät ausprobieren“; in China entscheidet LocSim nur noch anhand von zwei verschiedenen Standortmessungen, ob die Karte verschoben ist.
 
 Wenn etwas schiefgeht, tippe auf die Statuszeile, wähle „Details kopieren“ und schick es mit deinem Feedback. In China bitte auch die Debug-Infos mitschicken (in den Einstellungen siebenmal auf „Commit“ tippen); sie zeigen, was LocSim über die Karte herausgefunden hat.

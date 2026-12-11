@@ -1,9 +1,10 @@
-Le build 15 indique clairement quand le mode développeur est désactivé et corrige plusieurs problèmes. Vos favoris et réglages sont conservés.
+Le build 15 crée le fichier de jumelage directement sur l’iPhone sous iOS 27, indique clairement quand le mode développeur est désactivé et corrige plusieurs problèmes. Vos favoris et réglages sont conservés.
 
 À tester :
+- iOS 27 : « Jumeler sur cet iPhone », dans les étapes de configuration ou dans LocSim sous Réglages > Jumelage. Avec le mode développeur activé, touchez « Lancer le jumelage », ouvrez Réglages > Confidentialité et sécurité > Mode développeur, touchez LocSim, puis saisissez votre code d’accès et le code à 6 chiffres de LocSim. Touchez ensuite « Vérifier le fichier de jumelage » et définissez une position.
 - Mode développeur : s’il est désactivé, LocSim l’indique désormais (LS-304) et explique comment l’activer, au lieu d’échouer à installer l’image disque avec LS-302.
 - Fichiers GPX : les noms et heures écrits en CDATA ainsi que les heures sans fuseau horaire sont désormais lus ; ces traces peuvent être lues à leurs vitesses enregistrées.
 
-Corrigé : l’export d’un favori dont le nom contient beaucoup d’emoji ; en ouvrant rapidement deux fichiers GPX, le mauvais s’affichait ; tous les favoris qu’une liste iCloud supprime sont désormais conservés pour « Restaurer les favoris supprimés » ; l’invitation au sondage ne s’ouvre plus pendant la première connexion ; en Chine, LocSim ne détermine plus si la carte est décalée qu’à partir de deux positions distinctes.
+Corrigé : l’export d’un favori dont le nom contient beaucoup d’emoji ; en ouvrant rapidement deux fichiers GPX, le mauvais s’affichait ; tous les favoris qu’une liste iCloud supprime sont désormais conservés pour « Restaurer les favoris supprimés » ; l’invitation au sondage ne s’ouvre plus pendant la première connexion ni dans « Essayer sans appareil » ; en Chine, LocSim ne détermine plus si la carte est décalée qu’à partir de deux positions distinctes.
 
 En cas de problème, touchez la ligne d’état, choisissez « Copier les détails » et envoyez-le avec votre feedback. En Chine, envoyez aussi les infos de débogage (touchez Commit sept fois dans les réglages) ; elles montrent ce que LocSim a déterminé sur la carte.

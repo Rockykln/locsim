@@ -92,6 +92,18 @@ enum PairingStore {
         return true
     }
 
+    /// Stores a pairing file LocSim just created with this device in Settings (iOS 27). Returns
+    /// whether the stored file changed.
+    @discardableResult
+    static func importCreated(_ data: Data) throws -> Bool {
+        try validate(data)
+        rejectedDrop = false
+        if (try? Data(contentsOf: storeURL)) == data { return false }
+        try save(data)
+        noteImported(data)
+        return true
+    }
+
     private static let maxSize = PairingFileCheck.maxSize
 
     private static func read(_ url: URL) throws -> Data {

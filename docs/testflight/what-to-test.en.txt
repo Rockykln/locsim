@@ -1,9 +1,10 @@
-Build 15 says clearly when Developer Mode is off and fixes several problems. Your favorites and settings are kept.
+Build 15 creates the pairing file on the iPhone itself on iOS 27, says clearly when Developer Mode is off and fixes several problems. Your favorites and settings are kept.
 
 Please test:
+- iOS 27: Pair on This iPhone, in the setup steps or in LocSim under Settings > Pairing. With Developer Mode on, tap Start Pairing, open Settings > Privacy & Security > Developer Mode, tap LocSim, then enter your passcode and the 6-digit code from LocSim. Then tap Check Pairing File and set a location.
 - Developer Mode: if it is off, LocSim now says so (LS-304) and how to turn it on, instead of failing to install the disk image with LS-302.
 - GPX files: names and times written as CDATA, and times without a time zone, are now read; such tracks can play at their recorded speeds.
 
-Fixed: exporting a favorite with many emoji in its name; opening two GPX files quickly showed the wrong one; all favorites a list from iCloud removes are now kept for Restore Removed Favorites; the survey invitation no longer opens during the first connection; in China, LocSim decides whether the map is offset only from two separate location fixes.
+Fixed: exporting a favorite with many emoji in its name; opening two GPX files quickly showed the wrong one; all favorites a list from iCloud removes are now kept for Restore Removed Favorites; the survey invitation no longer opens during the first connection or in Try Without a Device; in China, LocSim decides whether the map is offset only from two separate location fixes.
 
 If something fails, tap the status line, choose Copy Details and send it with your feedback. In China, please also send Debug Info (tap Commit in Settings seven times); it shows what LocSim found out about the map.
