@@ -1,11 +1,15 @@
 import SwiftUI
+@preconcurrency import UserNotifications
 
 /// iOS 27: pairs this iPhone with LocSim in Settings, without a computer.
 struct PairOnDeviceView: View {
     @EnvironmentObject private var session: SimulationSession
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.openURL) private var openURL
+    @Environment(\.scenePhase) private var scenePhase
     @StateObject private var pairing = OnDevicePairing()
     @State private var confirmReplace = false
+    @State private var notificationsOff = false
     @ScaledMetric(relativeTo: .headline) private var numberWidth: CGFloat = 22
 
     var body: some View {
@@ -24,6 +28,15 @@ struct PairOnDeviceView: View {
                          "First your passcode, then the 6-digit code from LocSim. It appears as a notification and on this screen.")
                 } footer: {
                     Text("If Developer Mode is off, turn it on first; the iPhone restarts. If the pairing file stops working, for example after an iOS update, pair again.")
+                }
+                if notificationsOff {
+                    Section {
+                        Label("Notifications for LocSim are off, so the code does not appear over Settings. Turn them on, or come back to LocSim to read the code.",
+                              systemImage: "bell.slash")
+                        Button("Notification Settings") {
+                            if let url = URL(string: UIApplication.openNotificationSettingsURLString) { openURL(url) }
+                        }
+                    }
                 }
                 if pairing.phase != .idle {
                     Section {
@@ -47,12 +60,20 @@ struct PairOnDeviceView: View {
                 Button("Start Pairing", role: .destructive) { start() }
                 Button("Cancel", role: .cancel) {}
             } message: {
-                Text("A running simulation stops.")
+                Text(session.pairingInUse
+                     ? String(localized: "The current pairing file is replaced when pairing is done, and the running simulation stops.")
+                     : String(localized: "The current pairing file is replaced when pairing is done."))
             }
         }
         // Leaving the screen ends the listing in Settings.
         .onDisappear { pairing.cancel() }
+        .task { await readNotificationSetting() }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { Task { await readNotificationSetting() } }
+        }
         .onChange(of: pairing.phase) { _, phase in
+            // After the question iOS asks on the first start.
+            if phase == .listed { Task { await readNotificationSetting() } }
             let text: String
             switch phase {
             case .code(let code):
@@ -90,7 +111,8 @@ struct PairOnDeviceView: View {
             .primaryButton()
         } else {
             Button {
-                if session.pairingInUse { confirmReplace = true } else { start() }
+                // The old file goes only once the new one exists, but it may be the one that works.
+                if PairingStore.exists || session.pairingInUse { confirmReplace = true } else { start() }
             } label: {
                 Text(pairing.phase == .idle ? String(localized: "Start Pairing") : String(localized: "Try Again"))
                     .font(.body.weight(.semibold))
@@ -147,6 +169,13 @@ struct PairOnDeviceView: View {
             ProgressView()
             Text(text)
         }
+    }
+
+    /// The code reaches Settings as a notification; without it the user has to switch back.
+    private func readNotificationSetting() async {
+        let settings = await UNUserNotificationCenter.current().notificationSettings()
+        let status = settings.authorizationStatus
+        notificationsOff = status == .denied || (status != .notDetermined && settings.alertSetting == .disabled)
     }
 
     private func start() {

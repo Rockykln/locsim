@@ -528,7 +528,7 @@
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Code: %@",
-      "translation": "Code : %@"
+      "translation": "Code : %@"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1110,7 +1110,7 @@
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "If Developer Mode is off, turn it on first; the iPhone restarts. If the pairing file stops working, for example after an iOS update, pair again.",
-      "translation": "Si le mode développeur est désactivé, activez-le d’abord ; l’iPhone redémarre. Si le fichier de jumelage ne fonctionne plus, par exemple après une mise à jour d’iOS, refaites le jumelage."
+      "translation": "Si le mode développeur est désactivé, activez-le d’abord ; l’iPhone redémarre. Si le fichier de jumelage ne fonctionne plus, par exemple après une mise à jour d’iOS, refaites le jumelage."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1615,9 +1615,19 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Notification Settings",
+      "translation": "Réglages des notifications"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Notifications",
       "comment": "What's New page: title of the row about notifications",
       "translation": "Notifications"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Notifications for LocSim are off, so the code does not appear over Settings. Turn them on, or come back to LocSim to read the code.",
+      "translation": "Les notifications de LocSim sont désactivées ; le code n’apparaît donc pas par-dessus Réglages. Activez-les ou revenez dans LocSim pour lire le code."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2491,6 +2501,16 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "The connection to the device closed. Check Wi-Fi. LocSim reconnects on its own while a location is active.",
       "translation": "La connexion à l’appareil a été fermée. Vérifiez le Wi-Fi. LocSim se reconnecte automatiquement tant qu’une position est active."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "The current pairing file is replaced when pairing is done, and the running simulation stops.",
+      "translation": "Le fichier de jumelage actuel est remplacé une fois le jumelage terminé, et la simulation en cours s’arrête."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "The current pairing file is replaced when pairing is done.",
+      "translation": "Le fichier de jumelage actuel est remplacé une fois le jumelage terminé."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",

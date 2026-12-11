@@ -4245,7 +4245,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Code : %@"
+            "value" : "Code : %@"
           }
         },
         "it" : {
@@ -9106,7 +9106,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Si le mode développeur est désactivé, activez-le d’abord ; l’iPhone redémarre. Si le fichier de jumelage ne fonctionne plus, par exemple après une mise à jour d’iOS, refaites le jumelage."
+            "value" : "Si le mode développeur est désactivé, activez-le d’abord ; l’iPhone redémarre. Si le fichier de jumelage ne fonctionne plus, par exemple après une mise à jour d’iOS, refaites le jumelage."
           }
         },
         "it" : {
@@ -13367,6 +13367,52 @@
         }
       }
     },
+    "Notification Settings" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mitteilungseinstellungen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustes de notificaciones"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réglages des notifications"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impostazioni notifiche"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meldingsinstellingen"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustes de Notificações"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通知设置"
+          }
+        }
+      }
+    },
     "Notifications" : {
       "comment" : "What's New page: title of the row about notifications",
       "localizations" : {
@@ -13410,6 +13456,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "通知"
+          }
+        }
+      }
+    },
+    "Notifications for LocSim are off, so the code does not appear over Settings. Turn them on, or come back to LocSim to read the code." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mitteilungen für LocSim sind aus, daher erscheint der Code nicht über den Einstellungen. Schalte sie ein oder wechsle zurück zu LocSim, um den Code abzulesen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las notificaciones de LocSim están desactivadas, así que el código no aparece sobre Ajustes. Actívalas o vuelve a LocSim para leer el código."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les notifications de LocSim sont désactivées ; le code n’apparaît donc pas par-dessus Réglages. Activez-les ou revenez dans LocSim pour lire le code."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le notifiche di LocSim sono disattivate, quindi il codice non compare sopra Impostazioni. Attivale o torna su LocSim per leggere il codice."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meldingen voor LocSim staan uit, dus de code verschijnt niet boven Instellingen. Zet ze aan of ga terug naar LocSim om de code te lezen."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As notificações do LocSim estão desativadas, então o código não aparece sobre os Ajustes. Ative-as ou volte ao LocSim para ver o código."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim的通知已关闭，因此配对码不会显示在“设置”上方。请打开通知，或返回LocSim查看配对码。"
           }
         }
       }
@@ -20689,6 +20781,98 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "与设备的连接已关闭。请检查无线局域网。位置生效期间，LocSim会自动重新连接。"
+          }
+        }
+      }
+    },
+    "The current pairing file is replaced when pairing is done, and the running simulation stops." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die aktuelle Pairing-Datei wird ersetzt, sobald das Koppeln abgeschlossen ist, und die laufende Simulation endet."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El archivo de emparejamiento actual se reemplaza cuando termine el emparejamiento y la simulación en curso se detiene."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le fichier de jumelage actuel est remplacé une fois le jumelage terminé, et la simulation en cours s’arrête."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il file di abbinamento attuale viene sostituito al termine dell’abbinamento e la simulazione in corso si ferma."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Het huidige koppelingsbestand wordt vervangen zodra het koppelen klaar is, en de lopende simulatie stopt."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O arquivo de emparelhamento atual é substituído quando o emparelhamento terminar, e a simulação em andamento para."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "配对完成后，当前的配对文件将被替换，正在运行的模拟也会停止。"
+          }
+        }
+      }
+    },
+    "The current pairing file is replaced when pairing is done." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die aktuelle Pairing-Datei wird ersetzt, sobald das Koppeln abgeschlossen ist."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El archivo de emparejamiento actual se reemplaza cuando termine el emparejamiento."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le fichier de jumelage actuel est remplacé une fois le jumelage terminé."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il file di abbinamento attuale viene sostituito al termine dell’abbinamento."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Het huidige koppelingsbestand wordt vervangen zodra het koppelen klaar is."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O arquivo de emparelhamento atual é substituído quando o emparelhamento terminar."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "配对完成后，当前的配对文件将被替换。"
           }
         }
       }

@@ -1615,9 +1615,19 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Notification Settings",
+      "translation": "Meldingsinstellingen"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Notifications",
       "comment": "What's New page: title of the row about notifications",
       "translation": "Meldingen"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Notifications for LocSim are off, so the code does not appear over Settings. Turn them on, or come back to LocSim to read the code.",
+      "translation": "Meldingen voor LocSim staan uit, dus de code verschijnt niet boven Instellingen. Zet ze aan of ga terug naar LocSim om de code te lezen."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2491,6 +2501,16 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "The connection to the device closed. Check Wi-Fi. LocSim reconnects on its own while a location is active.",
       "translation": "De verbinding met het apparaat is gesloten. Controleer de wifi. Zolang een locatie actief is, maakt LocSim zelf opnieuw verbinding."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "The current pairing file is replaced when pairing is done, and the running simulation stops.",
+      "translation": "Het huidige koppelingsbestand wordt vervangen zodra het koppelen klaar is, en de lopende simulatie stopt."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "The current pairing file is replaced when pairing is done.",
+      "translation": "Het huidige koppelingsbestand wordt vervangen zodra het koppelen klaar is."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",

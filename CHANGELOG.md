@@ -10,7 +10,8 @@ New:
   without a computer. LocSim is listed in Settings > Privacy & Security > Developer Mode for
   five minutes; you confirm there with your passcode and a 6-digit code that LocSim shows, also
   as a notification. The file stays on the iPhone. If it stops working, for example after an
-  iOS update, pair again
+  iOS update, pair again. LocSim asks before it replaces a pairing file, and says when
+  notifications are off, as the code then does not appear over Settings
 
 Fixes:
 
