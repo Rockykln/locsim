@@ -80,49 +80,49 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sucht den Remote-Pairing-Dienst dieses Geräts."
+            "value" : "Sucht den Remote-Pairing-Dienst dieses Geräts und zeigt LocSim in den Einstellungen an, um das Gerät damit zu koppeln."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Finds the Remote Pairing service of this device."
+            "value" : "Finds the Remote Pairing service of this device and lists LocSim in Settings to pair this device with it."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Busca el servicio Remote Pairing de este dispositivo."
+            "value" : "Busca el servicio Remote Pairing de este dispositivo y muestra LocSim en Ajustes para emparejar el dispositivo con LocSim."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Trouve le service Remote Pairing de cet appareil."
+            "value" : "Trouve le service Remote Pairing de cet appareil et affiche LocSim dans Réglages pour jumeler l’appareil avec LocSim."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Trova il servizio Remote Pairing di questo dispositivo."
+            "value" : "Trova il servizio Remote Pairing di questo dispositivo e mostra LocSim in Impostazioni per abbinare il dispositivo a LocSim."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zoekt de Remote Pairing-dienst van dit apparaat."
+            "value" : "Zoekt de Remote Pairing-dienst van dit apparaat en toont LocSim in Instellingen om het apparaat ermee te koppelen."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Encontra o serviço Remote Pairing deste dispositivo."
+            "value" : "Encontra o serviço Remote Pairing deste dispositivo e mostra o LocSim em Ajustes para emparelhar o dispositivo com ele."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "用于查找此设备的Remote Pairing服务。"
+            "value" : "用于查找此设备的Remote Pairing服务，并在“设置”中显示LocSim，以便将此设备与LocSim配对。"
           }
         }
       }

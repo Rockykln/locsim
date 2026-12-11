@@ -29,6 +29,7 @@ struct SettingsView: View {
     @ObservedObject private var favorites = FavoriteList.shared
 
     @State private var importing = false
+    @State private var pairOnDevice = false
     // Seven quick taps on Commit show the debug screen in test builds.
     @State private var commitTaps: [Date] = []
     // Read in onAppear: an initial value here would touch the disk every time the parent redraws.
@@ -106,6 +107,9 @@ struct SettingsView: View {
             }
             .webPageSheet($webPage)
             .sheet(isPresented: $showSurvey) { SurveyView() }
+            .sheet(isPresented: $pairOnDevice, onDismiss: refreshPairing) {
+                PairOnDeviceView().environmentObject(session)
+            }
             .alert("Remove the pairing file?", isPresented: $confirmRemove) {
                 Button("Remove Pairing File", role: .destructive) {
                     PairingStore.remove()
@@ -208,6 +212,14 @@ struct SettingsView: View {
         Section {
             item("Pairing File", "key.fill", .orange,
                  value: hasPairing ? String(localized: "Imported") : String(localized: "Missing"))
+            if OnDevicePairing.isSupported {
+                Button {
+                    pairOnDevice = true
+                } label: {
+                    item("Pair on This iPhone", "iphone.radiowaves.left.and.right", .blue)
+                }
+                .foregroundStyle(.primary)
+            }
             Button {
                 importing = true
             } label: {
@@ -236,7 +248,9 @@ struct SettingsView: View {
         } header: {
             Text("Pairing")
         } footer: {
-            PairingFooter(notes: notes, fallback: "Created once with the setup script on a computer.")
+            PairingFooter(notes: notes, fallback: OnDevicePairing.isSupported
+                ? "Created once on this iPhone or with the setup script on a computer." as LocalizedStringKey
+                : "Created once with the setup script on a computer.")
         }
     }
 

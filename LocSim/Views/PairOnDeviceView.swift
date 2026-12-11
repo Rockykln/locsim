@@ -1,0 +1,173 @@
+import SwiftUI
+
+/// iOS 27: pairs this iPhone with LocSim in Settings, without a computer.
+struct PairOnDeviceView: View {
+    @EnvironmentObject private var session: SimulationSession
+    @Environment(\.dismiss) private var dismiss
+    @StateObject private var pairing = OnDevicePairing()
+    @State private var confirmReplace = false
+    @ScaledMetric(relativeTo: .headline) private var numberWidth: CGFloat = 22
+
+    var body: some View {
+        NavigationStack {
+            List {
+                Section {
+                    Text("No computer needed. You confirm in Settings with your passcode and a code from LocSim. The pairing file stays on this iPhone.")
+                        .foregroundStyle(.secondary)
+                }
+                Section {
+                    step(1, "Start pairing",
+                         "LocSim is then listed in Settings for 5 minutes. Allow notifications and local network access when asked.")
+                    step(2, "Open Settings",
+                         "Privacy & Security > Developer Mode. Tap LocSim and confirm.")
+                    step(3, "Enter the codes",
+                         "First your passcode, then the 6-digit code from LocSim. It appears as a notification and on this screen.")
+                } footer: {
+                    Text("If Developer Mode is off, turn it on first; the iPhone restarts. After an iOS update, pair again.")
+                }
+                if pairing.phase != .idle {
+                    Section {
+                        status
+                    }
+                }
+            }
+            .navigationTitle("Pair on This iPhone")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Done") { dismiss() }
+                        .fontWeight(.semibold)
+                }
+            }
+            .safeAreaInset(edge: .bottom) {
+                primaryButton
+                    .padding()
+            }
+            .alert("Replace the pairing file?", isPresented: $confirmReplace) {
+                Button("Start Pairing", role: .destructive) { start() }
+                Button("Cancel", role: .cancel) {}
+            } message: {
+                Text("A running simulation stops.")
+            }
+        }
+        // Leaving the screen ends the listing in Settings.
+        .onDisappear { pairing.cancel() }
+        .onChange(of: pairing.phase) { _, phase in
+            let text: String
+            switch phase {
+            case .code(let code):
+                text = String(localized: "Enter \(code.map(String.init).joined(separator: " ")) in Settings.")
+            case .paired: text = String(localized: "Paired. The pairing file is stored.")
+            case .failed(let message): text = message
+            default: return
+            }
+            AccessibilityNotification.Announcement(text).post()
+        }
+    }
+
+    @ViewBuilder
+    private var primaryButton: some View {
+        if pairing.isBusy {
+            Button {
+                pairing.cancel()
+            } label: {
+                Text("Stop Pairing")
+                    .font(.body.weight(.semibold))
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 6)
+            }
+            .buttonStyle(.bordered)
+            .controlSize(.large)
+        } else if pairing.phase == .paired {
+            Button {
+                dismiss()
+            } label: {
+                Text("Done")
+                    .font(.body.weight(.semibold))
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 6)
+            }
+            .primaryButton()
+        } else {
+            Button {
+                if session.pairingInUse { confirmReplace = true } else { start() }
+            } label: {
+                Text(pairing.phase == .idle ? "Start Pairing" : "Try Again")
+                    .font(.body.weight(.semibold))
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 6)
+            }
+            .primaryButton()
+        }
+    }
+
+    @ViewBuilder
+    private var status: some View {
+        switch pairing.phase {
+        case .idle:
+            EmptyView()
+        case .starting:
+            waiting("Starting…")
+        case .listed:
+            waiting("Waiting for Settings. Open Settings > Privacy & Security > Developer Mode and tap LocSim.")
+        case .connected:
+            waiting("Connected. The code follows.")
+        case .code(let code):
+            VStack(alignment: .leading, spacing: 6) {
+                Text(verbatim: code)
+                    .font(.system(.largeTitle, design: .monospaced).weight(.semibold))
+                    .tracking(6)
+                    .textSelection(.enabled)
+                    .accessibilityLabel(code.map(String.init).joined(separator: " "))
+                Text("Enter this code in Settings.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+            .padding(.vertical, 4)
+        case .paired:
+            Label {
+                Text("Paired. The pairing file is stored.")
+            } icon: {
+                Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
+            }
+            PairingCheckRow(announces: false) {
+                Label("Check Pairing File", systemImage: "checkmark.shield")
+            }
+        case .failed(let message):
+            Label {
+                Text(message)
+            } icon: {
+                Image(systemName: "xmark.circle.fill").foregroundStyle(.red)
+            }
+        }
+    }
+
+    private func waiting(_ text: LocalizedStringKey) -> some View {
+        HStack(spacing: 12) {
+            ProgressView()
+            Text(text)
+        }
+    }
+
+    private func start() {
+        pairing.start(
+            store: { session.storeCreatedPairing($0) },
+            note: { session.notePairing($0) })
+    }
+
+    private func step(_ number: Int, _ title: LocalizedStringKey, _ detail: LocalizedStringKey) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 12) {
+            Text(verbatim: "\(number)")
+                .font(.headline)
+                .foregroundStyle(.secondary)
+                .monospacedDigit()
+                .frame(width: numberWidth)
+                .accessibilityLabel(String(localized: "Step \(number)"))
+            VStack(alignment: .leading, spacing: 6) {
+                Text(title).font(.headline)
+                Text(detail).font(.subheadline).foregroundStyle(.secondary)
+            }
+        }
+        .padding(.vertical, 4)
+    }
+}

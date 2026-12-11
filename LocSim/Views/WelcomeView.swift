@@ -8,6 +8,7 @@ struct WelcomeView: View {
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var importing = false
+    @State private var pairOnDevice = false
     // Read in onAppear: an initial value here would touch the disk every time the parent redraws.
     @State private var notes = PairingNotes()
     @State private var appeared = false
@@ -28,8 +29,28 @@ struct WelcomeView: View {
                             .font(.largeTitle.bold())
                             .accessibilityAddTraits(.isHeader)
                     }
-                    Text("A one-time setup with a computer and a USB cable. After that, LocSim works without a computer.")
-                        .foregroundStyle(.secondary)
+                    if OnDevicePairing.isSupported {
+                        Text("A one-time setup, on this iPhone or with a computer and a USB cable.")
+                            .foregroundStyle(.secondary)
+                    } else {
+                        Text("A one-time setup with a computer and a USB cable. After that, LocSim works without a computer.")
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                if OnDevicePairing.isSupported {
+                    Section {
+                        Button {
+                            pairOnDevice = true
+                        } label: {
+                            Label(
+                                hasPairing ? String(localized: "Pair Again on This iPhone") : String(localized: "Pair on This iPhone"),
+                                systemImage: "iphone.radiowaves.left.and.right")
+                        }
+                    } header: {
+                        Text("Without a Computer")
+                    } footer: {
+                        Text("You confirm in Settings > Privacy & Security > Developer Mode. To use a computer instead, follow the steps below.")
+                    }
                 }
                 Section {
                     step(1, "Enable Developer Mode",
@@ -97,6 +118,9 @@ struct WelcomeView: View {
                 .padding()
             }
             .pairingImporter(isPresented: $importing, notes: $notes)
+            .sheet(isPresented: $pairOnDevice, onDismiss: readPairing) {
+                PairOnDeviceView().environmentObject(session)
+            }
             // The setup script copies the file in over USB while this screen is open.
             .task(id: hasPairing) {
                 while !hasPairing {
