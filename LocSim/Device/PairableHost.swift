@@ -20,8 +20,14 @@ final class PairableHost: @unchecked Sendable {
     }
 
     static let serviceType = "_remotepairing-pairable-host._tcp"
-    /// Shown in Settings. idevice puts a computer model next to it: iOS only lists computers.
-    private static let hostName = "LocSim"
+
+    /// Shown in Settings; idevice puts a computer model next to it, as iOS only lists computers.
+    /// idevice derives the host identifier from the name but makes new keys on every run, and iOS
+    /// keeps the first keys it saw for an identifier: with one fixed name, pairing again gave a
+    /// file the device refused. So every run gets its own name.
+    private static func newHostName() -> String {
+        "LocSim " + String(format: "%04X", UInt16.random(in: .min ... .max))
+    }
 
     private let queue = DispatchQueue(label: "com.rockykln.locsim.pairable-host")
     private let lock = NSLock()
@@ -40,8 +46,8 @@ final class PairableHost: @unchecked Sendable {
         var txtData: UnsafeMutablePointer<UInt8>?
         var txtLength: UInt = 0
         try Self.check(
-            Self.hostName.withCString { name in
-                pairable_host_prepare(name, nil, false, &handle, &serviceID, &txtData, &txtLength, nil)
+            Self.newHostName().withCString { hostName in
+                pairable_host_prepare(hostName, nil, false, &handle, &serviceID, &txtData, &txtLength, nil)
             }, "prepare")
         defer {
             pairable_host_free(handle)
