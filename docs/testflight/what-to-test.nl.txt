@@ -1,9 +1,10 @@
-Build 15 zegt duidelijk wanneer de ontwikkelaarsmodus uit staat en verhelpt een paar problemen. Je favorieten en instellingen blijven behouden.
+Build 15 maakt het koppelingsbestand op iOS 27 direct op de iPhone, zegt duidelijk wanneer de ontwikkelaarsmodus uit staat en verhelpt een paar problemen. Je favorieten en instellingen blijven behouden.
 
 Test dit:
+- iOS 27: ‘Koppel op deze iPhone’, in de configuratiestappen of in LocSim onder Instellingen > Koppeling. Met de ontwikkelaarsmodus aan tik je op ‘Start koppeling’, open je Instellingen > Privacy en beveiliging > Ontwikkelaarsmodus, tik je op LocSim en voer je je toegangscode en de 6-cijferige code van LocSim in. Tik daarna op ‘Controleer koppelingsbestand’ en stel een locatie in.
 - Ontwikkelaarsmodus: staat die uit, dan zegt LocSim dat nu (LS-304) en hoe je hem aanzet, in plaats van met LS-302 te falen bij het installeren van de schijfkopie.
 - GPX-bestanden: namen en tijden als CDATA en tijden zonder tijdzone worden nu gelezen; zulke tracks kunnen op hun opgenomen snelheden worden afgespeeld.
 
-Verholpen: een favoriet exporteren met veel emoji in de naam; bij het snel openen van twee GPX-bestanden werd het verkeerde getoond; alle favorieten die een lijst uit iCloud verwijdert, blijven nu bewaard voor ‘Herstel verwijderde favorieten’; de uitnodiging voor de enquête verschijnt niet meer tijdens de eerste verbinding; in China beslist LocSim alleen nog op basis van twee verschillende locatiebepalingen of de kaart verschoven is.
+Verholpen: een favoriet exporteren met veel emoji in de naam; bij het snel openen van twee GPX-bestanden werd het verkeerde getoond; alle favorieten die een lijst uit iCloud verwijdert, blijven nu bewaard voor ‘Herstel verwijderde favorieten’; de uitnodiging voor de enquête verschijnt niet meer tijdens de eerste verbinding en niet bij ‘Probeer zonder apparaat’; in China beslist LocSim alleen nog op basis van twee verschillende locatiebepalingen of de kaart verschoven is.
 
 Als er iets misgaat, tik dan op de statusregel, kies ‘Kopieer details’ en stuur het mee met je feedback. In China graag ook de debuginfo meesturen (tik in Instellingen zeven keer op Commit); die toont wat LocSim over de kaart heeft uitgezocht.

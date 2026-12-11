@@ -1,9 +1,10 @@
-La build 15 indica claramente cuando el modo de desarrollador está desactivado y corrige varios problemas. Tus favoritos y ajustes se conservan.
+La build 15 crea el archivo de emparejamiento directamente en el iPhone con iOS 27, indica claramente cuando el modo de desarrollador está desactivado y corrige varios problemas. Tus favoritos y ajustes se conservan.
 
 Por favor prueba:
+- iOS 27: “Emparejar en este iPhone”, en los pasos de configuración o en LocSim en Ajustes > Emparejamiento. Con el modo de desarrollador activado, toca “Iniciar emparejamiento”, abre Ajustes > Privacidad y seguridad > Modo de desarrollador, toca LocSim e introduce tu código y el código de 6 dígitos de LocSim. Después toca “Comprobar archivo de emparejamiento” y establece una ubicación.
 - Modo de desarrollador: si está desactivado, LocSim ahora lo indica (LS-304) y explica cómo activarlo, en lugar de fallar al instalar la imagen de disco con LS-302.
 - Archivos GPX: ahora se leen los nombres y horas escritos como CDATA y las horas sin zona horaria; esas rutas pueden reproducirse a sus velocidades grabadas.
 
-Corregido: exportar un favorito con muchos emoji en el nombre; al abrir dos archivos GPX seguidos se mostraba el equivocado; ahora se conservan todos los favoritos que elimina una lista de iCloud para “Restaurar favoritos eliminados”; la invitación a la encuesta ya no aparece durante la primera conexión; en China, LocSim decide si el mapa está desplazado solo a partir de dos posiciones distintas.
+Corregido: exportar un favorito con muchos emoji en el nombre; al abrir dos archivos GPX seguidos se mostraba el equivocado; ahora se conservan todos los favoritos que elimina una lista de iCloud para “Restaurar favoritos eliminados”; la invitación a la encuesta ya no aparece durante la primera conexión ni en “Probar sin dispositivo”; en China, LocSim decide si el mapa está desplazado solo a partir de dos posiciones distintas.
 
 Si algo falla, toca la línea de estado, elige “Copiar detalles” y envíalo con tus comentarios. En China, envía también la información de depuración (toca Commit siete veces en Ajustes); muestra lo que LocSim averiguó sobre el mapa.
