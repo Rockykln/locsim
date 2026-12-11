@@ -175,7 +175,6 @@ struct WelcomeView: View {
                 VStack(alignment: .leading, spacing: 3) {
                     Text(hasPairing ? String(localized: "Pair Again on This iPhone") : String(localized: "Pair on This iPhone"))
                         .font(.headline)
-                        .foregroundStyle(.primary)
                     Text("You confirm in Settings > Privacy & Security > Developer Mode. To use a computer instead, follow the steps below.")
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -188,6 +187,8 @@ struct WelcomeView: View {
             }
             .padding(.vertical, 4)
         }
+        // On the button: set inside its label, .primary and .secondary are shades of the tint.
+        .foregroundStyle(.primary)
     }
 }
 
