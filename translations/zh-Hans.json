@@ -351,9 +351,8 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Before LocSim comes to the App Store, we would like to know how it works for you: seven short questions, about two minutes. Every question is optional.",
-      "comment": "Survey invitation: introduction",
-      "translation": "在LocSim上架App Store之前，我们想了解它对你来说效果如何：七个简短问题，大约两分钟。每个问题都可以不答。"
+      "english": "Before LocSim comes to the App Store, we would like to know how it works for you.",
+      "translation": "在LocSim上架App Store之前，我们想了解它对你来说效果如何。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",

@@ -2812,49 +2812,48 @@
         }
       }
     },
-    "Before LocSim comes to the App Store, we would like to know how it works for you: seven short questions, about two minutes. Every question is optional." : {
-      "comment" : "Survey invitation: introduction",
+    "Before LocSim comes to the App Store, we would like to know how it works for you." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bevor LocSim in den App Store kommt, möchten wir wissen, wie es bei dir funktioniert: sieben kurze Fragen, etwa zwei Minuten. Jede Frage ist freiwillig."
+            "value" : "Bevor LocSim in den App Store kommt, möchten wir wissen, wie es bei dir funktioniert."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Antes de que LocSim llegue al App Store, nos gustaría saber qué tal te funciona: siete preguntas breves, unos dos minutos. Todas las preguntas son opcionales."
+            "value" : "Antes de que LocSim llegue al App Store, nos gustaría saber qué tal te funciona."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Avant l’arrivée de LocSim sur l’App Store, nous aimerions savoir comment il fonctionne pour vous : sept questions courtes, environ deux minutes. Chaque question est facultative."
+            "value" : "Avant l’arrivée de LocSim sur l’App Store, nous aimerions savoir comment il fonctionne pour vous."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Prima che LocSim arrivi sull’App Store, vorremmo sapere come funziona per te: sette domande brevi, circa due minuti. Ogni domanda è facoltativa."
+            "value" : "Prima che LocSim arrivi sull’App Store, vorremmo sapere come funziona per te."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Voordat LocSim in de App Store komt, willen we graag weten hoe het voor jou werkt: zeven korte vragen, ongeveer twee minuten. Elke vraag is optioneel."
+            "value" : "Voordat LocSim in de App Store komt, willen we graag weten hoe het voor jou werkt."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Antes de o LocSim chegar à App Store, queremos saber como ele funciona para você: sete perguntas curtas, cerca de dois minutos. Todas as perguntas são opcionais."
+            "value" : "Antes de o LocSim chegar à App Store, queremos saber como ele funciona para você."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在LocSim上架App Store之前，我们想了解它对你来说效果如何：七个简短问题，大约两分钟。每个问题都可以不答。"
+            "value" : "在LocSim上架App Store之前，我们想了解它对你来说效果如何。"
           }
         }
       }
