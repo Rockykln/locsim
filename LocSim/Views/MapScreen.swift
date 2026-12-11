@@ -1908,8 +1908,8 @@ struct MapScreen: View {
     }
 
     /// The survey's invitation, about two seconds after the map came up or the last sheet or alert,
-    /// e.g. What's New, closed (see Survey.isDue); never over another sheet, an alert, the search
-    /// field or a route. A sheet or alert that opens meanwhile cancels it.
+    /// e.g. What's New, closed (see Survey.isDue); never in the preview, over another sheet, an
+    /// alert, the search field or a route. A sheet or alert that opens meanwhile cancels it.
     private func inviteToSurveySoon() {
         surveyInvite?.cancel()
         // Whether it is due is asked after the wait: the session count of a return to the app may
@@ -1921,6 +1921,8 @@ struct MapScreen: View {
             guard !Task.isCancelled else { return }
             // The reason stays on the debug screen when the invitation did not show.
             let blocker: String? = if !Survey.isDue { "not due" }
+                // The preview counts as paired; there the survey is only in Settings.
+                else if session.isPreview { "preview" }
                 else if !session.hasPairing { "no pairing file" }
                 // The environment's scene phase is the one of when the task started.
                 else if UIApplication.shared.applicationState != .active { "not active" }
