@@ -107,8 +107,7 @@ struct PairOnDeviceView: View {
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 6)
             }
-            .buttonStyle(.bordered)
-            .controlSize(.large)
+            .primaryButton()
         } else if pairing.phase == .paired {
             Button {
                 dismiss()
