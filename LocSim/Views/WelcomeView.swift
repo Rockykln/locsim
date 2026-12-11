@@ -39,7 +39,7 @@ struct WelcomeView: View {
                     Section {
                         pairOnDeviceRow
                     } header: {
-                        Text("Without a Computer")
+                        Text("On This iPhone")
                     }
                 }
                 Section {

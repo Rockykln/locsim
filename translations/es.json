@@ -1642,6 +1642,11 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "On This iPhone",
+      "translation": "En este iPhone"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Once, more than %@",
       "comment": "Survey: price answer; %@ is an amount in the local currency, e.g. 6 €",
       "translation": "Una vez, más de %@"
@@ -2908,11 +2913,6 @@
       "english": "With a location set, drop a pin and tap Move Here. The location moves there in a straight line or along roads, by car or on foot.",
       "comment": "What's New page: the Move Here button; use the same button name as there",
       "translation": "Con una ubicación establecida, marca otro lugar y toca “Mover aquí”. La ubicación se mueve hasta allí en línea recta o por carretera, en coche o a pie."
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Without a Computer",
-      "translation": "Sin ordenador"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
