@@ -15,8 +15,16 @@ struct PairOnDeviceView: View {
         NavigationStack {
             List {
                 Section {
-                    Text("No computer needed. You confirm in Settings with your passcode and a code from LocSim. The pairing file stays on this iPhone.")
+                    Text("You confirm in Settings with your passcode and a code from LocSim.")
                         .foregroundStyle(.secondary)
+                }
+                Section {
+                    TileRow(symbol: "hammer.fill", color: .gray, title: "Enable Developer Mode",
+                            text: "Settings > Privacy & Security > Developer Mode. Turn it on and let the iPhone restart, then confirm and enter your passcode. If the switch is missing, the iPhone needs a computer once to make it appear.") {
+                        Link(destination: AppLinks.developerModeGuide) {
+                            Label("Open Setup Guide", systemImage: "arrow.up.right")
+                        }
+                    }
                 }
                 Section {
                     StepRow(number: 1, title: "Start pairing",
@@ -29,7 +37,7 @@ struct PairOnDeviceView: View {
                             text: "First your passcode, then the 6-digit code from LocSim. It appears as a notification and on this screen.",
                             done: stepsDone >= 3)
                 } footer: {
-                    Text("If Developer Mode is off, turn it on first; the iPhone restarts. If the pairing file stops working, for example after an iOS update, pair again.")
+                    Text("If the pairing file stops working, for example after an iOS update, pair again.")
                 }
                 if notificationsOff {
                     Section {

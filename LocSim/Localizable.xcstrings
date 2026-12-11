@@ -9089,52 +9089,6 @@
         }
       }
     },
-    "If Developer Mode is off, turn it on first; the iPhone restarts. If the pairing file stops working, for example after an iOS update, pair again." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ist der Entwicklermodus aus, schalte ihn zuerst ein; das iPhone startet neu. Funktioniert die Pairing-Datei nicht mehr, etwa nach einem iOS-Update, kopple erneut."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Si el modo de desarrollador está desactivado, actívalo primero; el iPhone se reiniciará. Si el archivo de emparejamiento deja de funcionar, por ejemplo después de actualizar iOS, vuelve a emparejar."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Si le mode développeur est désactivé, activez-le d’abord ; l’iPhone redémarre. Si le fichier de jumelage ne fonctionne plus, par exemple après une mise à jour d’iOS, refaites le jumelage."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Se la Modalità sviluppatore è disattivata, attivala prima; l’iPhone si riavvia. Se il file di abbinamento smette di funzionare, ad esempio dopo un aggiornamento di iOS, ripeti l’abbinamento."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Staat de ontwikkelaarsmodus uit, schakel hem dan eerst in; de iPhone start opnieuw op. Werkt het koppelingsbestand niet meer, bijvoorbeeld na een iOS-update, koppel dan opnieuw."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Se o Modo de Desenvolvedor estiver desativado, ative-o primeiro; o iPhone reinicia. Se o arquivo de emparelhamento parar de funcionar, por exemplo depois de atualizar o iOS, emparelhe novamente."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "如果开发者模式处于关闭状态，请先打开它，iPhone会随即重启。如果配对文件失效（例如更新iOS后），请重新配对。"
-          }
-        }
-      }
-    },
     "If Settings shows no Language option for LocSim, add another language under General > Language & Region first." : {
       "localizations" : {
         "de" : {
@@ -9177,6 +9131,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "如果“设置”中的LocSim没有“语言”选项，请先在“通用”>“语言与地区”中添加另一种语言。"
+          }
+        }
+      }
+    },
+    "If the pairing file stops working, for example after an iOS update, pair again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Funktioniert die Pairing-Datei nicht mehr, etwa nach einem iOS-Update, kopple erneut."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si el archivo de emparejamiento deja de funcionar, por ejemplo después de actualizar iOS, vuelve a emparejar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si le fichier de jumelage ne fonctionne plus, par exemple après une mise à jour d’iOS, refaites le jumelage."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se il file di abbinamento smette di funzionare, ad esempio dopo un aggiornamento di iOS, ripeti l’abbinamento."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Werkt het koppelingsbestand niet meer, bijvoorbeeld na een iOS-update, koppel dan opnieuw."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se o arquivo de emparelhamento parar de funcionar, por exemplo depois de atualizar o iOS, emparelhe novamente."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如果配对文件失效（例如更新iOS后），请重新配对。"
           }
         }
       }
@@ -12479,52 +12479,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "下一题"
-          }
-        }
-      }
-    },
-    "No computer needed. You confirm in Settings with your passcode and a code from LocSim. The pairing file stays on this iPhone." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kein Computer nötig. Du bestätigst in den Einstellungen mit deinem Gerätecode und einem Code von LocSim. Die Pairing-Datei bleibt auf diesem iPhone."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No necesitas ordenador. Confirmas en Ajustes con tu código y un código de LocSim. El archivo de emparejamiento se queda en este iPhone."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aucun ordinateur nécessaire. Vous confirmez dans Réglages avec votre code d’accès et un code fourni par LocSim. Le fichier de jumelage reste sur cet iPhone."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Non serve un computer. Confermi in Impostazioni con il tuo codice e un codice di LocSim. Il file di abbinamento resta su questo iPhone."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Geen computer nodig. Je bevestigt in Instellingen met je toegangscode en een code van LocSim. Het koppelingsbestand blijft op deze iPhone."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Não precisa de computador. Você confirma em Ajustes com seu código e um código do LocSim. O arquivo de emparelhamento fica neste iPhone."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "无需电脑。你将在“设置”中用设备密码和LocSim提供的配对码进行确认。配对文件只保存在这台iPhone上。"
           }
         }
       }
@@ -19062,6 +19016,52 @@
         }
       }
     },
+    "Settings > Privacy & Security > Developer Mode. Turn it on and let the iPhone restart, then confirm and enter your passcode. If the switch is missing, the iPhone needs a computer once to make it appear." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einstellungen > Datenschutz & Sicherheit > Entwicklermodus. Schalte ihn ein und lass das iPhone neu starten, dann bestätige und gib deinen Gerätecode ein. Fehlt der Schalter, braucht das iPhone einmal einen Computer, damit er erscheint."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustes > Privacidad y seguridad > Modo de desarrollador. Actívalo y deja que el iPhone se reinicie; después confirma e introduce tu código. Si no aparece el interruptor, el iPhone necesita un ordenador una vez para mostrarlo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réglages > Confidentialité et sécurité > Mode développeur. Activez-le et laissez l’iPhone redémarrer, puis confirmez et saisissez votre code d’accès. Si l’option n’apparaît pas, l’iPhone a besoin d’un ordinateur une fois pour l’afficher."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impostazioni > Privacy e sicurezza > Modalità sviluppatore. Attivala e lascia riavviare l’iPhone, poi conferma e inserisci il tuo codice. Se l’interruttore non c’è, l’iPhone ha bisogno di un computer una volta per farlo comparire."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instellingen > Privacy en beveiliging > Ontwikkelaarsmodus. Zet hem aan en laat de iPhone opnieuw opstarten, bevestig daarna en voer je toegangscode in. Ontbreekt de schakelaar, dan heeft de iPhone één keer een computer nodig om hem zichtbaar te maken."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustes > Privacidade e Segurança > Modo de Desenvolvedor. Ative-o e deixe o iPhone reiniciar, depois confirme e digite seu código. Se a opção não aparecer, o iPhone precisa de um computador uma vez para exibi-la."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“设置”>“隐私与安全”>“开发者模式”。打开它并让iPhone重启，然后确认并输入设备密码。如果没有这个开关，iPhone需要连接一次电脑才能让它显示出来。"
+          }
+        }
+      }
+    },
     "Setup Steps" : {
       "localizations" : {
         "de" : {
@@ -24511,6 +24511,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "你将在“设置”>“隐私与安全”>“开发者模式”中确认。如需改用电脑，请按照下方步骤操作。"
+          }
+        }
+      }
+    },
+    "You confirm in Settings with your passcode and a code from LocSim." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du bestätigst in den Einstellungen mit deinem Gerätecode und einem Code von LocSim."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirmas en Ajustes con tu código y un código de LocSim."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous confirmez dans Réglages avec votre code d’accès et un code fourni par LocSim."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confermi in Impostazioni con il tuo codice e un codice di LocSim."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je bevestigt in Instellingen met je toegangscode en een code van LocSim."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você confirma em Ajustes com seu código e um código do LocSim."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你将在“设置”中用设备密码和LocSim提供的配对码进行确认。"
           }
         }
       }

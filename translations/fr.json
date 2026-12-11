@@ -1109,13 +1109,13 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "If Developer Mode is off, turn it on first; the iPhone restarts. If the pairing file stops working, for example after an iOS update, pair again.",
-      "translation": "Si le mode développeur est désactivé, activez-le d’abord ; l’iPhone redémarre. Si le fichier de jumelage ne fonctionne plus, par exemple après une mise à jour d’iOS, refaites le jumelage."
+      "english": "If Settings shows no Language option for LocSim, add another language under General > Language & Region first.",
+      "translation": "Si Réglages n’affiche pas d’option Langue pour LocSim, ajoutez d’abord une autre langue dans Général > Langue et région."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "If Settings shows no Language option for LocSim, add another language under General > Language & Region first.",
-      "translation": "Si Réglages n’affiche pas d’option Langue pour LocSim, ajoutez d’abord une autre langue dans Général > Langue et région."
+      "english": "If the pairing file stops working, for example after an iOS update, pair again.",
+      "translation": "Si le fichier de jumelage ne fonctionne plus, par exemple après une mise à jour d’iOS, refaites le jumelage."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1507,11 +1507,6 @@
       "english": "Next",
       "comment": "Survey: goes to the next question after an answer",
       "translation": "Suivant"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "No computer needed. You confirm in Settings with your passcode and a code from LocSim. The pairing file stays on this iPhone.",
-      "translation": "Aucun ordinateur nécessaire. Vous confirmez dans Réglages avec votre code d’accès et un code fourni par LocSim. Le fichier de jumelage reste sur cet iPhone."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2298,6 +2293,11 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Settings > Privacy & Security > Developer Mode. Turn it on and let the iPhone restart, then confirm and enter your passcode. If the switch is missing, the iPhone needs a computer once to make it appear.",
+      "translation": "Réglages > Confidentialité et sécurité > Mode développeur. Activez-le et laissez l’iPhone redémarrer, puis confirmez et saisissez votre code d’accès. Si l’option n’apparaît pas, l’iPhone a besoin d’un ordinateur une fois pour l’afficher."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Setup Steps",
       "translation": "Étapes de configuration"
     },
@@ -2951,6 +2951,11 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "You confirm in Settings > Privacy & Security > Developer Mode. To use a computer instead, follow the steps below.",
       "translation": "Vous confirmez dans Réglages > Confidentialité et sécurité > Mode développeur. Pour utiliser un ordinateur, suivez plutôt les étapes ci-dessous."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "You confirm in Settings with your passcode and a code from LocSim.",
+      "translation": "Vous confirmez dans Réglages avec votre code d’accès et un code fourni par LocSim."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",

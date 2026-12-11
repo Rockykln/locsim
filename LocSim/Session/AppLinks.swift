@@ -19,6 +19,8 @@ enum AppLinks {
 
     static var website: URL { URL(string: "https://locsim.rockykln.com/" + sitePrefix)! }
     static var setupGuide: URL { URL(string: "https://locsim.rockykln.com/" + sitePrefix + "setup/")! }
+    /// How to make the Developer Mode switch appear; the anchor is the same in every language.
+    static var developerModeGuide: URL { URL(string: setupGuide.absoluteString + "#developer-mode")! }
     static var privacy: URL { URL(string: "https://locsim.rockykln.com/" + sitePrefix + "privacy/")! }
     static var support: URL { URL(string: "https://locsim.rockykln.com/" + sitePrefix + "support/")! }
 

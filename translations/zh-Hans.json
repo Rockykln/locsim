@@ -1109,13 +1109,13 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "If Developer Mode is off, turn it on first; the iPhone restarts. If the pairing file stops working, for example after an iOS update, pair again.",
-      "translation": "如果开发者模式处于关闭状态，请先打开它，iPhone会随即重启。如果配对文件失效（例如更新iOS后），请重新配对。"
+      "english": "If Settings shows no Language option for LocSim, add another language under General > Language & Region first.",
+      "translation": "如果“设置”中的LocSim没有“语言”选项，请先在“通用”>“语言与地区”中添加另一种语言。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "If Settings shows no Language option for LocSim, add another language under General > Language & Region first.",
-      "translation": "如果“设置”中的LocSim没有“语言”选项，请先在“通用”>“语言与地区”中添加另一种语言。"
+      "english": "If the pairing file stops working, for example after an iOS update, pair again.",
+      "translation": "如果配对文件失效（例如更新iOS后），请重新配对。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1507,11 +1507,6 @@
       "english": "Next",
       "comment": "Survey: goes to the next question after an answer",
       "translation": "下一题"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "No computer needed. You confirm in Settings with your passcode and a code from LocSim. The pairing file stays on this iPhone.",
-      "translation": "无需电脑。你将在“设置”中用设备密码和LocSim提供的配对码进行确认。配对文件只保存在这台iPhone上。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2298,6 +2293,11 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Settings > Privacy & Security > Developer Mode. Turn it on and let the iPhone restart, then confirm and enter your passcode. If the switch is missing, the iPhone needs a computer once to make it appear.",
+      "translation": "“设置”>“隐私与安全”>“开发者模式”。打开它并让iPhone重启，然后确认并输入设备密码。如果没有这个开关，iPhone需要连接一次电脑才能让它显示出来。"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Setup Steps",
       "translation": "配置步骤"
     },
@@ -2951,6 +2951,11 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "You confirm in Settings > Privacy & Security > Developer Mode. To use a computer instead, follow the steps below.",
       "translation": "你将在“设置”>“隐私与安全”>“开发者模式”中确认。如需改用电脑，请按照下方步骤操作。"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "You confirm in Settings with your passcode and a code from LocSim.",
+      "translation": "你将在“设置”中用设备密码和LocSim提供的配对码进行确认。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",

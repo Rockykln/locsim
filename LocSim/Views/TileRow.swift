@@ -48,9 +48,44 @@ struct StepRow<Action: View>: View {
     @ViewBuilder let action: () -> Action
 
     var body: some View {
-        HStack(alignment: .top, spacing: 14) {
+        TileRowLayout(title: title, text: text, action: action) {
             RowTile(step: number, done: done)
                 .accessibilityLabel(done ? String(localized: "Step \(number), done") : String(localized: "Step \(number)"))
+        }
+    }
+}
+
+extension StepRow where Action == EmptyView {
+    init(number: Int, title: LocalizedStringKey, text: LocalizedStringKey, done: Bool = false) {
+        self.init(number: number, title: title, text: text, done: done) { EmptyView() }
+    }
+}
+
+/// A row of What's New outside the numbered steps, e.g. something to do first.
+struct TileRow<Action: View>: View {
+    let symbol: String
+    let color: Color
+    let title: LocalizedStringKey
+    let text: LocalizedStringKey
+    @ViewBuilder let action: () -> Action
+
+    var body: some View {
+        TileRowLayout(title: title, text: text, action: action) {
+            RowTile(symbol: symbol, color: color)
+                .accessibilityHidden(true)
+        }
+    }
+}
+
+private struct TileRowLayout<Tile: View, Action: View>: View {
+    let title: LocalizedStringKey
+    let text: LocalizedStringKey
+    let action: () -> Action
+    @ViewBuilder let tile: () -> Tile
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 14) {
+            tile()
             VStack(alignment: .leading, spacing: 6) {
                 VStack(alignment: .leading, spacing: 3) {
                     Text(title).font(.headline)
@@ -64,11 +99,5 @@ struct StepRow<Action: View>: View {
             }
         }
         .padding(.vertical, 4)
-    }
-}
-
-extension StepRow where Action == EmptyView {
-    init(number: Int, title: LocalizedStringKey, text: LocalizedStringKey, done: Bool = false) {
-        self.init(number: number, title: title, text: text, done: done) { EmptyView() }
     }
 }
