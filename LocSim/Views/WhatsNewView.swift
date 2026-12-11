@@ -122,7 +122,7 @@ struct WhatsNewView: View {
                     .accessibilityAddTraits(.isHeader)
             }
             Section {
-                ForEach(Self.items.indices.filter { Self.items[$0].version > WhatsNew.since }, id: \.self) { index in
+                ForEach(Self.items.indices.filter { Self.items[$0].always || Self.items[$0].version > WhatsNew.since }, id: \.self) { index in
                     row(Self.items[index])
                 }
             }
@@ -137,6 +137,8 @@ struct WhatsNewView: View {
         let color: Color
         let text: LocalizedStringKey
         var link: (title: LocalizedStringKey, url: URL)? = nil
+        /// Shown on every page, also to people who saw it before.
+        var always = false
     }
 
     private static let items = [
@@ -158,10 +160,9 @@ struct WhatsNewView: View {
              text: "LocSim tells you when the simulated location ended in the background, and when a route may move again after its break."),
         Item(version: 3, title: "Translators Wanted", symbol: "character.bubble.fill", color: .purple,
              text: "Help translate LocSim into your language. All you need is your native language and English, no technical knowledge.",
-             link: (title: "Help Translate", url: AppLinks.translationDiscussion)),
-        // Shown to everyone once more with build 14.
+             link: (title: "Help Translate", url: AppLinks.translationDiscussion), always: true),
         Item(version: 3, title: "Questions & Ideas", symbol: "bubble.left.and.bubble.right.fill", color: .green,
-             text: "Ask a question or share an idea in GitHub Discussions, in any language, from Settings."),
+             text: "Ask a question or share an idea in GitHub Discussions, in any language, from Settings.", always: true),
     ]
 
     private func row(_ item: Item) -> some View {
@@ -176,7 +177,7 @@ struct WhatsNewView: View {
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                     #if DEBUG
-                    if item.version < WhatsNew.version {
+                    if item.version < WhatsNew.version, !item.always {
                         // Only in builds from Xcode, which show every row.
                         Text(verbatim: "From page \(item.version): shown only to people who did not see it")
                             .font(.caption)

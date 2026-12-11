@@ -95,8 +95,9 @@ have it, in plain words without technical detail.
 
 The app shows its own What's New page (`LocSim/Views/WhatsNewView.swift`) once after an
 update, and from Settings. For a build that everyone should notice, update its rows and
-raise `WhatsNew.version`: everyone sees the page once more. Builds run from Xcode (Debug)
-show it on every launch.
+raise `WhatsNew.version`: everyone sees the page once more, with the rows of the versions they
+missed. Rows marked `always` (Translators Wanted, Questions & Ideas) are on every page. Builds
+run from Xcode (Debug) show it on every launch.
 
 ## External testers
 
