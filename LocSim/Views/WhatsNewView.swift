@@ -164,11 +164,7 @@ struct WhatsNewView: View {
 
     private func row(_ item: Item) -> some View {
         HStack(alignment: .top, spacing: 14) {
-            Image(systemName: item.symbol)
-                .font(.system(size: 15, weight: .semibold))
-                .foregroundStyle(.white)
-                .frame(width: 32, height: 32)
-                .background(item.color.gradient, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+            RowTile(symbol: item.symbol, color: item.color)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 6) {
                 VStack(alignment: .leading, spacing: 3) {

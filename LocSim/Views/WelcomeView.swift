@@ -12,8 +12,6 @@ struct WelcomeView: View {
     // Read in onAppear: an initial value here would touch the disk every time the parent redraws.
     @State private var notes = PairingNotes()
     @State private var appeared = false
-    // Grows with the text size, so the step number is not cut off at the largest sizes.
-    @ScaledMetric(relativeTo: .headline) private var numberWidth: CGFloat = 22
     /// Opened from Settings rather than on first launch.
     var fromSettings = false
 
@@ -39,30 +37,22 @@ struct WelcomeView: View {
                 }
                 if OnDevicePairing.isSupported {
                     Section {
-                        Button {
-                            pairOnDevice = true
-                        } label: {
-                            Label(
-                                hasPairing ? String(localized: "Pair Again on This iPhone") : String(localized: "Pair on This iPhone"),
-                                systemImage: "iphone.radiowaves.left.and.right")
-                        }
+                        pairOnDeviceRow
                     } header: {
                         Text("Without a Computer")
-                    } footer: {
-                        Text("You confirm in Settings > Privacy & Security > Developer Mode. To use a computer instead, follow the steps below.")
                     }
                 }
                 Section {
-                    step(1, "Enable Developer Mode",
-                         "Settings > Privacy & Security > Developer Mode. If the switch is missing, the setup guide shows how to make it appear.")
-                    step(2, "Allow connections over Wi-Fi",
-                         "On the computer, turn on Show this iPhone when on Wi-Fi in Finder or the Apple Devices app.")
-                    step(3, "Create the pairing file", "Run the script from the setup guide on a Mac, Windows or Linux computer.") {
+                    StepRow(number: 1, title: "Enable Developer Mode",
+                            text: "Settings > Privacy & Security > Developer Mode. If the switch is missing, the setup guide shows how to make it appear.")
+                    StepRow(number: 2, title: "Allow connections over Wi-Fi",
+                            text: "On the computer, turn on Show this iPhone when on Wi-Fi in Finder or the Apple Devices app.")
+                    StepRow(number: 3, title: "Create the pairing file", text: "Run the script from the setup guide on a Mac, Windows or Linux computer.") {
                         Link(destination: AppLinks.setupGuide) {
                             Label("Open Setup Guide", systemImage: "arrow.up.right")
                         }
                     }
-                    step(4, "Import the pairing file", "The setup script copies it into LocSim. Otherwise, copy it with AirDrop or Finder and import it here.", done: hasPairing) {
+                    StepRow(number: 4, title: "Import the pairing file", text: "The setup script copies it into LocSim. Otherwise, copy it with AirDrop or Finder and import it here.", done: hasPairing) {
                         Button {
                             importing = true
                         } label: {
@@ -77,8 +67,12 @@ struct WelcomeView: View {
                             Label("Check Pairing File", systemImage: "checkmark.shield")
                         }
                     }
-                    step(5, "Allow the local connection",
-                         "When you first set a location, iOS asks to add a VPN configuration. LocSim only uses it to reach this iPhone; no traffic leaves the device through it. If another VPN is selected, iOS turns it off. iOS may also ask for location access, so the simulated location holds while LocSim is in the background.")
+                    StepRow(number: 5, title: "Allow the local connection",
+                            text: "When you first set a location, iOS asks to add a VPN configuration. LocSim only uses it to reach this iPhone; no traffic leaves the device through it. If another VPN is selected, iOS turns it off. iOS may also ask for location access, so the simulated location holds while LocSim is in the background.")
+                } header: {
+                    if OnDevicePairing.isSupported {
+                        Text("With a Computer")
+                    }
                 } footer: {
                     PairingFooter(notes: notes)
                 }
@@ -162,35 +156,30 @@ struct WelcomeView: View {
         appeared = true
     }
 
-    private func step<Action: View>(
-        _ number: Int, _ title: LocalizedStringKey, _ detail: LocalizedStringKey, done: Bool = false,
-        @ViewBuilder action: () -> Action
-    ) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: 12) {
-            Group {
-                if done {
-                    Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
-                        .accessibilityLabel(String(localized: "Step \(number), done"))
-                } else {
-                    Text(verbatim: "\(number)").foregroundStyle(.secondary).monospacedDigit()
-                        .accessibilityLabel(String(localized: "Step \(number)"))
+    /// iOS 27: the way without a computer, as a row like the steps; the whole row opens it.
+    private var pairOnDeviceRow: some View {
+        Button {
+            pairOnDevice = true
+        } label: {
+            HStack(alignment: .top, spacing: 14) {
+                RowTile(symbol: "iphone.radiowaves.left.and.right", color: .blue)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(hasPairing ? String(localized: "Pair Again on This iPhone") : String(localized: "Pair on This iPhone"))
+                        .font(.headline)
+                        .foregroundStyle(.primary)
+                    Text("You confirm in Settings > Privacy & Security > Developer Mode. To use a computer instead, follow the steps below.")
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
+                Spacer(minLength: 8)
+                Image(systemName: "chevron.right")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.tertiary)
+                    .accessibilityHidden(true)
             }
-            .font(.headline)
-            .frame(width: numberWidth)
-            VStack(alignment: .leading, spacing: 6) {
-                Text(title).font(.headline)
-                Text(detail).font(.subheadline).foregroundStyle(.secondary)
-                // Each step has at most one action, so the whole row can take the tap: the
-                // button alone is less than 44 pt high.
-                action()
-            }
+            .padding(.vertical, 4)
         }
-        .padding(.vertical, 4)
-    }
-
-    private func step(_ number: Int, _ title: LocalizedStringKey, _ detail: LocalizedStringKey) -> some View {
-        step(number, title, detail) { EmptyView() }
     }
 }
 

@@ -10,7 +10,6 @@ struct PairOnDeviceView: View {
     @StateObject private var pairing = OnDevicePairing()
     @State private var confirmReplace = false
     @State private var notificationsOff = false
-    @ScaledMetric(relativeTo: .headline) private var numberWidth: CGFloat = 22
 
     var body: some View {
         NavigationStack {
@@ -20,12 +19,15 @@ struct PairOnDeviceView: View {
                         .foregroundStyle(.secondary)
                 }
                 Section {
-                    step(1, "Start pairing",
-                         "LocSim is then listed in Settings for 5 minutes. Allow notifications and local network access when asked.")
-                    step(2, "Open Settings",
-                         "Privacy & Security > Developer Mode. Tap LocSim and confirm.")
-                    step(3, "Enter the codes",
-                         "First your passcode, then the 6-digit code from LocSim. It appears as a notification and on this screen.")
+                    StepRow(number: 1, title: "Start pairing",
+                            text: "LocSim is then listed in Settings for 5 minutes. Allow notifications and local network access when asked.",
+                            done: stepsDone >= 1)
+                    StepRow(number: 2, title: "Open Settings",
+                            text: "Privacy & Security > Developer Mode. Tap LocSim and confirm.",
+                            done: stepsDone >= 2)
+                    StepRow(number: 3, title: "Enter the codes",
+                            text: "First your passcode, then the 6-digit code from LocSim. It appears as a notification and on this screen.",
+                            done: stepsDone >= 3)
                 } footer: {
                     Text("If Developer Mode is off, turn it on first; the iPhone restarts. If the pairing file stops working, for example after an iOS update, pair again.")
                 }
@@ -184,19 +186,13 @@ struct PairOnDeviceView: View {
             note: { session.notePairing($0) })
     }
 
-    private func step(_ number: Int, _ title: LocalizedStringKey, _ detail: LocalizedStringKey) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: 12) {
-            Text(verbatim: "\(number)")
-                .font(.headline)
-                .foregroundStyle(.secondary)
-                .monospacedDigit()
-                .frame(width: numberWidth)
-                .accessibilityLabel(String(localized: "Step \(number)"))
-            VStack(alignment: .leading, spacing: 6) {
-                Text(title).font(.headline)
-                Text(detail).font(.subheadline).foregroundStyle(.secondary)
-            }
+    /// The steps turn green as Settings gets there: listed, then connected, then paired.
+    private var stepsDone: Int {
+        switch pairing.phase {
+        case .idle, .starting, .failed: return 0
+        case .listed: return 1
+        case .connected, .code: return 2
+        case .paired: return 3
         }
-        .padding(.vertical, 4)
     }
 }
