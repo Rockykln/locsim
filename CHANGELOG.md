@@ -16,7 +16,8 @@ New:
 - The setup steps look like What's New: each step has a numbered tile that turns green once it
   is done. Check Pairing File shows its result under the title, and how it went at the end of
   the row
-- What's New no longer names other VPN apps
+- What's New shows Pair on This iPhone and opens once more after the update; it no longer names
+  other VPN apps
 
 Fixes:
 

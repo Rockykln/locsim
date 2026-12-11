@@ -3,7 +3,7 @@ import SwiftUI
 /// When the page of new features shows by itself.
 enum WhatsNew {
     /// Raise when the page gets new features: everyone sees it once more.
-    static let version = 3
+    static let version = 4
 
     // Builds run from Xcode show it on every launch, to try it out.
     private(set) static var shownThisLaunch = false
@@ -140,6 +140,8 @@ struct WhatsNewView: View {
     }
 
     private static let items = [
+        Item(version: 4, title: "Pair on This iPhone", symbol: "iphone.radiowaves.left.and.right", color: .blue,
+             text: "From iOS 27, LocSim can create the pairing file on this iPhone: Pair on This iPhone under Settings > Pairing. You confirm in the Settings app with your passcode and a code from LocSim. On earlier versions of iOS, the setup still needs a computer once."),
         Item(version: 3, title: "Disk Image from a Mac", symbol: "externaldrive.fill.badge.plus", color: .gray,
              text: "Instead of the download, LocSim can use the Developer Disk Image from a Mac with Xcode: choose it in Settings with Import Disk Image…, which shows while no disk image is downloaded."),
         Item(version: 3, title: "Simplified Chinese", symbol: "character.book.closed.fill", color: .orange,

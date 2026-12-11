@@ -980,6 +980,11 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "From iOS 27, LocSim can create the pairing file on this iPhone: Pair on This iPhone under Settings > Pairing. You confirm in the Settings app with your passcode and a code from LocSim. On earlier versions of iOS, the setup still needs a computer once.",
+      "translation": "A partir do iOS 27, o LocSim pode criar o arquivo de emparelhamento neste iPhone: “Emparelhar Neste iPhone” em Ajustes > Emparelhamento. Você confirma no app Ajustes com seu código e um código do LocSim. Em versões anteriores do iOS, a configuração ainda precisa de um computador uma vez."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Games",
       "comment": "Survey: answer to “What do you use LocSim for?”",
       "translation": "Jogos"

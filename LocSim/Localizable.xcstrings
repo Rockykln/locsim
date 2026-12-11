@@ -8058,6 +8058,52 @@
         }
       }
     },
+    "From iOS 27, LocSim can create the pairing file on this iPhone: Pair on This iPhone under Settings > Pairing. You confirm in the Settings app with your passcode and a code from LocSim. On earlier versions of iOS, the setup still needs a computer once." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ab iOS 27 kann LocSim die Pairing-Datei auf diesem iPhone erstellen: „Auf diesem iPhone koppeln“ unter Einstellungen > Pairing. Du bestätigst in der Einstellungen-App mit deinem Gerätecode und einem Code von LocSim. Bei älteren iOS-Versionen braucht die Einrichtung weiterhin einmal einen Computer."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desde iOS 27, LocSim puede crear el archivo de emparejamiento en este iPhone: “Emparejar en este iPhone” en Ajustes > Emparejamiento. Confirmas en la app Ajustes con tu código y un código de LocSim. En versiones anteriores de iOS, la configuración sigue necesitando un ordenador una vez."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Depuis iOS 27, LocSim peut créer le fichier de jumelage sur cet iPhone : « Jumeler sur cet iPhone » sous Réglages > Jumelage. Vous confirmez dans l’app Réglages avec votre code d’accès et un code fourni par LocSim. Avec les versions antérieures d’iOS, la configuration nécessite toujours une fois un ordinateur."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Da iOS 27, LocSim può creare il file di abbinamento su questo iPhone: “Abbina su questo iPhone” in Impostazioni > Abbinamento. Confermi nell’app Impostazioni con il tuo codice e un codice di LocSim. Con le versioni precedenti di iOS, la configurazione richiede ancora una volta un computer."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vanaf iOS 27 kan LocSim het koppelingsbestand op deze iPhone maken: ‘Koppel op deze iPhone’ onder Instellingen > Koppeling. Je bevestigt in de Instellingen-app met je toegangscode en een code van LocSim. Met eerdere iOS-versies is voor de configuratie nog steeds één keer een computer nodig."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A partir do iOS 27, o LocSim pode criar o arquivo de emparelhamento neste iPhone: “Emparelhar Neste iPhone” em Ajustes > Emparelhamento. Você confirma no app Ajustes com seu código e um código do LocSim. Em versões anteriores do iOS, a configuração ainda precisa de um computador uma vez."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "从iOS 27起，LocSim可以在这台iPhone上创建配对文件：在“设置”>“配对”中轻点“在此iPhone上配对”。你将在“设置”App中用设备密码和LocSim提供的配对码进行确认。在更早的iOS版本上，配置仍需要使用一次电脑。"
+          }
+        }
+      }
+    },
     "Games" : {
       "comment" : "Survey: answer to “What do you use LocSim for?”",
       "localizations" : {
