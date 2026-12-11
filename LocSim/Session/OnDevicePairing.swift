@@ -124,7 +124,8 @@ final class OnDevicePairing: ObservableObject {
         self.host = nil
         timer?.cancel()
         timer = nil
-        Notifier.withCenter { $0.removeDeliveredNotifications(withIdentifiers: [Self.codeNotification]) }
+        let codeID = Self.codeNotification
+        Notifier.withCenter { $0.removeDeliveredNotifications(withIdentifiers: [codeID]) }
         switch result {
         case .success(let data):
             if let error = store(data) {
