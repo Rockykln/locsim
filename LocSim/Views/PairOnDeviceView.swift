@@ -23,7 +23,7 @@ struct PairOnDeviceView: View {
                     step(3, "Enter the codes",
                          "First your passcode, then the 6-digit code from LocSim. It appears as a notification and on this screen.")
                 } footer: {
-                    Text("If Developer Mode is off, turn it on first; the iPhone restarts. After an iOS update, pair again.")
+                    Text("If Developer Mode is off, turn it on first; the iPhone restarts. If the pairing file stops working, for example after an iOS update, pair again.")
                 }
                 if pairing.phase != .idle {
                     Section {

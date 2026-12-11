@@ -9089,48 +9089,48 @@
         }
       }
     },
-    "If Developer Mode is off, turn it on first; the iPhone restarts. After an iOS update, pair again." : {
+    "If Developer Mode is off, turn it on first; the iPhone restarts. If the pairing file stops working, for example after an iOS update, pair again." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ist der Entwicklermodus aus, schalte ihn zuerst ein; das iPhone startet neu. Nach einem iOS-Update erneut koppeln."
+            "value" : "Ist der Entwicklermodus aus, schalte ihn zuerst ein; das iPhone startet neu. Funktioniert die Pairing-Datei nicht mehr, etwa nach einem iOS-Update, kopple erneut."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Si el modo de desarrollador está desactivado, actívalo primero; el iPhone se reiniciará. Después de actualizar iOS, vuelve a emparejar."
+            "value" : "Si el modo de desarrollador está desactivado, actívalo primero; el iPhone se reiniciará. Si el archivo de emparejamiento deja de funcionar, por ejemplo después de actualizar iOS, vuelve a emparejar."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Si le mode développeur est désactivé, activez-le d’abord ; l’iPhone redémarre. Après une mise à jour d’iOS, refaites le jumelage."
+            "value" : "Si le mode développeur est désactivé, activez-le d’abord ; l’iPhone redémarre. Si le fichier de jumelage ne fonctionne plus, par exemple après une mise à jour d’iOS, refaites le jumelage."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se la Modalità sviluppatore è disattivata, attivala prima; l’iPhone si riavvia. Dopo un aggiornamento di iOS, ripeti l’abbinamento."
+            "value" : "Se la Modalità sviluppatore è disattivata, attivala prima; l’iPhone si riavvia. Se il file di abbinamento smette di funzionare, ad esempio dopo un aggiornamento di iOS, ripeti l’abbinamento."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Staat de ontwikkelaarsmodus uit, schakel hem dan eerst in; de iPhone start opnieuw op. Koppel opnieuw na een iOS-update."
+            "value" : "Staat de ontwikkelaarsmodus uit, schakel hem dan eerst in; de iPhone start opnieuw op. Werkt het koppelingsbestand niet meer, bijvoorbeeld na een iOS-update, koppel dan opnieuw."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se o Modo de Desenvolvedor estiver desativado, ative-o primeiro; o iPhone reinicia. Depois de atualizar o iOS, emparelhe novamente."
+            "value" : "Se o Modo de Desenvolvedor estiver desativado, ative-o primeiro; o iPhone reinicia. Se o arquivo de emparelhamento parar de funcionar, por exemplo depois de atualizar o iOS, emparelhe novamente."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "如果开发者模式处于关闭状态，请先打开它，iPhone会随即重启。更新iOS后需要重新配对。"
+            "value" : "如果开发者模式处于关闭状态，请先打开它，iPhone会随即重启。如果配对文件失效（例如更新iOS后），请重新配对。"
           }
         }
       }

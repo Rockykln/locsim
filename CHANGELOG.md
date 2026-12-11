@@ -9,7 +9,8 @@ New:
 - iOS 27: Pair on This iPhone, in the setup steps and in Settings, creates the pairing file
   without a computer. LocSim is listed in Settings > Privacy & Security > Developer Mode for
   five minutes; you confirm there with your passcode and a 6-digit code that LocSim shows, also
-  as a notification. The file stays on the iPhone. After an iOS update, pair again
+  as a notification. The file stays on the iPhone. If it stops working, for example after an
+  iOS update, pair again
 
 Fixes:
 

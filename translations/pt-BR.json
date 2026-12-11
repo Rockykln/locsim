@@ -1109,8 +1109,8 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "If Developer Mode is off, turn it on first; the iPhone restarts. After an iOS update, pair again.",
-      "translation": "Se o Modo de Desenvolvedor estiver desativado, ative-o primeiro; o iPhone reinicia. Depois de atualizar o iOS, emparelhe novamente."
+      "english": "If Developer Mode is off, turn it on first; the iPhone restarts. If the pairing file stops working, for example after an iOS update, pair again.",
+      "translation": "Se o Modo de Desenvolvedor estiver desativado, ative-o primeiro; o iPhone reinicia. Se o arquivo de emparelhamento parar de funcionar, por exemplo depois de atualizar o iOS, emparelhe novamente."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",

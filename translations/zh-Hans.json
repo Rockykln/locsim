@@ -1109,8 +1109,8 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "If Developer Mode is off, turn it on first; the iPhone restarts. After an iOS update, pair again.",
-      "translation": "如果开发者模式处于关闭状态，请先打开它，iPhone会随即重启。更新iOS后需要重新配对。"
+      "english": "If Developer Mode is off, turn it on first; the iPhone restarts. If the pairing file stops working, for example after an iOS update, pair again.",
+      "translation": "如果开发者模式处于关闭状态，请先打开它，iPhone会随即重启。如果配对文件失效（例如更新iOS后），请重新配对。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",

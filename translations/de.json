@@ -1109,8 +1109,8 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "If Developer Mode is off, turn it on first; the iPhone restarts. After an iOS update, pair again.",
-      "translation": "Ist der Entwicklermodus aus, schalte ihn zuerst ein; das iPhone startet neu. Nach einem iOS-Update erneut koppeln."
+      "english": "If Developer Mode is off, turn it on first; the iPhone restarts. If the pairing file stops working, for example after an iOS update, pair again.",
+      "translation": "Ist der Entwicklermodus aus, schalte ihn zuerst ein; das iPhone startet neu. Funktioniert die Pairing-Datei nicht mehr, etwa nach einem iOS-Update, kopple erneut."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
