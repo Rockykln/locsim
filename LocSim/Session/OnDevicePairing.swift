@@ -71,13 +71,14 @@ final class OnDevicePairing: ObservableObject {
             host.cancel()
         }
 
-        let thread = Thread { [weak self] in
+        // Holds self until the run ends: at most the window, or less after cancel().
+        let thread = Thread {
             let result = Result {
                 try host.run { event in
-                    Task { @MainActor [weak self] in self?.handle(event, from: host, note: note) }
+                    Task { @MainActor in self.handle(event, from: host, note: note) }
                 }
             }
-            Task { @MainActor [weak self] in self?.finish(result, from: host, store: store, note: note) }
+            Task { @MainActor in self.finish(result, from: host, store: store, note: note) }
         }
         thread.name = "com.rockykln.locsim.pairing"
         thread.qualityOfService = .userInitiated
@@ -249,7 +250,7 @@ private final class BackgroundHold {
         continued = task
         task.updateTitle(title, subtitle: subtitle)
         task.expirationHandler = { [weak self] in
-            Task { @MainActor in self?.expire() }
+            Task { @MainActor [weak self] in self?.expire() }
         }
         // The progress is the time LocSim stays listed.
         let total = Int64(OnDevicePairing.window)

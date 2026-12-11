@@ -92,7 +92,7 @@ struct PairOnDeviceView: View {
             Button {
                 if session.pairingInUse { confirmReplace = true } else { start() }
             } label: {
-                Text(pairing.phase == .idle ? "Start Pairing" : "Try Again")
+                Text(pairing.phase == .idle ? String(localized: "Start Pairing") : String(localized: "Try Again"))
                     .font(.body.weight(.semibold))
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 6)

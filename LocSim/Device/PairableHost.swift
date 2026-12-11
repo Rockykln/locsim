@@ -110,7 +110,9 @@ final class PairableHost: @unchecked Sendable {
 
     /// The reason the run ended without the user cancelling, if there is one.
     private func ended() -> Error {
-        lock.withLock { failure } ?? CancellationError()
+        let failure: DeviceError? = lock.withLock { self.failure }
+        if let failure { return failure }
+        return CancellationError()
     }
 
     // MARK: Bonjour
