@@ -229,7 +229,9 @@ struct SettingsView: View {
             if hasPairing {
                 // The setup steps on top have their own row; one announcement is enough.
                 PairingCheckRow(announces: !showWelcome) {
-                    item("Check Pairing File", "checkmark.shield.fill", .green)
+                    item("Check Pairing File", "checkmark.shield.fill", .green) {
+                        PairingCheckResult()
+                    }
                 }
                 .foregroundStyle(.primary)
                 Button(role: .destructive) {
@@ -619,6 +621,14 @@ struct SettingsView: View {
     private func item(
         _ title: LocalizedStringKey, _ symbol: String, _ color: Color, value: String? = nil
     ) -> some View {
+        item(title, symbol, color, value: value) { EmptyView() }
+    }
+
+    /// `detail` stands under the title, in line with it.
+    private func item<Detail: View>(
+        _ title: LocalizedStringKey, _ symbol: String, _ color: Color, value: String? = nil,
+        @ViewBuilder detail: () -> Detail
+    ) -> some View {
         // At large text sizes the value goes below the title, which then has the full width.
         let stacked = dynamicTypeSize.isAccessibilitySize
         return VStack(alignment: .leading, spacing: 4) {
@@ -629,9 +639,12 @@ struct SettingsView: View {
                     .frame(width: 28, height: 28)
                     .background(color.gradient, in: RoundedRectangle(cornerRadius: 7, style: .continuous))
                     .accessibilityHidden(true)
-                Text(title)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .layoutPriority(1)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(title)
+                        .fixedSize(horizontal: false, vertical: true)
+                    detail()
+                }
+                .layoutPriority(1)
                 Spacer(minLength: 8)
                 if let value, !stacked { valueText(value) }
             }

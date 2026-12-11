@@ -155,7 +155,14 @@ struct PairOnDeviceView: View {
                 Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
             }
             PairingCheckRow(announces: false) {
-                Label("Check Pairing File", systemImage: "checkmark.shield")
+                Label {
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text("Check Pairing File")
+                        PairingCheckResult()
+                    }
+                } icon: {
+                    Image(systemName: "checkmark.shield")
+                }
             }
         case .failed(let message):
             Label {

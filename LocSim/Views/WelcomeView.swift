@@ -64,8 +64,16 @@ struct WelcomeView: View {
                     }
                     if hasPairing {
                         PairingCheckRow {
-                            Label("Check Pairing File", systemImage: "checkmark.shield")
+                            HStack(spacing: 14) {
+                                RowTile(symbol: "checkmark.shield.fill", color: .green)
+                                    .accessibilityHidden(true)
+                                VStack(alignment: .leading, spacing: 3) {
+                                    Text("Check Pairing File")
+                                    PairingCheckResult()
+                                }
+                            }
                         }
+                        .foregroundStyle(.primary)
                     }
                     StepRow(number: 5, title: "Allow the local connection",
                             text: "When you first set a location, iOS asks to add a VPN configuration. LocSim only uses it to reach this iPhone; no traffic leaves the device through it. If another VPN is selected, iOS turns it off. iOS may also ask for location access, so the simulated location holds while LocSim is in the background.")
@@ -183,7 +191,8 @@ struct WelcomeView: View {
     }
 }
 
-/// Tries the pairing file against the device and shows the result.
+/// Tries the pairing file against the device. The title puts PairingCheckResult under its text;
+/// the row ends in the state of the check, where the spinner turns while it runs.
 struct PairingCheckRow<Title: View>: View {
     @EnvironmentObject private var session: SimulationSession
     /// Off while another row for the same check is on screen.
@@ -198,16 +207,10 @@ struct PairingCheckRow<Title: View>: View {
                 if await session.needsVPNNotice() { vpnNotice = true } else { await session.checkPairing() }
             }
         } label: {
-            VStack(alignment: .leading, spacing: 8) {
-                HStack {
-                    title()
-                    Spacer(minLength: 8)
-                    if session.pairingCheck == .checking {
-                        ProgressView()
-                    }
-                }
-                result
-                    .font(.footnote)
+            HStack(spacing: 8) {
+                title()
+                Spacer(minLength: 8)
+                status
             }
         }
         .disabled(session.state == .connecting || session.state.isReconnecting || session.pairingCheck == .checking)
@@ -233,32 +236,60 @@ struct PairingCheckRow<Title: View>: View {
         }
     }
 
+    // The text under the title says the same, so VoiceOver skips the symbol.
     @ViewBuilder
-    private var result: some View {
+    private var status: some View {
+        switch session.pairingCheck {
+        case .notChecked:
+            EmptyView()
+        case .checking:
+            ProgressView()
+        case .valid:
+            statusSymbol("checkmark.circle.fill", .green)
+        case .rejected:
+            statusSymbol("xmark.circle.fill", .red)
+        case .unreachable:
+            statusSymbol("exclamationmark.triangle.fill", .orange)
+        }
+    }
+
+    private func statusSymbol(_ symbol: String, _ color: Color) -> some View {
+        Image(systemName: symbol)
+            .imageScale(.large)
+            .foregroundStyle(color)
+            .accessibilityHidden(true)
+    }
+}
+
+/// The result of the last check, under the title of a PairingCheckRow.
+struct PairingCheckResult: View {
+    @EnvironmentObject private var session: SimulationSession
+
+    var body: some View {
+        if let text {
+            Text(text)
+                .font(.subheadline)
+                // Gray also inside a tinted button, where .secondary would be a paler tint.
+                .foregroundStyle(Color.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    private var text: String? {
         switch session.pairingCheck {
         case .notChecked, .checking:
-            EmptyView()
+            return nil
         case .valid:
-            resultLabel(String(localized: "The pairing file works with this device."), "checkmark.circle.fill", .green)
+            return String(localized: "The pairing file works with this device.")
         case .rejected(let error):
-            resultLabel(error.messageWithCode, "xmark.circle.fill", .red)
+            return error.messageWithCode
         case .unreachable(let error) where [AppError.otherVPNCode, "LS-202", "LS-205", "LS-208", AppError.vpnNoticeCode]
             .contains(error.code):
             // These have one clear fix, which the general text below would not name. With the
             // title: "LocSim's local connection replaces it" needs "Another VPN is selected".
-            resultLabel(error.summary, "exclamationmark.triangle.fill", .orange)
+            return error.summary
         case .unreachable(let error):
-            resultLabel(String(localized: "Could not check. Allow the local connection, join a Wi-Fi network and try again. (\(error.code))"),
-                   "exclamationmark.triangle.fill", .orange)
-        }
-    }
-
-    // Only the icon is colored; colored footnote text is too faint to read.
-    private func resultLabel(_ text: String, _ symbol: String, _ color: Color) -> some View {
-        Label {
-            Text(text).foregroundStyle(.primary)
-        } icon: {
-            Image(systemName: symbol).foregroundStyle(color)
+            return String(localized: "Could not check. Allow the local connection, join a Wi-Fi network and try again. (\(error.code))")
         }
     }
 }
