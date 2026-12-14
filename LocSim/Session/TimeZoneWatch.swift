@@ -21,6 +21,9 @@ final class TimeZoneWatch: ObservableObject {
     // The real zone for a few minutes after a simulation ended: the clock may still be in that
     // place's zone when the next one starts.
     private var recentReal: (zone: TimeZone, until: Date)?
+    // Taken when a Set begins: iOS can follow the new place before the Set reports back, and
+    // the network time zone of the carrier can then move it back to the real zone.
+    private var beforeSet: (zone: TimeZone, at: Date)?
     private var notified = false
     // The zone the notice was hidden or notified for: another zone, from the next place, shows
     // and notifies again, also when that place was set without a Clear in between.
@@ -35,16 +38,26 @@ final class TimeZoneWatch: ObservableObject {
 
     var showsNotice: Bool { changedTo != nil && !dismissed }
 
+    /// A Set begins; while nothing is simulated yet, the time zone now is the real one.
+    func setBegins() {
+        guard real == nil else { return }
+        NSTimeZone.resetSystemTimeZone()
+        beforeSet = (TimeZone.current, Date())
+    }
+
     /// A location is simulated now; the time zone at this moment is the real one.
     func started() {
         guard real == nil else { return }
         NSTimeZone.resetSystemTimeZone()
         if let recent = recentReal, Date() < recent.until {
             real = recent.zone
+        } else if let before = beforeSet, Date().timeIntervalSince(before.at) < 5 * 60 {
+            real = before.zone
         } else {
             real = TimeZone.current
         }
         recentReal = nil
+        beforeSet = nil
         changedTo = nil
         dismissed = false
         notified = false

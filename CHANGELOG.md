@@ -22,8 +22,10 @@ Fixes:
   with the same id get a new one; none is dropped
 - While the map follows a route, zooming or turning the map ends following, as dragging did;
   before, the map jumped back about a second later
-- The time zone notice no longer appears when the simulated place is in another time zone with
-  the same time, for example Paris instead of Berlin
+- The time zone notice no longer appears when the time did not change: for a place in another
+  time zone with the same time, for example Paris instead of Berlin. LocSim also takes the real
+  time zone before a Set is sent: when iOS followed the new place before the Set was done, the
+  real time zone later counted as the change
 
 ## 1.0 (15), 11 December 2026
 
