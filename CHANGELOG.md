@@ -10,7 +10,9 @@ New:
   again and opens LocSim for it; off restores the real location without opening LocSim. The
   switch shows whether a location is simulated. The Set Last Location and Clear Location
   controls stay, also for iOS 18
-- What's New shows the switch and opens once more after the update
+- What's New shows the switch and opens once more after the update. It leaves out features the
+  iPhone's iOS does not have: the switch before iOS 26, Pair on This iPhone before iOS 27, and
+  opens only when something new is left
 
 Fixes:
 
