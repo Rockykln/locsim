@@ -152,11 +152,6 @@ struct MapScreen: View {
                 // After the other changes of this update: an arrival out of view flies there, north up already.
                 Task { @MainActor in turnNorthAfterRoute() }
             }
-            .onChange(of: route.route?.id) { _, id in
-                guard id != nil, Demo.screen == .route else { return }
-                demoFramesLeft = 2
-                frameDemoRoute()
-            }
     }
 
     /// On wide screens, such as the unfolded iPhone Duo held sideways, search and panel form a
@@ -720,7 +715,12 @@ struct MapScreen: View {
                 mapCenter = context.camera.centerCoordinate
                 visibleRegion = context.region
                 mapReady = true
-                frameDemoRoute()
+                frameDemoRoute(proxy)
+            }
+            .onChange(of: route.route?.id) { _, id in
+                guard id != nil, Demo.screen == .route else { return }
+                demoFramesLeft = 3
+                frameDemoRoute(proxy)
             }
             // In case the camera reports no change after the first layout.
             .task {
@@ -1322,36 +1322,40 @@ struct MapScreen: View {
     }
 
     /// Screenshots: the whole demo route between the top bar and the panel, clear of the buttons
-    /// above the panel. From the region the map shows now, so it does not depend on how MapKit
-    /// insets the camera; a second pass corrects what is left.
-    private func frameDemoRoute() {
-        guard demoFramesLeft > 0, !usesSidebar, !phoneLandscape,
-              let r = visibleRegion, let center = mapCenter, r.span.latitudeDelta > 0, mapFrame.height > 0,
+    /// above the panel. Measured on screen through the map itself; a second pass corrects what
+    /// is left.
+    private func frameDemoRoute(_ proxy: MapProxy) {
+        // visibleRegion is set together with mapCenter once the first camera change has ended.
+        guard demoFramesLeft > 0, !usesSidebar, !phoneLandscape, visibleRegion != nil, let center = mapCenter,
               abs(cameraHeading.remainder(dividingBy: 360)) < 1,
-              let line = route.route?.line, let first = line.first else { return }
+              let line = route.route?.line, !line.isEmpty,
+              let cameraPoint = proxy.convert(center, to: .global) else { return }
         demoFramesLeft -= 1
-        let latPerPoint: Double = r.span.latitudeDelta / Double(mapFrame.height)
-        let lonPerPoint: Double = r.span.longitudeDelta / Double(mapFrame.width)
-        // The camera center stays at this point on screen when only center and distance change.
-        let cameraY: Double = Double(mapFrame.minY) + (r.center.latitude + r.span.latitudeDelta / 2 - center.latitude) / latPerPoint
-        let cameraX: Double = Double(mapFrame.minX) + (center.longitude - r.center.longitude + r.span.longitudeDelta / 2) / lonPerPoint
-        // Room above for the destination pin, which is drawn above its point.
-        let top = Double(topBarBottom) + 64
-        let bottom = Double(min(panelTop, mapBottom) - 2 * Metrics.control - 3 * Metrics.margin)
-        let left = Double(mapFrame.minX) + 28
-        let right = Double(mapFrame.maxX) - 28
-        guard bottom > top, right > left else { return }
-        var south = first.latitude, north = first.latitude, west = first.longitude, east = first.longitude
-        for c in line {
-            south = min(south, c.latitude); north = max(north, c.latitude)
-            west = min(west, c.longitude); east = max(east, c.longitude)
+        let points = line.compactMap { proxy.convert($0, to: .global) }
+        guard points.count == line.count else {
+            // Part of the route is off the map and cannot be measured: zoom out over it first.
+            let lats = line.map(\.latitude), lons = line.map(\.longitude)
+            let middle = CLLocationCoordinate2D(latitude: ((lats.min() ?? 0) + (lats.max() ?? 0)) / 2,
+                                                longitude: ((lons.min() ?? 0) + (lons.max() ?? 0)) / 2)
+            camera = .camera(MapCamera(centerCoordinate: middle, distance: cameraDistance * 2, heading: 0, pitch: 0))
+            return
         }
-        let factor: Double = max((north - south) / latPerPoint / (bottom - top), (east - west) / lonPerPoint / (right - left))
-        guard factor > 0 else { return }
-        let latitude = (north + south) / 2 + ((top + bottom) / 2 - cameraY) * latPerPoint * factor
-        let longitude = (east + west) / 2 - ((left + right) / 2 - cameraX) * lonPerPoint * factor
-        camera = .camera(MapCamera(centerCoordinate: CLLocationCoordinate2D(latitude: latitude, longitude: longitude),
-                                   distance: cameraDistance * factor, heading: 0, pitch: 0))
+        let xs = points.map(\.x), ys = points.map(\.y)
+        let minX = xs.min() ?? 0, maxX = xs.max() ?? 0, minY = ys.min() ?? 0, maxY = ys.max() ?? 0
+        // Room above for the destination pin, which is drawn above its point.
+        let top = topBarBottom + 48
+        let bottom = min(panelTop, mapBottom) - 2 * Metrics.control - 3 * Metrics.margin
+        let left = mapFrame.minX + 28
+        let right = mapFrame.maxX - 28
+        guard bottom > top, right > left, maxX - minX + maxY - minY > 0 else { return }
+        let factor = max((maxY - minY) / (bottom - top), (maxX - minX) / (right - left))
+        // The new camera center stays where the current one is on screen, and the map scales by
+        // the factor around it. So the center goes where the route's middle ends up in the band.
+        let target = CGPoint(x: (minX + maxX) / 2 - factor * ((left + right) / 2 - cameraPoint.x),
+                             y: (minY + maxY) / 2 - factor * ((top + bottom) / 2 - cameraPoint.y))
+        guard let newCenter = proxy.convert(target, from: .global) else { return }
+        camera = .camera(MapCamera(centerCoordinate: newCenter, distance: cameraDistance * Double(factor),
+                                   heading: 0, pitch: 0))
     }
 
     private func fly(to coordinate: CLLocationCoordinate2D, duration: Double = 1.0) {
