@@ -490,6 +490,12 @@ pre.has-copy { padding-right: 3.25rem; }
 
 /* Script checksums: long hex values wrap instead of widening the page. */
 .checksum { font-size: 0.9rem; color: var(--muted); }
+.setup-choice { color: var(--muted); }
+.doc li > details { margin: 0.5rem 0; }
+.doc li > details:first-of-type { border-top: 0; }
+.script-errors td:first-child { white-space: normal; width: 42%; }
+.script-errors code { overflow-wrap: anywhere; }
+[data-sha] { overflow-wrap: anywhere; word-break: break-all; }
 .checksum code[data-sha] { overflow-wrap: anywhere; word-break: break-all; }
 
 /* Print */
