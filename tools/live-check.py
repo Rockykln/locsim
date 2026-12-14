@@ -26,7 +26,7 @@ HINT = (0.25, 0.75, 0.90, 0.955)       # "Swipe up to open" above the home indic
 TEXT = 15       # sharp edges per 1000 pixels from which the activity counts as shown
 LIT = 10        # glass this much brighter than the wallpaper next to it
 STILL = 0.5     # largest change in level between two shots that counts as finished
-BAR = 0.984     # the home indicator's top edge at rest is at 0.985; the hint lifts it to 0.983 or above
+BAR = 0.9846    # home indicator's top edge: 2583 of 2622 px at rest, 2582 still clean, 2581 with a faint hint
 BRIGHT = 705    # sum of the three channels from which a pixel belongs to the home indicator
 
 
