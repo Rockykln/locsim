@@ -7,9 +7,16 @@ options:
 packages:
   LocSimCore:
     path: Packages/LocSimCore
+# Release builds go to the App Store and have no test features at all. Beta builds go to
+# TestFlight and have the debug screen; archive them with the scheme "LocSim Beta".
+configs:
+  Debug: debug
+  Release: release
+  Beta: release
 configFiles:
   Debug: Config/Base.xcconfig
   Release: Config/Base.xcconfig
+  Beta: Config/Base.xcconfig
 settings:
   base:
     SWIFT_VERSION: "5.0"
@@ -21,6 +28,9 @@ settings:
     ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: YES
     MARKETING_VERSION: "1.0"
     CURRENT_PROJECT_VERSION: "16"
+  configs:
+    Beta:
+      SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) LOCSIM_BETA
 targets:
   LocSim:
     type: application
@@ -107,7 +117,7 @@ targets:
         CODE_SIGN_STYLE: Automatic
 schemes:
   LocSim:
-    build:
+    build: &build
       targets:
         LocSim: all
       preActions:
@@ -126,3 +136,13 @@ schemes:
       config: Release
     archive:
       config: Release
+  # For TestFlight: the same app with the debug screen.
+  LocSim Beta:
+    build: *build
+    run:
+      config: Debug
+      enableGPUValidationMode: false
+    profile:
+      config: Beta
+    archive:
+      config: Beta

@@ -6,6 +6,17 @@ done), so it cannot upload. It would archive with automatic, cloud-managed signi
 Store Connect API, so no certificates or provisioning profiles would be stored in the
 repository or in secrets.
 
+## App Store and TestFlight builds
+
+- **Release** (scheme `LocSim`, the default for Archive) is for the App Store. It has none of the
+  test features: no debug screen (seven taps on Commit), no route speed or map offset choice, no
+  route diagnostics. The review notes need not mention any of them.
+- **Beta** (scheme `LocSim Beta`) is for TestFlight and has them; `ProcessStats.isTestBuild`
+  also checks the sandbox receipt, so a Beta build has no test features in the App Store either.
+- CI builds both and checks that only the Beta build contains `DebugView`.
+- Once a version is approved for the App Store, App Store Connect takes no new builds for it:
+  TestFlight builds after that need the next version, e.g. 1.1.
+
 ## Version and build number
 
 Both come from `project.yml`; the workflow does not override them.
@@ -155,11 +166,14 @@ npx wrangler@4 d1 execute locsim-survey --remote --json \
 python3 tools/survey-report.py answers.json          # --test for the test answers alone
 ```
 
-**Before the first App Store release** all answers are deleted (the privacy policy promises it):
-`npx wrangler@4 d1 execute locsim-survey --remote --command "DELETE FROM answers"`, then
-remove the survey from the app, the `/api/survey` part, the cron and the D1 binding from the
-Worker, the database itself (`npx wrangler@4 d1 delete locsim-survey`) and the survey section
-of the privacy policy.
+Build 16 is the last build with the survey: from build 17 on, it is only built with
+`LOCSIM_SURVEY`, which no configuration sets. **When LocSim is released in the App Store**, the
+Worker stops taking answers (HTTP 410, which the app shows as ended) and all answers are deleted,
+as the privacy policy promises:
+`npx wrangler@4 d1 execute locsim-survey --remote --command "DELETE FROM answers"`. The
+privacy policy then says that the survey has ended. In January 2027, remove the survey code from
+the app, the `/api/survey` part, the cron and the D1 binding from the Worker, the database itself
+(`npx wrangler@4 d1 delete locsim-survey`) and the survey section of the privacy policy.
 
 ## Notes
 

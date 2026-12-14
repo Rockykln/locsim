@@ -525,6 +525,7 @@ struct SettingsView: View {
                 .contentShape(Rectangle())
                 .onTapGesture { commitTapped() }
                 .sensoryFeedback(trigger: session.debugUnlocked) { _, unlocked in unlocked && haptics ? .success : nil }
+            #if DEBUG || LOCSIM_BETA
             if session.debugUnlocked {
                 NavigationLink {
                     DebugView()
@@ -533,6 +534,7 @@ struct SettingsView: View {
                     item("Debug Info", "ladybug.fill", .gray)
                 }
             }
+            #endif
             if !whatsNewOnTop {
                 whatsNewRow
             }

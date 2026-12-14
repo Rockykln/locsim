@@ -8,6 +8,16 @@ import UIKit
 /// Send; the answers carry no name, and the website's Worker keeps them 90 days at most (see the
 /// privacy policy).
 enum Survey {
+    /// Only builds with LOCSIM_SURVEY offer the survey, and no configuration sets it: build 16 was
+    /// the last one with the survey, which ends when LocSim comes to the App Store.
+    static let isInThisBuild: Bool = {
+        #if LOCSIM_SURVEY
+        return true
+        #else
+        return false
+        #endif
+    }()
+
     static let endpoint = URL(string: "https://locsim.rockykln.com/api/survey")!
     /// Keeps nothing: no cookies, no cache, no credentials from the request or its answer.
     private static let session: URLSession = {
@@ -33,7 +43,7 @@ enum Survey {
 
     /// After the end, unsent answers and the survey number have no use on the iPhone any more.
     static func removeLeftovers() {
-        guard Date() >= end || defaults.bool(forKey: SettingsKey.surveyClosed) else { return }
+        guard !isInThisBuild || Date() >= end || defaults.bool(forKey: SettingsKey.surveyClosed) else { return }
         defaults.removeObject(forKey: SettingsKey.surveyDraft)
         defaults.removeObject(forKey: SettingsKey.surveySender)
     }
@@ -43,7 +53,7 @@ enum Survey {
 
     /// Running, and not yet sent from this installation.
     static var isOpen: Bool {
-        !Demo.isOn && Date() < end && !defaults.bool(forKey: SettingsKey.surveyClosed) && (canSendAgain || !isSent)
+        isInThisBuild && !Demo.isOn && Date() < end && !defaults.bool(forKey: SettingsKey.surveyClosed) && (canSendAgain || !isSent)
     }
 
     private static var offeredThisLaunch = false
@@ -93,6 +103,7 @@ enum Survey {
     /// Sends the answers once. The server also answers "sent" when it has this installation's answers already.
     @MainActor
     static func send(_ answers: SurveyAnswers) async -> Outcome {
+        guard isInThisBuild else { return .closed }
         isSending = true
         defer { isSending = false }
         // Apple's DeviceCheck lets the server check that this is a real iPhone with LocSim and that it
