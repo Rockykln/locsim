@@ -520,6 +520,7 @@ final class SimulationSession: ObservableObject {
         }
         busy = true
         applying = true
+        TimeZoneWatch.shared.setBegins()
         // A direct Set replaces anything still queued.
         resolve(pending?.request, .notSet)
         pending = nil
