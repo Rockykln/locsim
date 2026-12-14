@@ -721,10 +721,11 @@ struct MapScreen: View {
             }
             // Simultaneous, so MapKit's double tap to zoom still works.
             .simultaneousGesture(TapGesture().onEnded { searchFocused = false })
-            // Moving the map by hand ends following the route, as in Maps.
-            .simultaneousGesture(DragGesture(minimumDistance: 12).onChanged { _ in
-                if route.follow { route.follow = false }
-            })
+            // Moving the map by hand ends following the route, as in Maps. Any gesture counts: a pinch
+            // or turn that does not end it is undone by the next follow step a second later.
+            .onChange(of: camera.positionedByUser) { _, byUser in
+                if byUser, route.follow { route.follow = false }
+            }
             .onReceive(route.$shownPosition) { position in
                 guard route.follow, let position else { return }
                 followCamera(to: position)
