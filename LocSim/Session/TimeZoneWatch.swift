@@ -86,7 +86,9 @@ final class TimeZoneWatch: ObservableObject {
         guard let real else { return }
         NSTimeZone.resetSystemTimeZone()
         let now = TimeZone.current
-        guard now.identifier != real.identifier else {
+        // Only a different time counts: another zone with the same time, e.g. Paris instead of
+        // Berlin, leaves the clock as it is.
+        guard now.secondsFromGMT() != real.secondsFromGMT() else {
             changedTo = nil
             // A place in the real zone was the next location: hiding ends, and a later zone shows again.
             dismissed = false

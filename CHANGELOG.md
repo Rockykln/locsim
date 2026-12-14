@@ -20,6 +20,8 @@ Fixes:
   with the same id get a new one; none is dropped
 - While the map follows a route, zooming or turning the map ends following, as dragging did;
   before, the map jumped back about a second later
+- The time zone notice no longer appears when the simulated place is in another time zone with
+  the same time, for example Paris instead of Berlin
 
 ## 1.0 (15), 11 December 2026
 
