@@ -721,10 +721,11 @@ struct MapScreen: View {
             }
             // Simultaneous, so MapKit's double tap to zoom still works.
             .simultaneousGesture(TapGesture().onEnded { searchFocused = false })
-            // Moving the map by hand ends following the route, as in Maps.
-            .simultaneousGesture(DragGesture(minimumDistance: 12).onChanged { _ in
-                if route.follow { route.follow = false }
-            })
+            // Moving the map by hand ends following the route, as in Maps. Any gesture counts: a pinch
+            // or turn that does not end it is undone by the next follow step a second later.
+            .onChange(of: camera.positionedByUser) { _, byUser in
+                if byUser, route.follow { route.follow = false }
+            }
             .onReceive(route.$shownPosition) { position in
                 guard route.follow, let position else { return }
                 followCamera(to: position)
@@ -1908,8 +1909,8 @@ struct MapScreen: View {
     }
 
     /// The survey's invitation, about two seconds after the map came up or the last sheet or alert,
-    /// e.g. What's New, closed (see Survey.isDue); never over another sheet, an alert, the search
-    /// field or a route. A sheet or alert that opens meanwhile cancels it.
+    /// e.g. What's New, closed (see Survey.isDue); never in the preview, over another sheet, an
+    /// alert, the search field or a route. A sheet or alert that opens meanwhile cancels it.
     private func inviteToSurveySoon() {
         surveyInvite?.cancel()
         // Whether it is due is asked after the wait: the session count of a return to the app may
@@ -1921,10 +1922,14 @@ struct MapScreen: View {
             guard !Task.isCancelled else { return }
             // The reason stays on the debug screen when the invitation did not show.
             let blocker: String? = if !Survey.isDue { "not due" }
+                // The preview counts as paired; there the survey is only in Settings.
+                else if session.isPreview { "preview" }
                 else if !session.hasPairing { "no pairing file" }
                 // The environment's scene phase is the one of when the task started.
                 else if UIApplication.shared.applicationState != .active { "not active" }
                 else if somethingShown { "sheet or alert open" }
+                // Not over a first connection, which may still ask for the VPN or the disk image.
+                else if session.setInProgress || session.state == .connecting { "connecting" }
                 else if deferredQuestion != nil || deferredRequest != nil { "request waiting" }
                 else if searchFocused { "search field" }
                 else if route.isActive { "route" }
@@ -2013,9 +2018,8 @@ private enum Metrics {
     static let coverBottomTrim: CGFloat = 36
 }
 
-private let longPressDuration = 0.3
+private let longPressDuration = 0.25
 
-/// As tall as its content, at most `maxHeight`. A scroll view asked without a height reports its content's.
 /// The moving point of a route. MapKit places the annotation at the position the map last got,
 /// every few seconds, and does not animate it; inside it the dot moves on to where the route is
 /// now, 20 times a second, smooth enough at any speed. Both points go through the same conversion, so an error the
@@ -2048,6 +2052,7 @@ private final class LastShift {
     var value = CGSize.zero
 }
 
+/// As tall as its content, at most `maxHeight`. A scroll view asked without a height reports its content's.
 private struct CappedHeight: Layout {
     let maxHeight: CGFloat
 

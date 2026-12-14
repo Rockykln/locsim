@@ -2,6 +2,68 @@
 
 What changed in each version that testers received through TestFlight.
 
+## 1.0 (16), 14 December 2026
+
+New:
+
+- iOS 26 and later: one Simulated Location switch in Control Center. On sets the last location
+  again and opens LocSim for it; off restores the real location without opening LocSim. The
+  switch shows whether a location is simulated. The Set Last Location and Clear Location
+  controls stay, also for iOS 18
+- What's New shows the switch and opens once more after the update. It leaves out features the
+  iPhone's iOS does not have: the switch before iOS 26, Pair on This iPhone before iOS 27, and
+  opens only when something new is left
+
+Fixes:
+
+- Crash reports from builds 12 and 14 show LocSim closing when a list's number of rows did not
+  match an update. Settings now decides which sections it shows (What's New at the top,
+  Coordinates in China) when it opens or LocSim returns, not while it redraws, and favorites
+  with the same id get a new one; none is dropped
+- A pin drops after 0.25 seconds of holding the map instead of 0.3
+- While the map follows a route, zooming or turning the map ends following, as dragging did;
+  before, the map jumped back about a second later
+- The time zone notice no longer appears when the time did not change: for a place in another
+  time zone with the same time, for example Paris instead of Berlin. LocSim also takes the real
+  time zone before a Set is sent: when iOS followed the new place before the Set was done, the
+  real time zone later counted as the change
+
+## 1.0 (15), 11 December 2026
+
+New:
+
+- iOS 27: Pair on This iPhone, in the setup steps and in Settings, creates the pairing file on
+  the iPhone. LocSim is listed in Settings > Privacy & Security > Developer Mode for five
+  minutes; you confirm there with your passcode and a 6-digit code that LocSim shows, also as a
+  notification. The file stays on the iPhone. Developer Mode has to be on; if its switch is
+  missing, the iPhone needs a computer once to make it appear. If the file stops working, for
+  example after an iOS update, pair again. LocSim asks before it replaces a pairing file, and
+  says when notifications are off, as the code then does not appear over Settings
+- The setup steps look like What's New: each step has a numbered tile that turns green once it
+  is done. Check Pairing File shows its result under the title, and how it went at the end of
+  the row
+- What's New shows Pair on This iPhone and opens once more after the update; it no longer names
+  other VPN apps
+
+Fixes:
+
+- With Developer Mode off, LocSim says so (LS-304) and how to turn it on, before it downloads the
+  Developer Disk Image; before, the install failed with LS-302, which asked for an internet
+  connection
+- GPX files: names and times written as CDATA are read; times without a time zone count as
+  UTC, as GPX specifies, so such tracks can play at their recorded speeds; fractions of a second
+  are kept
+- Opening two GPX files quickly shows the one opened last
+- Exporting a favorite whose name has many emoji or long scripts no longer fails
+- In mainland China, LocSim decides whether the map is offset only from two different location
+  fixes, not from one fix counted twice
+- Favorites that a list from iCloud removes are all kept for Restore Removed Favorites; before,
+  only 200 were
+- The survey invitation no longer appears while the first connection is still being set up, nor
+  in the preview (Try Without a Device); there the survey is in Settings. Its text is shorter
+- Simplified Chinese reviewed throughout: iOS settings are named as on a Chinese iPhone, and the
+  wording is clearer
+
 ## 1.0 (14), 7 December 2026
 
 New:

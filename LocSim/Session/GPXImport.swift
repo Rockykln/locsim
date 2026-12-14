@@ -38,14 +38,20 @@ final class GPXImport: ObservableObject {
     }
 
     @Published private(set) var opened: Opened?
+    private var opens = 0
 
     func open(_ url: URL) {
         guard url.isFileURL, !Demo.isOn else { return }
         let fileName = url.deletingPathExtension().lastPathComponent
+        opens += 1
+        let number = opens
         Task {
-            opened = await Task.detached(priority: .userInitiated) {
+            let prepared = await Task.detached(priority: .userInitiated) {
                 Self.prepare(Self.read(url), fileName: fileName)
             }.value
+            // The file opened last wins, also when an earlier, larger one finishes after it.
+            guard number == opens else { return }
+            opened = prepared
             ExternalRequests.shared.post(.gpx)
         }
     }

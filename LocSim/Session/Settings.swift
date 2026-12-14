@@ -98,6 +98,21 @@ struct Favorite: Codable, Identifiable, Hashable {
     var coordinate: CLLocationCoordinate2D { .init(latitude: latitude, longitude: longitude) }
 }
 
+extension Array where Element == Favorite {
+    /// Two favorites with one id stop the app in the list. The later one gets a new id; none is
+    /// dropped, as both may hold a different place or name.
+    func withUniqueIDs() -> [Favorite] {
+        var seen = Set<UUID>()
+        return map { favorite in
+            guard !seen.insert(favorite.id).inserted else { return favorite }
+            var copy = favorite
+            copy.id = UUID()
+            seen.insert(copy.id)
+            return copy
+        }
+    }
+}
+
 extension Favorite {
     // Fields added later get defaults, so older and newer data both still load.
     init(from decoder: Decoder) throws {
@@ -183,7 +198,9 @@ final class FavoriteList: ObservableObject {
             return
         }
         let loaded: [Favorite]? = StoredList.load(SettingsKey.favorites)
-        items = loaded ?? []
+        items = loaded?.withUniqueIDs() ?? []
+        // Kept, so a repaired id stays the same at the next launch (widgets and Shortcuts use it).
+        if let loaded, loaded != items { StoredList.save(items, SettingsKey.favorites) }
         unreadable = loaded == nil
         // didSet does not run in init; the widget may still list favorites from an older version.
         let current = items
@@ -198,26 +215,28 @@ final class FavoriteList: ObservableObject {
         guard remote != items else { return }
         let removed = items.filter { local in !remote.contains { FavoriteSync.same(local, $0) } }
         if !removed.isEmpty {
-            removedByICloud = Array(FavoriteSync.merge(removed, removedByICloud).prefix(Self.keptLimit))
+            // Older ones make room, never the favorites this list removes now.
+            let kept = FavoriteSync.merge(removed, removedByICloud)
+            removedByICloud = Array(kept.prefix(max(Self.keptLimit, removed.count)))
             StoredList.save(removedByICloud, SettingsKey.favoritesRemovedByICloud)
         }
         fromICloud = true
-        items = remote
+        items = remote.withUniqueIDs()
         fromICloud = false
     }
 
-    private static let keptLimit = 200
+    private static let keptLimit = 1000
 
     /// A merge with the list from iCloud: nothing is removed, and FavoriteSync sends it itself.
     func setFromSync(_ merged: [Favorite]) {
         fromICloud = true
-        items = merged
+        items = merged.withUniqueIDs()
         fromICloud = false
     }
 
     /// Adds the favorites that iCloud removed back to the list, which sends them to iCloud again.
     func restoreRemovedByICloud() {
-        items = FavoriteSync.merge(items, removedByICloud)
+        items = FavoriteSync.merge(items, removedByICloud).withUniqueIDs()
         removedByICloud = []
         UserDefaults.standard.removeObject(forKey: SettingsKey.favoritesRemovedByICloud)
     }

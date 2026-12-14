@@ -67,6 +67,9 @@ enum WidgetSync {
     private static func publish() {
         shown.save()
         WidgetCenter.shared.reloadTimelines(ofKind: WidgetSnapshot.kind)
+        if #available(iOS 26.0, *) {
+            ControlCenter.shared.reloadControls(ofKind: WidgetSnapshot.toggleKind)
+        }
         // The quick actions show the same: Clear while simulating and the most used favorites.
         // iOS may end LocSim in the background before the scene resigns again. Deferred: the
         // session calls this from its own init, and the quick actions read the session.

@@ -29,25 +29,25 @@ enum Demo {
     private static let places: [(names: [String: String], latitude: Double, longitude: Double)] = [
         (["en": "Office, Amsterdam", "de": "Büro, Amsterdam", "fr": "Bureau, Amsterdam",
           "es": "Oficina, Ámsterdam", "it": "Ufficio, Amsterdam", "nl": "Kantoor, Amsterdam",
-          "pt-BR": "Escritório, Amsterdã"], 52.37020, 4.88620),
+          "pt-BR": "Escritório, Amsterdã", "zh-Hans": "阿姆斯特丹办公室"], 52.37020, 4.88620),
         (["en": "Client, Munich", "de": "Kunde, München", "fr": "Client, Munich",
           "es": "Cliente, Múnich", "it": "Cliente, Monaco di Baviera", "nl": "Klant, München",
-          "pt-BR": "Cliente, Munique"], 48.13230, 11.60310),
+          "pt-BR": "Cliente, Munique", "zh-Hans": "慕尼黑客户"], 48.13230, 11.60310),
         (["en": "Airport, Frankfurt", "de": "Flughafen, Frankfurt", "fr": "Aéroport, Francfort",
           "es": "Aeropuerto, Fráncfort", "it": "Aeroporto, Francoforte", "nl": "Luchthaven, Frankfurt",
-          "pt-BR": "Aeroporto, Frankfurt"], 50.05110, 8.57060),
+          "pt-BR": "Aeroporto, Frankfurt", "zh-Hans": "法兰克福机场"], 50.05110, 8.57060),
         (["en": "Train station, Zurich", "de": "Bahnhof, Zürich", "fr": "Gare, Zurich",
           "es": "Estación, Zúrich", "it": "Stazione, Zurigo", "nl": "Station, Zürich",
-          "pt-BR": "Estação, Zurique"], 47.37820, 8.54020),
+          "pt-BR": "Estação, Zurique", "zh-Hans": "苏黎世火车站"], 47.37820, 8.54020),
         (["en": "Hotel, Lisbon", "de": "Hotel, Lissabon", "fr": "Hôtel, Lisbonne",
           "es": "Hotel, Lisboa", "it": "Hotel, Lisbona", "nl": "Hotel, Lissabon",
-          "pt-BR": "Hotel, Lisboa"], 38.71100, -9.13700),
+          "pt-BR": "Hotel, Lisboa", "zh-Hans": "里斯本酒店"], 38.71100, -9.13700),
         (["en": "Conference, San Francisco", "de": "Konferenz, San Francisco", "fr": "Conférence, San Francisco",
           "es": "Congreso, San Francisco", "it": "Conferenza, San Francisco", "nl": "Congres, San Francisco",
-          "pt-BR": "Conferência, São Francisco"], 37.78410, -122.40130),
+          "pt-BR": "Conferência, São Francisco", "zh-Hans": "旧金山会议"], 37.78410, -122.40130),
         (["en": "Test drive, Berlin", "de": "Teststrecke, Berlin", "fr": "Essai routier, Berlin",
           "es": "Prueba de ruta, Berlín", "it": "Percorso di prova, Berlino", "nl": "Testrit, Berlijn",
-          "pt-BR": "Percurso de teste, Berlim"], 52.47330, 13.40150),
+          "pt-BR": "Percurso de teste, Berlim", "zh-Hans": "柏林测试路线"], 52.47330, 13.40150),
     ]
 
     static var favorites: [Favorite] {
@@ -67,7 +67,7 @@ enum Demo {
     static var query: String {
         UserDefaults.standard.string(forKey: "demoQuery") ?? text([
             "en": "Central Station", "de": "Hauptbahnhof", "fr": "Gare", "es": "Estación", "it": "Stazione",
-            "nl": "Centraal", "pt-BR": "Estação",
+            "nl": "Centraal", "pt-BR": "Estação", "zh-Hans": "火车站",
         ])
     }
 
@@ -130,6 +130,14 @@ enum Demo {
                 ("Estação Central do Brasil", "Praça Cristiano Ottoni, Rio de Janeiro, Brasil", -22.90350, -43.19140),
                 ("Estação Palmeiras-Barra Funda", "Rua Jornalista Aloysio Biondi, São Paulo, Brasil", -23.52550, -46.66750),
                 ("Estação Brás", "Rua Doutor Almeida Lima, São Paulo, Brasil", -23.54530, -46.61640),
+            ]
+        case "zh-Hans":
+            rows = [
+                ("北京南站", "中国北京市丰台区", 39.86520, 116.37860),
+                ("上海虹桥站", "中国上海市闵行区", 31.19450, 121.32040),
+                ("广州南站", "中国广州市番禺区", 22.98860, 113.26890),
+                ("深圳北站", "中国深圳市龙华区", 22.60940, 114.02940),
+                ("杭州东站", "中国杭州市上城区", 30.29070, 120.21270),
             ]
         default:
             rows = [

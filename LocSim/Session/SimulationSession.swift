@@ -274,6 +274,7 @@ final class SimulationSession: ObservableObject {
             Task { await self?.tunnelDropped(removed: removed) }
         }
         tunnel.log = { [weak self] line in self?.write(line) }
+        TimeZoneWatch.shared.log = { [weak self] line in self?.write(line) }
         // The real location is back when LocSim ends, not at the last save; the rest after routes counts from then.
         _ = NotificationCenter.default.addObserver(
             forName: UIApplication.willTerminateNotification, object: nil, queue: nil
@@ -347,6 +348,27 @@ final class SimulationSession: ObservableObject {
             write("import from Files: \(appError.code) \(appError.detail)")
             return appError.summary
         }
+    }
+
+    /// Stores a pairing file made with this device in Settings. Returns the error to show, if any.
+    func storeCreatedPairing(_ data: Data) -> String? {
+        do {
+            if try PairingStore.importCreated(data) {
+                write("pairing file created on this device")
+                Task { await pairingFileReplaced() }
+            }
+            return nil
+        } catch {
+            let deviceError = error as? DeviceError ?? DeviceError(.pairingInvalid, error.localizedDescription)
+            let appError = AppError(deviceError)
+            write("pairing on this device: \(appError.code) \(appError.detail)")
+            return appError.summary
+        }
+    }
+
+    /// For the debug log; never the code or keys.
+    func notePairing(_ line: String) {
+        write("pairing on this device: \(line)")
     }
 
     /// The message of a failure with the hint that depends on the state, the same in the app, in
@@ -499,6 +521,7 @@ final class SimulationSession: ObservableObject {
         }
         busy = true
         applying = true
+        TimeZoneWatch.shared.setBegins()
         // A direct Set replaces anything still queued.
         resolve(pending?.request, .notSet)
         pending = nil
@@ -1490,6 +1513,19 @@ final class SimulationSession: ObservableObject {
         if mounted {
             write("DDI mounted")
             return
+        }
+        // iOS refuses the disk image while Developer Mode is off, after a download for nothing and
+        // with an error that does not say why. Unknown is not off: then the install decides.
+        let developerMode: Bool?
+        do {
+            developerMode = try await link.developerMode()
+        } catch let error as DeviceError where !link.isStuck {
+            write("Developer Mode not read: \(error.message)")
+            developerMode = nil
+        }
+        try ensureCurrent(started)
+        if developerMode == false {
+            throw DeviceError(.developerModeOff, "Developer Mode is off")
         }
         let method = DDIMethod.current
         // An imported image is the user's choice: no download, no question, no hash check.

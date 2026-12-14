@@ -98,6 +98,8 @@ public enum ExportFileName {
         }
         var cleaned = String(scalars).split(whereSeparator: \.isWhitespace).joined(separator: " ")
         cleaned = String(cleaned.prefix(80))
+        // File names may have 255 bytes; one emoji can take 25, and ".gpx" follows.
+        while cleaned.utf8.count > 200 { cleaned.removeLast() }
         cleaned = cleaned.trimmingCharacters(in: CharacterSet(charactersIn: ". ").union(.whitespaces))
         return cleaned.isEmpty ? fallback : cleaned
     }
