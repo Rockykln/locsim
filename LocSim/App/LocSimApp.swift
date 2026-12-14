@@ -30,7 +30,6 @@ struct LocSimApp: App {
             switch phase {
             case .active:
                 WhatsNew.noteForeground()
-                Survey.removeLeftovers()
                 Task { await session.becameActive() }
             case .background:
                 WhatsNew.noteBackground()

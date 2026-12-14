@@ -75,18 +75,6 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "%@: not used",
-      "comment": "Survey, VoiceOver: the Not used button of a feature; %@ is the feature, e.g. Routes",
-      "translation": "%@：未使用"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "%lld of 5 stars",
-      "comment": "Survey, VoiceOver: the rating of a feature, e.g. 4 of 5 stars",
-      "translation": "%lld星（满分5星）"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
       "english": "A break is needed after an hour of movement: 15 minutes standing still or 5 minutes on the real location. Possible again in %@.",
       "comment": "Routes: after an hour of movement the location has to rest; the time left until it may move again",
       "translation": "移动一小时后需要休息：静止15分钟，或恢复真实位置5分钟。%@后可再次移动。"
@@ -146,12 +134,6 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "A running simulation stops. You need the setup script to create a new one.",
       "translation": "正在进行的模拟将停止。要创建新的配对文件，需要使用配置脚本。"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "A small subscription",
-      "comment": "Survey: price answer",
-      "translation": "小额订阅"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -250,26 +232,8 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Already Sent",
-      "comment": "Survey: title when this iPhone sent before",
-      "translation": "已发送"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Another VPN is selected",
       "translation": "已选择其他VPN"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Answer at least one question to send.",
-      "comment": "Survey: below the last question while nothing is answered",
-      "translation": "请至少回答一个问题后再发送。"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Anything else?",
-      "comment": "Survey: free text question",
-      "translation": "还有其他想说的吗？"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -342,17 +306,6 @@
       "english": "Automatic · %@",
       "comment": "Route bar: speed by road, with the speed now, e.g. Automatic · 80 km/h",
       "translation": "自动 · %@"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Back",
-      "comment": "Survey: goes to the previous question",
-      "translation": "返回"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Before LocSim comes to the App Store, we would like to know how it works for you.",
-      "translation": "在LocSim上架App Store之前，我们想了解它对你来说效果如何。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -438,12 +391,6 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Choose all that apply.",
-      "comment": "Survey: under a question with several answers",
-      "translation": "可多选。"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Choose Favorites",
       "comment": "Widget settings: title",
       "translation": "选择收藏地点"
@@ -517,12 +464,6 @@
       "english": "Clearing the location did not finish. The device may still simulate it.",
       "comment": "Shortcuts result when the last Clear did not finish",
       "translation": "位置未能清除完成。设备可能仍在模拟该位置。"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Close",
-      "comment": "Closes the survey or its invitation",
-      "translation": "关闭"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -660,12 +601,6 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Could not send. Check the internet connection and try again.",
-      "comment": "Survey: sending failed",
-      "translation": "无法发送。请检查网络连接后重试。"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Create the pairing file",
       "translation": "创建配对文件"
     },
@@ -678,12 +613,6 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Created once with the setup script on a computer.",
       "translation": "只需在电脑上用配置脚本创建一次。"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Creating the pairing file",
-      "comment": "Survey: answer to “What was the hardest part of the setup?”",
-      "translation": "创建配对文件"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -730,12 +659,6 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Deleted Within 90 Days",
-      "comment": "Survey invitation: point about how long answers are kept",
-      "translation": "90天内删除"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Developer Disk Image",
       "translation": "开发者磁盘映像"
     },
@@ -765,12 +688,6 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Developer Disk Image not installed",
       "translation": "未安装开发者磁盘映像"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Developer Mode",
-      "comment": "Survey: answer to “What was the hardest part of the setup?”; the iOS setting",
-      "translation": "开发者模式"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -850,18 +767,6 @@
       "english": "Duration",
       "comment": "Route sheet: time the route takes at the chosen speed",
       "translation": "时长"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Each answer is deleted after 90 days at the latest, and all of them when LocSim comes to the App Store. Your IP address is not stored with the answers.",
-      "comment": "Survey invitation: storage and deletion",
-      "translation": "每条回答最迟90天后删除，LocSim上架App Store时全部删除。你的IP地址不会与回答一起存储。"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Easy",
-      "comment": "Survey: answer to “How did the setup go?”",
-      "translation": "简单"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -947,12 +852,6 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Feedback, problems or ideas, in any language.",
-      "comment": "Survey: hint for the free text",
-      "translation": "反馈、问题或想法，任何语言均可。"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Files",
       "comment": "Developer Disk Image files",
       "translation": "文件"
@@ -997,12 +896,6 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Games",
-      "comment": "Survey: answer to “What do you use LocSim for?”",
-      "translation": "游戏"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Gaps between the parts of the track are crossed in a straight line.",
       "comment": "GPX import: the track has several segments",
       "translation": "轨迹各段之间的空缺将以直线连接。"
@@ -1038,32 +931,14 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "GPX files",
-      "comment": "Survey: feature rated under “How well does it work for you?”",
-      "translation": "GPX文件"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Haptics",
       "translation": "触感反馈"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Hard, but I made it",
-      "comment": "Survey: answer to “How did the setup go?”",
-      "translation": "很难，但最终完成了"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Help",
       "comment": "Settings: header of the section with Support and Questions & Ideas",
       "translation": "帮助"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Help Shape LocSim",
-      "comment": "Survey invitation: title",
-      "translation": "帮助完善LocSim"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1095,27 +970,9 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "How did the setup go?",
-      "comment": "Survey: question",
-      "translation": "配置过程如何？"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "How well does it work for you?",
-      "comment": "Survey: question; each feature below gets a rating",
-      "translation": "对你来说效果如何？"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Hybrid",
       "comment": "Map style",
       "translation": "混合"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "I needed help",
-      "comment": "Survey: answer to “How did the setup go?”",
-      "translation": "我需要帮助"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1169,12 +1026,6 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "In your own words, in any language.",
-      "comment": "Survey: hint on the pages for own words",
-      "translation": "用你自己的话，任何语言均可。"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Installing Developer Disk Image",
       "translation": "正在安装开发者磁盘映像"
     },
@@ -1207,12 +1058,6 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "iPad layout",
-      "comment": "Survey: answer to “What would you like?”",
-      "translation": "iPad布局"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Is Location Simulated",
       "comment": "Shortcuts action title",
       "translation": "是否正在模拟位置"
@@ -1230,12 +1075,6 @@
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Keep Location in Background",
-      "translation": "在后台保持位置"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Keeping the location in the background",
-      "comment": "Survey: feature rated under “How well does it work for you?”: the simulated location staying while LocSim is in the background",
       "translation": "在后台保持位置"
     },
     {
@@ -1457,12 +1296,6 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "More languages",
-      "comment": "Survey: an answer to What would you like?",
-      "translation": "更多语言"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Mount Automatically",
       "translation": "自动装载"
     },
@@ -1520,12 +1353,6 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Next",
-      "comment": "Survey: goes to the next question after an answer",
-      "translation": "下一题"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
       "english": "No coordinates found in “%@”.",
       "translation": "未在“%@”中找到坐标。"
     },
@@ -1543,12 +1370,6 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "No location is simulated.",
       "translation": "当前没有模拟位置。"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "No name, email address, location or device identifier. Sent along are the app version, iPhone model, iOS version, language and a random number made only for the survey. Please don't enter personal data in the free text.",
-      "comment": "Survey invitation: what is sent",
-      "translation": "不含姓名、电子邮件地址、位置或设备标识符。随附发送的有App版本、iPhone机型、iOS版本、语言，以及仅为本问卷生成的随机数。请勿在自由文本中填写个人信息。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1587,36 +1408,6 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Not enough storage",
       "translation": "存储空间不足"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Not Now",
-      "comment": "Survey: closes it without answering",
-      "translation": "以后"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Not rated",
-      "comment": "Survey, VoiceOver: a feature without stars yet",
-      "translation": "未评分"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Not used",
-      "comment": "Survey: rating of a feature the person does not use",
-      "translation": "未使用"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Nothing",
-      "comment": "Survey: answer to “What was the hardest part of the setup?”: nothing was hard",
-      "translation": "都不难"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Nothing is sent until you tap Send after the last question. By sending, you agree that your answers are processed as described here and in the privacy policy. You can withdraw your consent at any time.",
-      "comment": "Survey invitation: consent",
-      "translation": "只有在最后一题后轻点“发送”，才会发送内容。发送即表示你同意按此处及隐私政策所述处理你的回答。你可以随时撤回同意。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1669,27 +1460,9 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Once, more than %@",
-      "comment": "Survey: price answer; %@ is an amount in the local currency, e.g. 6 €",
-      "translation": "一次性付费，超过%@"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Once, up to %@",
-      "comment": "Survey: price answer; %@ is an amount in the local currency, e.g. 3 €",
-      "translation": "一次性付费，最多%@"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Only %lld of %lld places fit in Favorites.",
       "comment": "GPX import: the favorites list has a size limit, e.g. Only 40 of 120 places fit in Favorites.",
       "translation": "共%2$lld个地点，只有%1$lld个能放入个人收藏。"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Only if it's free",
-      "comment": "Survey: answer to “Would you pay for LocSim in the App Store?”",
-      "translation": "只有免费才会用"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1881,12 +1654,6 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Please don't enter personal data.",
-      "comment": "Survey: under the free text field",
-      "translation": "请勿填写个人信息。"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Port",
       "translation": "端口"
     },
@@ -1913,12 +1680,6 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Privacy",
-      "comment": "Survey: answer to “What do you use LocSim for?”",
-      "translation": "隐私"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Privacy & Security > Developer Mode. Tap LocSim and confirm.",
       "translation": "“隐私与安全”>“开发者模式”。轻点LocSim并确认。"
     },
@@ -1926,12 +1687,6 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Privacy Policy",
       "translation": "隐私政策"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Question %lld of %lld",
-      "comment": "Survey: progress, e.g. Question 2 of 7",
-      "translation": "第%lld题，共%lld题"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2130,12 +1885,6 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Routes",
-      "comment": "Survey: feature rated under “How well does it work for you?”",
-      "translation": "路线"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Routes can be up to %@ long.",
       "comment": "Route sheet: the route is longer than allowed, e.g. 100 km",
       "translation": "路线最长为%@。"
@@ -2145,12 +1894,6 @@
       "english": "Routes can move again. Open LocSim to go on.",
       "comment": "Notification text after Break Over",
       "translation": "可以继续沿路线移动。打开LocSim以继续。"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Routes drawn on the map",
-      "comment": "Survey: answer to “What would you like?”",
-      "translation": "在地图上绘制路线"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2202,12 +1945,6 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Saved routes to play again",
-      "comment": "Survey: answer to “What would you like?”",
-      "translation": "保存路线以便再次播放"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Search",
       "comment": "Shortest search placeholder, for large text in the narrow sidebar",
       "translation": "搜索"
@@ -2224,20 +1961,8 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Send",
-      "comment": "Survey: sends the answers",
-      "translation": "发送"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Sending the location failed. Tap Set Location to try again.",
       "translation": "位置发送失败。请轻点“设定位置”重试。"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Sent",
-      "comment": "Survey: VoiceOver announcement after sending",
-      "translation": "已发送"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2296,12 +2021,6 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Set on Selection",
       "translation": "选择后立即设定"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Setting a location",
-      "comment": "Survey: feature rated under “How well does it work for you?”",
-      "translation": "设定位置"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2397,24 +2116,6 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Skip",
-      "comment": "Survey: goes to the next question without an answer",
-      "translation": "跳过"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Social or dating apps",
-      "comment": "Survey: answer to “What do you use LocSim for?”",
-      "translation": "社交或交友App"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Something else",
-      "comment": "Survey: answer “other” to a question",
-      "translation": "其他"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Speed",
       "comment": "Route sheet section, route speed menu and its alert",
       "translation": "速度"
@@ -2492,44 +2193,8 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Survey",
-      "comment": "Title of the survey and its row in Settings",
-      "translation": "问卷调查"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Take Part",
-      "comment": "Survey invitation: button that opens the questions",
-      "translation": "参与"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Tap Set Location to connect again.",
       "translation": "轻点“设定位置”以重新连接。"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Tap the stars, or Not used for what you don't use.",
-      "comment": "Survey: hint for the star ratings; Not used is the button next to each feature",
-      "translation": "轻点星星评分；不使用的功能请轻点“未使用”。"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Testing apps or websites",
-      "comment": "Survey: answer to “What do you use LocSim for?”",
-      "translation": "测试App或网站"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Thank you for your interest.",
-      "comment": "Survey: text when it has ended",
-      "translation": "感谢你的关注。"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Thank You!",
-      "comment": "Survey: title after sending",
-      "translation": "谢谢！"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2550,12 +2215,6 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "The current pairing file is replaced when pairing is done.",
       "translation": "配对完成后，当前的配对文件将被替换。"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "The Developer Disk Image",
-      "comment": "Survey: answer to “What was the hardest part of the setup?”",
-      "translation": "开发者磁盘映像"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2662,12 +2321,6 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "The Survey Has Ended",
-      "comment": "Survey: title when the server no longer takes answers",
-      "translation": "问卷调查已结束"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
       "english": "The time zone changed to %@ with the simulated place. Tap for details.",
       "comment": "Notice on the map; %@ is a time zone name such as Central European Time",
       "translation": "时区已随模拟地点更改为%@。轻点查看详细信息。"
@@ -2677,12 +2330,6 @@
       "english": "The time zone follows the simulated place and is now %@. To keep the real time zone, turn off Settings > Privacy & Security > Location Services > System Services > Setting Time Zone.",
       "comment": "Notification text and alert message; %@ is a time zone name. The path names the iOS Settings screens in the user's language.",
       "translation": "时区会随模拟地点变化，当前为%@。要保留真实时区，请关闭“设置”>“隐私与安全”>“定位服务”>“系统服务”>“设定时区”。"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "The Wi-Fi connection",
-      "comment": "Survey: answer to “What was the hardest part of the setup?”",
-      "translation": "无线局域网连接"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2701,12 +2348,6 @@
       "english": "This iPhone",
       "comment": "VPN settings: where the tunnel goes",
       "translation": "此iPhone"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "This iPhone has already sent its answers. Thank you!",
-      "comment": "Survey: text when this iPhone sent before",
-      "translation": "此iPhone已发送过回答。谢谢！"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2742,12 +2383,6 @@
       "english": "To go on, turn on Keep Location in Background in Settings.",
       "comment": "Route bar, paused route: Resume needs this setting of LocSim (same name as there)",
       "translation": "要继续，请在LocSim设置中打开“在后台保持位置”。"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Took some effort",
-      "comment": "Survey: answer to “How did the setup go?”",
-      "translation": "花了些功夫"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2841,12 +2476,6 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Voluntary",
-      "comment": "Survey invitation: point about taking part being voluntary",
-      "translation": "自愿参与"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Waiting for Settings. Open Settings > Privacy & Security > Developer Mode and tap LocSim.",
       "translation": "正在等待“设置”。请打开“设置”>“隐私与安全”>“开发者模式”，然后轻点LocSim。"
     },
@@ -2874,42 +2503,6 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "What did you need help with?",
-      "comment": "Survey: page after I needed help",
-      "translation": "你在哪方面需要帮助？"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "What do you use LocSim for?",
-      "comment": "Survey: question",
-      "translation": "你用LocSim做什么？"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "What else do you use LocSim for?",
-      "comment": "Survey: page after Something else in the first question",
-      "translation": "你还用LocSim做什么？"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "What else would you like?",
-      "comment": "Survey: page after Something else in the wishes",
-      "translation": "你还希望增加什么？"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "What was the hardest part of the setup?",
-      "comment": "Survey: question",
-      "translation": "配置中最难的是哪一步？"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "What would you like?",
-      "comment": "Survey: question about wishes, several answers possible",
-      "translation": "你希望增加什么？"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
       "english": "What's New",
       "comment": "Settings row and title of the page with the new features of this version",
       "translation": "新功能"
@@ -2924,18 +2517,6 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "When you first set a location, iOS asks to add a VPN configuration. LocSim only uses it to reach this iPhone; no traffic leaves the device through it. If another VPN is selected, iOS turns it off. iOS may also ask for location access, so the simulated location holds while LocSim is in the background.",
       "translation": "首次设定位置时，iOS会询问是否添加VPN配置。LocSim仅用它来连接此iPhone，不会有任何流量经由它离开设备。如果已选择其他VPN，iOS会将其关闭。iOS也可能请求位置访问权限，以便LocSim在后台时模拟位置保持不变。"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Which languages would you like?",
-      "comment": "Survey: page after More languages",
-      "translation": "你希望增加哪些语言？"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Widgets and Shortcuts",
-      "comment": "Survey: feature rated under “How well does it work for you?”",
-      "translation": "小组件和快捷指令"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2955,26 +2536,8 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Without Your Name",
-      "comment": "Survey invitation: point about the answers carrying no name",
-      "translation": "不含你的姓名"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Would you pay for LocSim in the App Store?",
-      "comment": "Survey: question",
-      "translation": "你愿意在App Store为LocSim付费吗？"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Wrong pairing file",
       "translation": "配对文件类型错误"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "You can also take part later in Settings, until %@.",
-      "comment": "Survey invitation; %@ is the last day, e.g. 31 January 2027",
-      "translation": "你也可以稍后在LocSim设置中参与，截止日期为%@。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2990,24 +2553,6 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "You confirm in Settings with your passcode and a code from LocSim.",
       "translation": "你将在“设置”中用设备密码和LocSim提供的配对码进行确认。"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Your answers are sent only when you tap Send, together with the app version, iPhone model, iOS version, language and a random number made only for the survey.",
-      "comment": "Survey: below the last question",
-      "translation": "只有在你轻点“发送”后，你的回答才会连同App版本、iPhone机型、iOS版本、语言和仅为本问卷生成的随机数一起发送。"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Your answers were sent. They help shape LocSim for the App Store.",
-      "comment": "Survey: text after sending",
-      "translation": "你的回答已发送，将帮助我们为App Store完善LocSim。"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Your text",
-      "comment": "Survey: placeholder of the free text field",
-      "translation": "你的文字"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",

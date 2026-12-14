@@ -48,9 +48,6 @@ struct SettingsView: View {
     @State private var confirmRecentsOff = false
     @State private var confirmDeleteDDI = false
     @State private var webPage: WebPage?
-    @AppStorage(SettingsKey.surveySent) private var surveySent = false
-    @AppStorage(SettingsKey.surveyClosed) private var surveyClosed = false
-    @State private var showSurvey = false
     // Which sections show is read when Settings opens or LocSim returns, not while the list is
     // on screen: changed behind SwiftUI's back, a row count could change in the middle of an
     // update, and the list stops the app.
@@ -69,19 +66,9 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
-                // Easy to find in the first sessions after an update, then under About. The survey
-                // stays here until it is sent or ends.
-                if whatsNewOnTop || surveyOpen {
-                    Section {
-                        if whatsNewOnTop { whatsNewRow }
-                        if surveyOpen {
-                            NavigationLink {
-                                SurveyInviteView(fromSettings: true) { showSurvey = true }
-                            } label: {
-                                item("Survey", "checklist", .teal)
-                            }
-                        }
-                    }
+                // Easy to find in the first sessions after an update, then under About.
+                if whatsNewOnTop {
+                    Section { whatsNewRow }
                 }
                 statusSection
                 pairingSection
@@ -120,7 +107,6 @@ struct SettingsView: View {
                 WelcomeView(fromSettings: true).environmentObject(session)
             }
             .webPageSheet($webPage)
-            .sheet(isPresented: $showSurvey) { SurveyView() }
             .sheet(isPresented: $pairOnDevice, onDismiss: refreshPairing) {
                 PairOnDeviceView().environmentObject(session)
             }
@@ -583,12 +569,6 @@ struct SettingsView: View {
         } header: {
             Text("Legal")
         }
-    }
-
-    // Read through the stored flags, so the row goes away as soon as the survey is sent. Builds
-    // run from Xcode keep it, to send again.
-    private var surveyOpen: Bool {
-        (!surveySent || Survey.canSendAgain) && !surveyClosed && Survey.isOpen
     }
 
     private var whatsNewRow: some View {
