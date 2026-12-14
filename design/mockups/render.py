@@ -764,7 +764,9 @@ def main():
     complete = not (args.slide or args.theme) and "6.9" in sizes_wanted
     for d in (OUT, SITE, TITLED, CACHE):
         os.makedirs(d, exist_ok=True)
-    with tempfile.TemporaryDirectory() as work:
+    # Next to the output: finished images are moved into place, and a move only works within
+    # one file system. On Linux /tmp is often a file system of its own.
+    with tempfile.TemporaryDirectory(dir=OUT, prefix=".work-") as work:
         warm_profile(work)
         if args.social:
             return social(slides, args.social, args.jobs, work)
