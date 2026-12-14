@@ -170,7 +170,14 @@ shoot() {
 # The demo route needs Apple Maps first; the app leaves a file in its tmp folder once it runs.
 # The file of the previous run goes first, or the wait would end at once.
 route_clear() {
-    dir=$(xcrun simctl get_app_container "$UDID" "$BUNDLE" data 2>/dev/null) && rm -f "$dir/tmp/demo-route-ready"
+    dir=$(xcrun simctl get_app_container "$UDID" "$BUNDLE" data 2>/dev/null) && rm -f "$dir/tmp/demo-route-ready" "$dir/tmp/demo-frame.log"
+    return 0
+}
+
+# What the app measured while it fitted the route into the screen, next to the shot.
+route_log() {
+    dir=$(xcrun simctl get_app_container "$UDID" "$BUNDLE" data 2>/dev/null) || return 0
+    [ -f "$dir/tmp/demo-frame.log" ] && cp "$dir/tmp/demo-frame.log" "$1"
     return 0
 }
 
@@ -397,6 +404,7 @@ for lang in $LANGS; do
 
             sleep "$wait"
             shoot "$OUT/$lang/$theme/$name.png"
+            [ "$screen" = route ] && route_log "$OUT/$lang/$theme/$name.log"
         done
     done
     locked=0

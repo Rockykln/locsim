@@ -95,8 +95,10 @@ struct MapScreen: View {
     @State private var locateTask: Task<Void, Never>?
     // Camera changes before this come from fly(to:), not from the user.
     @State private var flyingUntil = Date.distantPast
-    /// Screenshots: camera corrections left to fit the demo route.
-    @State private var demoFramesLeft = 0
+    /// Screenshots: measures the demo route again for a few seconds after it starts.
+    @State private var demoFrameTask: Task<Void, Never>?
+    /// Screenshots: when the last correction was set; nil once the camera has reported it.
+    @State private var demoCameraSetAt: Date?
     // The pin as it was when Set was tapped here; that result needs no camera follow.
     @State private var setFromApp: CLLocationCoordinate2D?
     // Annotations added before the map has settled stay invisible until the next redraw.
@@ -715,12 +717,29 @@ struct MapScreen: View {
                 mapCenter = context.camera.centerCoordinate
                 visibleRegion = context.region
                 mapReady = true
-                frameDemoRoute(proxy)
+                demoCameraSetAt = nil
+                #if DEBUG
+                if Demo.screen == .route, let point = proxy.convert(context.camera.centerCoordinate, to: .global) {
+                    Self.demoLog(String(format: "camera end: center %.0f,%.0f distance %.0f",
+                                        point.x, point.y, context.camera.distance))
+                }
+                #endif
             }
             .onChange(of: route.route?.id) { _, id in
                 guard id != nil, Demo.screen == .route else { return }
-                demoFramesLeft = 3
-                frameDemoRoute(proxy)
+                #if DEBUG
+                try? FileManager.default.removeItem(at: Self.demoLogFile)
+                #endif
+                // The panel turns into the route controls at the same time, and the map moves up
+                // with its inset, so one measurement is not enough.
+                demoFrameTask?.cancel()
+                demoFrameTask = Task { @MainActor in
+                    for pass in 0..<8 {
+                        frameDemoRoute(proxy, pass: pass)
+                        try? await Task.sleep(nanoseconds: 600_000_000)
+                        if Task.isCancelled { return }
+                    }
+                }
             }
             // In case the camera reports no change after the first layout.
             .task {
@@ -1322,21 +1341,22 @@ struct MapScreen: View {
     }
 
     /// Screenshots: the whole demo route between the top bar and the panel, clear of the buttons
-    /// above the panel. Measured on screen through the map itself; a second pass corrects what
-    /// is left.
-    private func frameDemoRoute(_ proxy: MapProxy) {
+    /// above the panel. Measured on screen through the map itself; each pass corrects what is left.
+    private func frameDemoRoute(_ proxy: MapProxy, pass: Int) {
+        // The camera reports a correction when it ends; until then mapCenter is the old one.
+        if let set = demoCameraSetAt, Date().timeIntervalSince(set) < 1.5 { return }
         // visibleRegion is set together with mapCenter once the first camera change has ended.
-        guard demoFramesLeft > 0, !usesSidebar, !phoneLandscape, visibleRegion != nil, let center = mapCenter,
+        guard !usesSidebar, !phoneLandscape, visibleRegion != nil, let center = mapCenter,
               abs(cameraHeading.remainder(dividingBy: 360)) < 1,
               let line = route.route?.line, !line.isEmpty,
               let cameraPoint = proxy.convert(center, to: .global) else { return }
-        demoFramesLeft -= 1
         let points = line.compactMap { proxy.convert($0, to: .global) }
         guard points.count == line.count else {
             // Part of the route is off the map and cannot be measured: zoom out over it first.
             let lats = line.map(\.latitude), lons = line.map(\.longitude)
             let middle = CLLocationCoordinate2D(latitude: ((lats.min() ?? 0) + (lats.max() ?? 0)) / 2,
                                                 longitude: ((lons.min() ?? 0) + (lons.max() ?? 0)) / 2)
+            demoCameraSetAt = Date()
             camera = .camera(MapCamera(centerCoordinate: middle, distance: cameraDistance * 2, heading: 0, pitch: 0))
             return
         }
@@ -1353,10 +1373,35 @@ struct MapScreen: View {
         // the factor around it. So the center goes where the route's middle ends up in the band.
         let target = CGPoint(x: (minX + maxX) / 2 - factor * ((left + right) / 2 - cameraPoint.x),
                              y: (minY + maxY) / 2 - factor * ((top + bottom) / 2 - cameraPoint.y))
-        guard let newCenter = proxy.convert(target, from: .global) else { return }
+        let moves = hypot(target.x - cameraPoint.x, target.y - cameraPoint.y) > 1 || abs(factor - 1) > 0.01
+        #if DEBUG
+        let local = proxy.convert(center, to: .local) ?? .zero
+        Self.demoLog(String(format: "pass %d: route %.0f,%.0f-%.0f,%.0f band %.0f,%.0f-%.0f,%.0f center %.0f,%.0f local %.0f,%.0f map %.0f,%.0f-%.0f,%.0f top bar %.0f panel %.0f factor %.3f%@",
+                            pass, minX, minY, maxX, maxY, left, top, right, bottom, cameraPoint.x, cameraPoint.y,
+                            local.x, local.y, mapFrame.minX, mapFrame.minY, mapFrame.maxX, mapFrame.maxY,
+                            topBarBottom, panelTop, factor, moves ? " moved" : ""))
+        #endif
+        guard moves, let newCenter = proxy.convert(target, from: .global) else { return }
+        demoCameraSetAt = Date()
         camera = .camera(MapCamera(centerCoordinate: newCenter, distance: cameraDistance * Double(factor),
                                    heading: 0, pitch: 0))
     }
+
+    #if DEBUG
+    /// Screenshots: what the demo route framing measured, read by tools/screenshots.sh.
+    static var demoLogFile: URL { FileManager.default.temporaryDirectory.appendingPathComponent("demo-frame.log") }
+
+    static func demoLog(_ text: String) {
+        let line = Data((String(format: "%.2f ", Date().timeIntervalSince1970.truncatingRemainder(dividingBy: 1000)) + text + "\n").utf8)
+        if let handle = try? FileHandle(forWritingTo: demoLogFile) {
+            defer { try? handle.close() }
+            _ = try? handle.seekToEnd()
+            try? handle.write(contentsOf: line)
+        } else {
+            try? line.write(to: demoLogFile)
+        }
+    }
+    #endif
 
     private func fly(to coordinate: CLLocationCoordinate2D, duration: Double = 1.0) {
         let target = MapCameraPosition.camera(MapCamera(centerCoordinate: coordinate, distance: zoom))
@@ -1457,6 +1502,9 @@ struct MapScreen: View {
         .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: {
             panelTop = $0.minY
             panelLeading = $0.minX
+            #if DEBUG
+            if Demo.screen == .route { Self.demoLog(String(format: "panel top %.0f", $0.minY)) }
+            #endif
         }
     }
 
