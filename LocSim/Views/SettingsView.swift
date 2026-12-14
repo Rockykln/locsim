@@ -51,17 +51,29 @@ struct SettingsView: View {
     @AppStorage(SettingsKey.surveySent) private var surveySent = false
     @AppStorage(SettingsKey.surveyClosed) private var surveyClosed = false
     @State private var showSurvey = false
+    // Which sections show is read when Settings opens or LocSim returns, not while the list is
+    // on screen: changed behind SwiftUI's back, a row count could change in the middle of an
+    // update, and the list stops the app.
+    @State private var whatsNewOnTop = WhatsNew.isOnTop
+    @State private var showsChinaSection = Self.chinaSectionDue
 
     private var hasPairing: Bool { notes.hasPairing }
+
+    /// Coordinates in China: once the map was found offset here, or another system was chosen.
+    private static var chinaSectionDue: Bool {
+        MapOffset.isActive
+            || UserDefaults.standard.string(forKey: SettingsKey.enteredCoordinates) ?? EnteredCoordinates.gps.rawValue
+                != EnteredCoordinates.gps.rawValue
+    }
 
     var body: some View {
         NavigationStack {
             Form {
                 // Easy to find in the first sessions after an update, then under About. The survey
                 // stays here until it is sent or ends.
-                if WhatsNew.isOnTop || surveyOpen {
+                if whatsNewOnTop || surveyOpen {
                     Section {
-                        if WhatsNew.isOnTop { whatsNewRow }
+                        if whatsNewOnTop { whatsNewRow }
                         if surveyOpen {
                             NavigationLink {
                                 SurveyInviteView(fromSettings: true) { showSurvey = true }
@@ -75,7 +87,7 @@ struct SettingsView: View {
                 pairingSection
                 mapSection
                 // Only where it matters: on an iPhone whose map is offset, or once chosen.
-                if MapOffset.isActive || enteredCoordinates != EnteredCoordinates.gps.rawValue {
+                if showsChinaSection {
                     chinaSection
                 }
                 favoritesSection
@@ -98,6 +110,8 @@ struct SettingsView: View {
             .onChange(of: scenePhase) { _, phase in
                 guard phase == .active else { return }
                 refreshPairing()
+                whatsNewOnTop = WhatsNew.isOnTop
+                showsChinaSection = Self.chinaSectionDue
             }
             .sheet(isPresented: $showWelcome, onDismiss: {
                 refreshPairing()
@@ -519,7 +533,7 @@ struct SettingsView: View {
                     item("Debug Info", "ladybug.fill", .gray)
                 }
             }
-            if !WhatsNew.isOnTop {
+            if !whatsNewOnTop {
                 whatsNewRow
             }
             // iOS shows the language choice there only when more than one language is set up.
