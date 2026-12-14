@@ -221,6 +221,12 @@ launch() {
         { echo "Launch failed: $lang $1" >&2; exit 1; }
 }
 
+# Keys go to whatever has the focus; with the Mac locked, that is the password field of its
+# login window. ioreg lists the screen lock with the console user; without it, nothing is known.
+mac_locked() {
+    ioreg -n Root -d1 2>/dev/null | grep -Eq '"CGSSessionScreenIsLocked" ?= ?Yes'
+}
+
 # Locks the Simulator and wakes the Lock Screen, which a locked Simulator dims into Always On.
 # simctl cannot do either, so it goes through the app that shows the simulators ($SIM_APP) like
 # by hand: Cmd-L locks, and once it has dimmed the space bar wakes the Lock Screen without
@@ -230,6 +236,10 @@ launch() {
 # DeviceHub's sidebar takes the space bar, so it is hidden first; its shortcut only toggles it.
 press_key() {
     # $1: AppleScript keystroke command, run with $SIM_APP in front
+    if mac_locked; then
+        echo "The Mac is locked; stopping before keys go to its login window. Unlock it and run again." >&2
+        exit 1
+    fi
     osascript - "$SIM_APP" "$1" 2>"$BUILD/lock.log" <<'APPLESCRIPT'
 on run argv
     set appID to item 1 of argv
