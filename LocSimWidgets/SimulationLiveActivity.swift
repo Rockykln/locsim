@@ -12,6 +12,9 @@ struct LocSimWidgets: WidgetBundle {
             SetLastLocationControl()
             ClearLocationControl()
         }
+        if #available(iOS 26.0, *) {
+            SimulationToggleControl()
+        }
     }
 }
 

@@ -61,6 +61,15 @@ struct StopSimulationIntent: LiveActivityIntent {
     @MainActor
     func perform() async throws -> some IntentResult {
         #if LOCSIM_APP
+        try await Self.clear()
+        #endif
+        return .result()
+    }
+
+    #if LOCSIM_APP
+    /// Also behind the Control Center switch.
+    @MainActor
+    static func clear() async throws {
         let session = SimulationSession.shared
         await session.clear()
         // iOS may suspend LocSim as soon as this returns; the activity must be gone by then.
@@ -69,11 +78,10 @@ struct StopSimulationIntent: LiveActivityIntent {
         // A failed Clear is reported, so the Control Center button does not look like it worked.
         if let error = session.state.error { throw LocationIntentError(error.summary) }
         guard session.active == nil, session.state != .connecting, !session.isClearing,
-              session.unclearedPlace == nil else { return .result() }
+              session.unclearedPlace == nil else { return }
         for activity in Activity<SimulationActivityAttributes>.activities {
             await activity.end(nil, dismissalPolicy: .immediate)
         }
-        #endif
-        return .result()
     }
+    #endif
 }

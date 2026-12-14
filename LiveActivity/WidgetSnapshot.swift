@@ -26,6 +26,8 @@ struct WidgetSnapshot: Codable, Equatable {
     static let empty = WidgetSnapshot(active: nil, since: nil, favorites: [])
     static let group = "group.com.rockykln.locsim"
     static let kind = "LocSimStatus"
+    /// The Control Center switch, which shows whether a location is simulated.
+    static let toggleKind = "com.rockykln.locsim.control.toggle"
     private static let key = "widgetSnapshot"
 
     /// The app has written a snapshot and it can be read now.
