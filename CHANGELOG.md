@@ -20,6 +20,7 @@ Fixes:
   match an update. Settings now decides which sections it shows (What's New at the top,
   Coordinates in China) when it opens or LocSim returns, not while it redraws, and favorites
   with the same id get a new one; none is dropped
+- A pin drops after 0.25 seconds of holding the map instead of 0.3
 - While the map follows a route, zooming or turning the map ends following, as dragging did;
   before, the map jumped back about a second later
 - The time zone notice no longer appears when the time did not change: for a place in another
