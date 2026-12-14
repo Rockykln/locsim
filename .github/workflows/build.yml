@@ -88,6 +88,15 @@ jobs:
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
             build 2>&1 | tee build.log > /dev/null
 
+      # TestFlight builds: the Beta configuration, with the debug screen.
+      - name: Build Beta
+        run: |
+          set -o pipefail
+          xcodebuild -project LocSim.xcodeproj -scheme "LocSim Beta" -configuration Beta \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build 2>&1 | tee -a build.log > /dev/null
+
       - name: Warnings
         run: |
           grep -E "warning: .*LocSim" build.log | sort -u || true
@@ -106,6 +115,9 @@ jobs:
           for lang in de fr es it nl pt-BR zh-Hans; do
             test -f "$app/$lang.lproj/Localizable.strings" || { echo "missing $lang.lproj/Localizable.strings"; exit 1; }
           done
+          # App Store builds must not contain the debug screen; Beta builds must.
+          if grep -aq "DebugView" "$app/LocSim"; then echo "Release build contains DebugView"; exit 1; fi
+          grep -aq "DebugView" build/Build/Products/Beta-iphoneos/LocSim.app/LocSim || { echo "Beta build lacks DebugView"; exit 1; }
 
       - name: Build log
         if: failure()

@@ -4,14 +4,17 @@ import UIKit
 
 /// Memory, CPU time and build facts for the debug screen and the route log.
 enum ProcessStats {
-    /// TestFlight and Xcode builds. The debug screen never shows in App Store builds, where a hidden
-    /// feature would break guideline 2.3.1.
+    /// Xcode builds, and Beta builds in TestFlight. App Store builds come from the Release
+    /// configuration, which has none of the test features: a hidden feature would break guideline 2.3.1.
     static let isTestBuild: Bool = {
         #if DEBUG
         return true
-        #else
+        #elseif LOCSIM_BETA
+        // Should a Beta build reach the App Store by mistake, it still has no test features there.
         // Deprecated, but without side effects: AppTransaction may ask to sign in to the App Store.
         return Bundle.main.appStoreReceiptURL?.lastPathComponent == "sandboxReceipt"
+        #else
+        return false
         #endif
     }()
 

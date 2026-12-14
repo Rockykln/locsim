@@ -1,5 +1,7 @@
 import SwiftUI
 
+// Not in App Store builds (Release configuration).
+#if DEBUG || LOCSIM_BETA
 /// Technical state for testers, in TestFlight and Xcode builds only: memory, CPU, connection,
 /// route and settings, to copy into a report. No coordinates or place names.
 struct DebugView: View {
@@ -86,3 +88,4 @@ struct DebugView: View {
         [ProcessStats.appLine, ProcessStats.buildLine, sampler.line] + session.debugLines() + [MapOffset.debugLine, Survey.debugLine]
     }
 }
+#endif
