@@ -289,7 +289,9 @@ shoot_live() {
             return 1
         fi
         echo "  saved shot shows: ${state% *}, taking it again"
-        sleep 0.75
+        # Half faded, the hint has too few sharp edges to be seen, Chinese most of all; it has
+        # to be gone completely before the next shot.
+        case "$state" in hint*) sleep 2.5 ;; *) sleep 0.75 ;; esac
     done
 }
 
@@ -348,6 +350,7 @@ lock_screen() {
 wait_lit() {
     [ "${LOCK:-auto}" = manual ] && { sleep 3.5; return 0; }
     level=
+    hinted=0
     i=0
     while [ "$i" -lt 25 ]; do
         sleep 1
@@ -356,8 +359,14 @@ wait_lit() {
         level=${state#* }
         echo "  ${i}s: ${state% *}"
         case "$state" in
-            lit*) echo "  Live Activity lit after ${i}s"; return 0 ;;
-            hint*) [ "$i" -ge 15 ] && { echo "  Live Activity lit, \"Swipe up to open\" still shown"; return 0; } ;;
+            lit*)
+                echo "  Live Activity lit after ${i}s"
+                # "lit" can come while the hint is still fading out.
+                [ "$hinted" = 1 ] && sleep 2.5
+                return 0 ;;
+            hint*)
+                hinted=1
+                [ "$i" -ge 15 ] && { echo "  Live Activity lit, \"Swipe up to open\" still shown"; return 0; } ;;
             dim*) case "$i" in 6 | 12 | 18) echo "  still Always On, pressing the space bar again"; press_key wake || true ;; esac ;;
         esac
     done
