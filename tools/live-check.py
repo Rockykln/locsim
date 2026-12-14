@@ -12,6 +12,9 @@ In Always On the activity has a dark fill and blends into the wallpaper next to 
 glass is clearly brighter. After waking, iOS sometimes keeps drawing the Always On version for
 a while, and the change to the lit one fades in, so a shot only counts once two in a row match.
 Positions are fractions of the screen, measured on an iPhone 17 with the activity at the bottom.
+
+While "Swipe up to open" shows, it lifts the home indicator. Half faded, the text has too few
+sharp edges to be seen, Chinese most of all, but the raised bar still gives it away.
 """
 import struct
 import sys
@@ -23,6 +26,8 @@ HINT = (0.25, 0.75, 0.90, 0.955)       # "Swipe up to open" above the home indic
 TEXT = 15       # sharp edges per 1000 pixels from which the activity counts as shown
 LIT = 10        # glass this much brighter than the wallpaper next to it
 STILL = 0.5     # largest change in level between two shots that counts as finished
+BAR = 0.984     # the home indicator's top edge at rest is at 0.985; the hint lifts it to 0.983 or above
+BRIGHT = 705    # sum of the three channels from which a pixel belongs to the home indicator
 
 
 def load(path):
@@ -67,11 +72,24 @@ def load(path):
                 last = value
         return 1000 * sharp / count
 
-    return mean, edges
+    def bar_top():
+        """Top edge of the home indicator in the middle column, as a fraction; None if not found."""
+        x = width // 2
+        top = None
+        for y in range(height - 1, int(0.9 * height), -1):
+            line = offset + (y if top_down else height - 1 - y) * row
+            p = line + x * step
+            if data[p] + data[p + 1] + data[p + 2] > BRIGHT:
+                top = y
+            elif top is not None:
+                break
+        return None if top is None else top / height
+
+    return mean, edges, bar_top
 
 
 def main():
-    mean, edges = load(sys.argv[1])
+    mean, edges, bar_top = load(sys.argv[1])
     level = mean(ACTIVITY)
     if edges(ACTIVITY) < TEXT:
         state = "none"
@@ -79,7 +97,7 @@ def main():
         state = "dim"
     elif len(sys.argv) <= 2 or (sys.argv[2] != "final" and abs(level - float(sys.argv[2])) > STILL):
         state = "moving"
-    elif edges(HINT) >= TEXT:
+    elif edges(HINT) >= TEXT or (bar_top() or 1) < BAR:
         state = "hint"
     else:
         state = "lit"
