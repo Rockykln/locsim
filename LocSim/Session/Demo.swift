@@ -172,14 +172,17 @@ enum Demo {
     static var routeReady: URL { FileManager.default.temporaryDirectory.appendingPathComponent("demo-route-ready") }
 
     #if DEBUG
-    /// The Lock Screen activity of a route on its way, arriving at 9:47 like the 9:41 of the screenshots.
+    /// The Lock Screen activity of a route on its way; the arrival follows from the distance left
+    /// and the speed after the 9:41 of the screenshots.
     static var activityRoute: SimulationActivityAttributes.ContentState.Route {
         let unit = RouteText.unit
-        let left = RouteText.distance(1200, unit)
-        let speed = RouteText.speed(metersPerSecond: RouteSpeed.metersPerSecond(RouteSpeed.presets(unit)[3], unit), unit)
+        let meters = 1200.0
+        let metersPerSecond = RouteSpeed.metersPerSecond(RouteSpeed.presets(unit)[3], unit)
+        let left = RouteText.distance(meters, unit)
+        let speed = RouteText.speed(metersPerSecond: metersPerSecond, unit)
         let detail = String(localized: "\(left) left · \(speed)",
                             comment: "Live Activity during a route: distance left and speed, e.g. 12.3 km left · 80 km/h")
-        return .init(start: nil, end: sentTime.addingTimeInterval(6 * 60), done: 0.6, detail: detail)
+        return .init(start: nil, end: sentTime.addingTimeInterval(meters / metersPerSecond), done: 0.6, detail: detail)
     }
     #endif
 
