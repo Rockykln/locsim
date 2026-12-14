@@ -2018,7 +2018,7 @@ private enum Metrics {
     static let coverBottomTrim: CGFloat = 36
 }
 
-private let longPressDuration = 0.3
+private let longPressDuration = 0.25
 
 /// The moving point of a route. MapKit places the annotation at the position the map last got,
 /// every few seconds, and does not animate it; inside it the dot moves on to where the route is
