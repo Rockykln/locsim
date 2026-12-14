@@ -8,12 +8,14 @@ enum WhatsNew {
     // Builds run from Xcode show it on every launch, to try it out.
     private(set) static var shownThisLaunch = false
 
-    static var isDue: Bool {
+    @MainActor static var isDue: Bool {
         guard !Demo.isOn, !shownThisLaunch else { return false }
         #if DEBUG
         return true
         #else
+        // Nothing new for this iPhone's iOS: the page would only repeat the rows every page shows.
         return UserDefaults.standard.integer(forKey: SettingsKey.whatsNewSeen) < version
+            && WhatsNewView.hasNews(since: since)
         #endif
     }
 
@@ -122,7 +124,7 @@ struct WhatsNewView: View {
                     .accessibilityAddTraits(.isHeader)
             }
             Section {
-                ForEach(Self.items.indices.filter { Self.items[$0].always || Self.items[$0].version > WhatsNew.since }, id: \.self) { index in
+                ForEach(Self.items.indices.filter { Self.shows(Self.items[$0], since: WhatsNew.since) }, id: \.self) { index in
                     row(Self.items[index])
                 }
             }
@@ -139,13 +141,26 @@ struct WhatsNewView: View {
         var link: (title: LocalizedStringKey, url: URL)? = nil
         /// Shown on every page, also to people who saw it before.
         var always = false
+        /// Hidden on earlier versions of iOS, which do not have the feature.
+        var minimumOS = 0
+    }
+
+    private static func shows(_ item: Item, since: Int) -> Bool {
+        let os = OperatingSystemVersion(majorVersion: item.minimumOS, minorVersion: 0, patchVersion: 0)
+        guard ProcessInfo.processInfo.isOperatingSystemAtLeast(os) else { return false }
+        return item.always || item.version > since
+    }
+
+    /// Something new for this iPhone, besides the rows every page shows.
+    static func hasNews(since: Int) -> Bool {
+        items.contains { !$0.always && shows($0, since: since) }
     }
 
     private static let items = [
         Item(version: 5, title: "Control Center Switch", symbol: "switch.2", color: .orange,
-             text: "From iOS 26, the Simulated Location switch in Control Center sets the last location again or restores the real one. To add it, tap + in Control Center, then Add a Control, and search for LocSim."),
+             text: "From iOS 26, the Simulated Location switch in Control Center sets the last location again or restores the real one. To add it, tap + in Control Center, then Add a Control, and search for LocSim.", minimumOS: 26),
         Item(version: 4, title: "Pair on This iPhone", symbol: "iphone.radiowaves.left.and.right", color: .blue,
-             text: "From iOS 27, LocSim can create the pairing file on this iPhone: Pair on This iPhone under Settings > Pairing. You confirm in the Settings app with your passcode and a code from LocSim. On earlier versions of iOS, the setup still needs a computer once."),
+             text: "From iOS 27, LocSim can create the pairing file on this iPhone: Pair on This iPhone under Settings > Pairing. You confirm in the Settings app with your passcode and a code from LocSim. On earlier versions of iOS, the setup still needs a computer once.", minimumOS: 27),
         Item(version: 3, title: "Disk Image from a Mac", symbol: "externaldrive.fill.badge.plus", color: .gray,
              text: "Instead of the download, LocSim can use the Developer Disk Image from a Mac with Xcode: choose it in Settings with Import Disk Image…, which shows while no disk image is downloaded."),
         Item(version: 3, title: "Simplified Chinese", symbol: "character.book.closed.fill", color: .orange,
