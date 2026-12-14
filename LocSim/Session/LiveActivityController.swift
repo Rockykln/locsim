@@ -33,6 +33,21 @@ final class LiveActivityController {
         // A location from an earlier run ended with that process; its activity is stale.
         let leftovers = Self.current()
         Task { await Self.end(leftovers) }
+        #if DEBUG
+        if Demo.isOn {
+            // Screenshots: right after the Simulator boots, iOS lists the activity of the run
+            // before only after a while, and it would show in the next shots. Keeps its own.
+            Task { [weak self] in
+                for _ in 0..<20 {
+                    try? await Task.sleep(nanoseconds: 1_000_000_000)
+                    guard let self else { return }
+                    var ids = Self.current()
+                    if let own = self.activity?.id { ids.remove(own) }
+                    if !ids.isEmpty { await Self.end(ids) }
+                }
+            }
+        }
+        #endif
         // Swiping LocSim away ends the simulation, but iOS keeps the activity on screen. While a
         // location is active the app runs in the background, so it is told before it quits.
         _ = NotificationCenter.default.addObserver(
