@@ -2,7 +2,7 @@
 
 What changed in each version that testers received through TestFlight.
 
-## 1.0 (16)
+## 1.0 (16), 14 December 2026
 
 New:
 
