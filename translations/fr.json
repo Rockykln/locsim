@@ -1641,6 +1641,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "On simulates the last location again, off restores the real one.",
+      "comment": "Description of the Control Center switch's App Intent",
+      "translation": "Activé simule à nouveau la dernière position, désactivé rétablit la position réelle."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "On the computer, turn on Show this iPhone when on Wi-Fi in Finder or the Apple Devices app.",
       "translation": "Sur l’ordinateur, activez « Afficher cet iPhone lorsqu’il est en Wi-Fi » dans le Finder ou l’app Appareils Apple."
     },
@@ -2361,6 +2367,18 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Simulated",
+      "comment": "Parameter of the Control Center switch's App Intent: whether a location is simulated",
+      "translation": "Simulée"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Simulated Location",
+      "comment": "Control Center switch: title of its App Intent",
+      "translation": "Position simulée"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Simulated Location Ended",
       "comment": "Notification title: LocSim gave up in the background",
       "translation": "Position simulée terminée"
@@ -3066,6 +3084,21 @@
     },
     {
       "catalog": "LocSimWidgets/Localizable.xcstrings",
+      "english": "Off",
+      "translation": "Désactivé"
+    },
+    {
+      "catalog": "LocSimWidgets/Localizable.xcstrings",
+      "english": "On",
+      "translation": "Activé"
+    },
+    {
+      "catalog": "LocSimWidgets/Localizable.xcstrings",
+      "english": "On simulates the last location again, off restores the real one.",
+      "translation": "Activé simule à nouveau la dernière position, désactivé rétablit la position réelle."
+    },
+    {
+      "catalog": "LocSimWidgets/Localizable.xcstrings",
       "english": "Open LocSim to check the location",
       "comment": "Live Activity when LocSim was suspended and the simulation may have ended",
       "translation": "Vérifiez la position dans LocSim"
@@ -3120,7 +3153,17 @@
     },
     {
       "catalog": "LocSimWidgets/Localizable.xcstrings",
+      "english": "Simulated",
+      "translation": "Simulée"
+    },
+    {
+      "catalog": "LocSimWidgets/Localizable.xcstrings",
       "english": "Simulated location",
+      "translation": "Position simulée"
+    },
+    {
+      "catalog": "LocSimWidgets/Localizable.xcstrings",
+      "english": "Simulated Location",
       "translation": "Position simulée"
     },
     {
