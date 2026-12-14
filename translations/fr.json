@@ -589,6 +589,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Control Center Switch",
+      "comment": "What's New: the Control Center switch (iOS 26)",
+      "translation": "Commande du Centre de contrôle"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Coordinate Format",
       "translation": "Format des coordonnées"
     },
@@ -977,6 +983,12 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Free up storage on this iPhone, then try again.",
       "translation": "Libérez de l’espace sur cet iPhone, puis réessayez."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "From iOS 26, the Simulated Location switch in Control Center sets the last location again or restores the real one. To add it, tap + in Control Center, then Add a Control, and search for LocSim.",
+      "comment": "What's New: the Control Center switch (iOS 26)",
+      "translation": "Depuis iOS 26, la commande « Position simulée » du Centre de contrôle simule à nouveau la dernière position ou rétablit la position réelle. Pour l’ajouter, touchez + dans le Centre de contrôle, puis « Ajouter une commande », et recherchez LocSim."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",

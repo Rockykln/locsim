@@ -1,10 +1,11 @@
-O build 15 cria o arquivo de emparelhamento direto no iPhone com iOS 27, avisa claramente quando o Modo de Desenvolvedor está desativado e corrige vários problemas. Seus favoritos e ajustes são mantidos.
+O build 16 cria o arquivo de emparelhamento direto no iPhone com iOS 27, adiciona um botão para a Central de Controle a partir do iOS 26 e corrige travamentos e outros problemas. Seus favoritos e ajustes são mantidos.
 
 Teste por favor:
 - iOS 27: “Emparelhar Neste iPhone”, nas etapas de configuração ou no LocSim em Ajustes > Emparelhamento. Com o Modo de Desenvolvedor ativado, toque em “Iniciar Emparelhamento”, abra Ajustes > Privacidade e Segurança > Modo de Desenvolvedor, toque em LocSim e digite seu código e o código de 6 dígitos do LocSim. Depois toque em “Verificar Arquivo de Emparelhamento” e defina uma localização.
+- iOS 26 ou posterior: o botão “Localização Simulada” na Central de Controle (toque em +, depois em “Adicionar um Controle”, e busque LocSim). Ligado, define a última localização novamente e abre o LocSim; desligado, restaura a localização real sem abrir o LocSim.
+- Rotas: enquanto o mapa segue o ponto em movimento, dar zoom ou girar o mapa para de segui-lo; antes, o mapa voltava.
 - Modo de Desenvolvedor: se estiver desativado, o LocSim agora avisa (LS-304) e explica como ativá-lo, em vez de falhar ao instalar a imagem de disco com LS-302.
-- Arquivos GPX: nomes e horários escritos como CDATA e horários sem fuso horário agora são lidos; essas trilhas podem tocar nas velocidades gravadas.
 
-Corrigido: exportar um favorito com muitos emoji no nome; ao abrir dois arquivos GPX rapidamente, o errado aparecia; todos os favoritos que uma lista do iCloud remove agora ficam guardados para “Restaurar Favoritos Removidos”; o convite para a pesquisa não abre mais durante a primeira conexão nem em “Experimentar sem Dispositivo”; na China, o LocSim decide se o mapa está deslocado só a partir de duas posições diferentes.
+Corrigido: o LocSim podia fechar a partir de uma lista, por exemplo nos Ajustes; nomes e horários GPX escritos como CDATA e horários sem fuso horário agora são lidos; exportar um favorito com muitos emoji no nome; ao abrir dois arquivos GPX rapidamente, o errado aparecia; todos os favoritos que uma lista do iCloud remove ficam guardados para “Restaurar Favoritos Removidos”; na China, o LocSim decide se o mapa está deslocado só a partir de duas posições diferentes.
 
 Se algo falhar, toque na linha de status, escolha “Copiar Detalhes” e envie com o seu feedback. Na China, envie também as informações de depuração (toque em Commit sete vezes nos Ajustes); elas mostram o que o LocSim descobriu sobre o mapa.

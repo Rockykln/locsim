@@ -1,10 +1,11 @@
-La build 15 crea il file di abbinamento direttamente sull’iPhone con iOS 27, indica chiaramente quando Modalità sviluppatore è disattivata e corregge diversi problemi. I tuoi preferiti e le impostazioni restano.
+La build 16 crea il file di abbinamento direttamente sull’iPhone con iOS 27, aggiunge un interruttore per il Centro di Controllo da iOS 26 e corregge chiusure improvvise e altri problemi. I tuoi preferiti e le impostazioni restano.
 
 Da provare:
 - iOS 27: “Abbina su questo iPhone”, nei passaggi di configurazione o in LocSim in Impostazioni > Abbinamento. Con Modalità sviluppatore attiva, tocca “Avvia abbinamento”, apri Impostazioni > Privacy e sicurezza > Modalità sviluppatore, tocca LocSim e inserisci il codice del dispositivo e il codice a 6 cifre di LocSim. Poi tocca “Verifica file di abbinamento” e imposta una posizione.
+- iOS 26 e successivi: l’interruttore “Posizione simulata” nel Centro di Controllo (tocca +, poi “Aggiungi un controllo”, e cerca LocSim). Attivo imposta di nuovo l’ultima posizione e apre LocSim; disattivo ripristina la posizione reale senza aprire LocSim.
+- Percorsi: mentre la mappa segue il punto in movimento, zoomare o ruotare la mappa interrompe il seguimento; prima la mappa tornava indietro.
 - Modalità sviluppatore: se è disattivata, LocSim ora lo dice (LS-304) e spiega come attivarla, invece di non riuscire a installare l’immagine disco con LS-302.
-- File GPX: ora vengono letti nomi e orari scritti come CDATA e orari senza fuso orario; queste tracce possono essere riprodotte alle velocità registrate.
 
-Corretto: l’esportazione di un preferito con molte emoji nel nome; aprendo rapidamente due file GPX veniva mostrato quello sbagliato; tutti i preferiti che un elenco da iCloud rimuove ora restano per “Ripristina i preferiti rimossi”; l’invito al sondaggio non si apre più durante la prima connessione né in “Prova senza dispositivo”; in Cina, LocSim decide se la mappa è spostata solo da due posizioni distinte.
+Corretto: LocSim poteva chiudersi da un elenco, per esempio nelle impostazioni; ora vengono letti nomi e orari GPX scritti come CDATA e orari senza fuso orario; l’esportazione di un preferito con molte emoji nel nome; aprendo rapidamente due file GPX veniva mostrato quello sbagliato; tutti i preferiti che un elenco da iCloud rimuove restano per “Ripristina i preferiti rimossi”; in Cina, LocSim decide se la mappa è spostata solo da due posizioni distinte.
 
 Se qualcosa non va, tocca la riga di stato, scegli “Copia dettagli” e invialo con il tuo feedback. In Cina, invia anche le info di debug (tocca Commit sette volte nelle impostazioni); mostrano cosa ha capito LocSim della mappa.

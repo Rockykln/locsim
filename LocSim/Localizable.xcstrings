@@ -4751,6 +4751,53 @@
         }
       }
     },
+    "Control Center Switch" : {
+      "comment" : "What's New: the Control Center switch (iOS 26)",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schalter im Kontrollzentrum"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Interruptor en el Centro de control"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commande du Centre de contrôle"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Interruttore nel Centro di Controllo"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schakelaar in het bedieningspaneel"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Botão na Central de Controle"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "控制中心开关"
+          }
+        }
+      }
+    },
     "Coordinate Format" : {
       "localizations" : {
         "de" : {
@@ -8054,6 +8101,53 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "请释放此iPhone上的存储空间，然后重试。"
+          }
+        }
+      }
+    },
+    "From iOS 26, the Simulated Location switch in Control Center sets the last location again or restores the real one. To add it, tap + in Control Center, then Add a Control, and search for LocSim." : {
+      "comment" : "What's New: the Control Center switch (iOS 26)",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ab iOS 26 setzt der Schalter „Simulierter Standort“ im Kontrollzentrum den letzten Standort erneut oder stellt den echten wieder her. Zum Hinzufügen im Kontrollzentrum auf + tippen, dann auf „Steuerelement hinzufügen“, und nach LocSim suchen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desde iOS 26, el interruptor “Ubicación simulada” del Centro de control vuelve a establecer la última ubicación o restablece la real. Para añadirlo, toca + en el Centro de control, luego “Añadir un control”, y busca LocSim."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Depuis iOS 26, la commande « Position simulée » du Centre de contrôle simule à nouveau la dernière position ou rétablit la position réelle. Pour l’ajouter, touchez + dans le Centre de contrôle, puis « Ajouter une commande », et recherchez LocSim."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Da iOS 26, l’interruttore “Posizione simulata” nel Centro di Controllo imposta di nuovo l’ultima posizione o ripristina quella reale. Per aggiungerlo, tocca + nel Centro di Controllo, poi “Aggiungi un controllo”, e cerca LocSim."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vanaf iOS 26 stelt de schakelaar ‘Gesimuleerde locatie’ in het bedieningspaneel de laatste locatie opnieuw in of herstelt de echte. Tik om hem toe te voegen op + in het bedieningspaneel, dan op ‘Voeg een regelaar toe’, en zoek naar LocSim."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A partir do iOS 26, o botão “Localização Simulada” na Central de Controle define a última localização novamente ou restaura a real. Para adicioná-lo, toque em + na Central de Controle, depois em “Adicionar um Controle”, e busque LocSim."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "从iOS 26起，控制中心里的“模拟位置”开关可再次设定上一个位置，或恢复真实位置。要添加它，请在控制中心轻点“+”，然后轻点“添加控制”，再搜索LocSim。"
           }
         }
       }

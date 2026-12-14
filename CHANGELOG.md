@@ -2,6 +2,25 @@
 
 What changed in each version that testers received through TestFlight.
 
+## 1.0 (16)
+
+New:
+
+- iOS 26 and later: one Simulated Location switch in Control Center. On sets the last location
+  again and opens LocSim for it; off restores the real location without opening LocSim. The
+  switch shows whether a location is simulated. The Set Last Location and Clear Location
+  controls stay, also for iOS 18
+- What's New shows the switch and opens once more after the update
+
+Fixes:
+
+- Crash reports from builds 12 and 14 show LocSim closing when a list's number of rows did not
+  match an update. Settings now decides which sections it shows (What's New at the top,
+  Coordinates in China) when it opens or LocSim returns, not while it redraws, and favorites
+  with the same id get a new one; none is dropped
+- While the map follows a route, zooming or turning the map ends following, as dragging did;
+  before, the map jumped back about a second later
+
 ## 1.0 (15), 11 December 2026
 
 New:
