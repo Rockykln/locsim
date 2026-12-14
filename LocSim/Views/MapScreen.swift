@@ -95,6 +95,8 @@ struct MapScreen: View {
     @State private var locateTask: Task<Void, Never>?
     // Camera changes before this come from fly(to:), not from the user.
     @State private var flyingUntil = Date.distantPast
+    /// Screenshots: camera corrections left to fit the demo route.
+    @State private var demoFramesLeft = 0
     // The pin as it was when Set was tapped here; that result needs no camera follow.
     @State private var setFromApp: CLLocationCoordinate2D?
     // Annotations added before the map has settled stay invisible until the next redraw.
@@ -149,6 +151,11 @@ struct MapScreen: View {
                 routeTitleFocused = false
                 // After the other changes of this update: an arrival out of view flies there, north up already.
                 Task { @MainActor in turnNorthAfterRoute() }
+            }
+            .onChange(of: route.route?.id) { _, id in
+                guard id != nil, Demo.screen == .route else { return }
+                demoFramesLeft = 2
+                frameDemoRoute()
             }
     }
 
@@ -713,6 +720,7 @@ struct MapScreen: View {
                 mapCenter = context.camera.centerCoordinate
                 visibleRegion = context.region
                 mapReady = true
+                frameDemoRoute()
             }
             // In case the camera reports no change after the first layout.
             .task {
@@ -1311,6 +1319,39 @@ struct MapScreen: View {
             return x > columnTrailing && x < mapFrame.maxX - trailingInset && y > 0 && y < mapBottom
         }
         return y > topBarBottom && y < min(panelTop, mapBottom)
+    }
+
+    /// Screenshots: the whole demo route between the top bar and the panel, clear of the buttons
+    /// above the panel. From the region the map shows now, so it does not depend on how MapKit
+    /// insets the camera; a second pass corrects what is left.
+    private func frameDemoRoute() {
+        guard demoFramesLeft > 0, !usesSidebar, !phoneLandscape,
+              let r = visibleRegion, let center = mapCenter, r.span.latitudeDelta > 0, mapFrame.height > 0,
+              abs(cameraHeading.remainder(dividingBy: 360)) < 1,
+              let line = route.route?.line, let first = line.first else { return }
+        demoFramesLeft -= 1
+        let latPerPoint: Double = r.span.latitudeDelta / Double(mapFrame.height)
+        let lonPerPoint: Double = r.span.longitudeDelta / Double(mapFrame.width)
+        // The camera center stays at this point on screen when only center and distance change.
+        let cameraY: Double = Double(mapFrame.minY) + (r.center.latitude + r.span.latitudeDelta / 2 - center.latitude) / latPerPoint
+        let cameraX: Double = Double(mapFrame.minX) + (center.longitude - r.center.longitude + r.span.longitudeDelta / 2) / lonPerPoint
+        // Room above for the destination pin, which is drawn above its point.
+        let top = Double(topBarBottom) + 64
+        let bottom = Double(min(panelTop, mapBottom) - 2 * Metrics.control - 3 * Metrics.margin)
+        let left = Double(mapFrame.minX) + 28
+        let right = Double(mapFrame.maxX) - 28
+        guard bottom > top, right > left else { return }
+        var south = first.latitude, north = first.latitude, west = first.longitude, east = first.longitude
+        for c in line {
+            south = min(south, c.latitude); north = max(north, c.latitude)
+            west = min(west, c.longitude); east = max(east, c.longitude)
+        }
+        let factor: Double = max((north - south) / latPerPoint / (bottom - top), (east - west) / lonPerPoint / (right - left))
+        guard factor > 0 else { return }
+        let latitude = (north + south) / 2 + ((top + bottom) / 2 - cameraY) * latPerPoint * factor
+        let longitude = (east + west) / 2 - ((left + right) / 2 - cameraX) * lonPerPoint * factor
+        camera = .camera(MapCamera(centerCoordinate: CLLocationCoordinate2D(latitude: latitude, longitude: longitude),
+                                   distance: cameraDistance * factor, heading: 0, pitch: 0))
     }
 
     private func fly(to coordinate: CLLocationCoordinate2D, duration: Double = 1.0) {
