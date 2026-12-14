@@ -220,6 +220,7 @@ launch() {
 # unlocking (DeviceHub ignores synthetic clicks, a second Cmd-L unlocks). Needs Accessibility
 # access for the terminal app (System Settings > Privacy & Security > Accessibility); on the first
 # run macOS also asks whether the terminal may control System Events.
+# DeviceHub's sidebar takes the space bar, so it is hidden first; its shortcut only toggles it.
 press_key() {
     # $1: AppleScript keystroke command, run with $SIM_APP in front
     osascript - "$SIM_APP" "$1" 2>"$BUILD/lock.log" <<'APPLESCRIPT'
@@ -230,6 +231,10 @@ on run argv
     tell application "System Events"
         set frontmost of (first process whose bundle identifier is appID) to true
         delay 0.3
+        try
+            click menu item "Hide Sidebar" of menu "View" of menu bar 1 of (first process whose bundle identifier is appID)
+            delay 0.5
+        end try
         if item 2 of argv is "lock" then
             keystroke "l" using command down
         else
@@ -349,7 +354,7 @@ wait_lit() {
             dim*) case "$i" in 6 | 12 | 18) echo "  still Always On, pressing the space bar again"; press_key wake || true ;; esac ;;
         esac
     done
-    echo "  The Live Activity did not light up; check $lang/4-live.png." >&2
+    echo "  The Live Activity did not light up; check $lang/4-live.png. DeviceHub has to show no sidebar (View > Hide Sidebar)." >&2
     return 1
 }
 
