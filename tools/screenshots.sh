@@ -354,13 +354,28 @@ lock_screen() {
     echo "  locked with Cmd-L, woken with the space bar after ${i}s"
 }
 
+# Once the space bar has not woken the Lock Screen, more presses usually do not either. Cmd-L
+# on the locked Simulator unlocks it; lock_screen then locks and wakes it from the start.
+relock() {
+    echo "  still Always On, unlocking and locking again"
+    press_key lock || true
+    sleep 2
+    if [ "$(lock_state)" = 1 ]; then
+        echo "  Cmd-L did not unlock, pressing the space bar again"
+        press_key wake || true
+        return
+    fi
+    lock_screen
+}
+
 # Waits until the Live Activity is lit and finished drawing. After waking, iOS sometimes keeps
-# the Always On version; another press of the space bar helps then. "Swipe up to open" fades
-# after a few seconds; if it stays, the shot is taken with it.
+# the Always On version; another press of the space bar helps then, or else locking again.
+# "Swipe up to open" fades after a few seconds; if it stays, the shot is taken with it.
 wait_lit() {
     [ "${LOCK:-auto}" = manual ] && { sleep 3.5; return 0; }
     level=
     hinted=0
+    relocked=0
     i=0
     while [ "$i" -lt 25 ]; do
         sleep 1
@@ -377,7 +392,11 @@ wait_lit() {
             hint*)
                 hinted=1
                 [ "$i" -ge 15 ] && { echo "  Live Activity lit, \"Swipe up to open\" still shown"; return 0; } ;;
-            dim*) case "$i" in 6 | 12 | 18) echo "  still Always On, pressing the space bar again"; press_key wake || true ;; esac ;;
+            dim*)
+                case "$i" in
+                    6 | 18) echo "  still Always On, pressing the space bar again"; press_key wake || true ;;
+                    12) [ "$relocked" = 0 ] && { relocked=1; relock; i=0; level=; } ;;
+                esac ;;
         esac
     done
     echo "  The Live Activity did not light up; check $lang/4-live.png. DeviceHub has to show no sidebar (View > Hide Sidebar)." >&2
