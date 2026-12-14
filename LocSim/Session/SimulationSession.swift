@@ -274,6 +274,7 @@ final class SimulationSession: ObservableObject {
             Task { await self?.tunnelDropped(removed: removed) }
         }
         tunnel.log = { [weak self] line in self?.write(line) }
+        TimeZoneWatch.shared.log = { [weak self] line in self?.write(line) }
         // The real location is back when LocSim ends, not at the last save; the rest after routes counts from then.
         _ = NotificationCenter.default.addObserver(
             forName: UIApplication.willTerminateNotification, object: nil, queue: nil

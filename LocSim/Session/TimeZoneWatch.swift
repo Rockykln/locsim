@@ -30,6 +30,8 @@ final class TimeZoneWatch: ObservableObject {
     private var handledZone: String?
     private var observer: NSObjectProtocol?
     private static let notificationID = "timeZoneChanged"
+    /// Into the connection log, which Copy Details sends along.
+    var log: ((String) -> Void)?
 
     private init() {
         // Left from an earlier run that iOS ended: nothing is simulated after a launch.
@@ -49,13 +51,18 @@ final class TimeZoneWatch: ObservableObject {
     func started() {
         guard real == nil else { return }
         NSTimeZone.resetSystemTimeZone()
+        let source: String
         if let recent = recentReal, Date() < recent.until {
             real = recent.zone
+            source = "kept from the last Clear"
         } else if let before = beforeSet, Date().timeIntervalSince(before.at) < 5 * 60 {
             real = before.zone
+            source = "taken before the Set"
         } else {
             real = TimeZone.current
+            source = "taken now"
         }
+        log?("time zone \(real?.identifier ?? "-") counts as real, \(source); now \(TimeZone.current.identifier)")
         recentReal = nil
         beforeSet = nil
         changedTo = nil
@@ -102,6 +109,7 @@ final class TimeZoneWatch: ObservableObject {
         // Only a different time counts: another zone with the same time, e.g. Paris instead of
         // Berlin, leaves the clock as it is.
         guard now.secondsFromGMT() != real.secondsFromGMT() else {
+            if changedTo != nil { log?("time zone back to the time of \(real.identifier): \(now.identifier)") }
             changedTo = nil
             // A place in the real zone was the next location: hiding ends, and a later zone shows again.
             dismissed = false
@@ -110,6 +118,9 @@ final class TimeZoneWatch: ObservableObject {
             if notified { Self.removeNotification() }
             notified = false
             return
+        }
+        if changedTo?.identifier != now.identifier {
+            log?("time zone changed to \(now.identifier), real \(real.identifier)")
         }
         changedTo = now
         if let handledZone, handledZone != now.identifier {
