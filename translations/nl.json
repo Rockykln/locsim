@@ -589,6 +589,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Control Center Switch",
+      "comment": "What's New: the Control Center switch (iOS 26)",
+      "translation": "Schakelaar in het bedieningspaneel"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Coordinate Format",
       "translation": "Coördinaatnotatie"
     },
@@ -977,6 +983,12 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Free up storage on this iPhone, then try again.",
       "translation": "Maak opslag vrij op deze iPhone en probeer het dan opnieuw."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "From iOS 26, the Simulated Location switch in Control Center sets the last location again or restores the real one. To add it, tap + in Control Center, then Add a Control, and search for LocSim.",
+      "comment": "What's New: the Control Center switch (iOS 26)",
+      "translation": "Vanaf iOS 26 stelt de schakelaar ‘Gesimuleerde locatie’ in het bedieningspaneel de laatste locatie opnieuw in of herstelt de echte. Tik om hem toe te voegen op + in het bedieningspaneel, dan op ‘Voeg een regelaar toe’, en zoek naar LocSim."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",

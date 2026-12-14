@@ -3,7 +3,7 @@ import SwiftUI
 /// When the page of new features shows by itself.
 enum WhatsNew {
     /// Raise when the page gets new features: everyone sees it once more.
-    static let version = 4
+    static let version = 5
 
     // Builds run from Xcode show it on every launch, to try it out.
     private(set) static var shownThisLaunch = false
@@ -142,6 +142,8 @@ struct WhatsNewView: View {
     }
 
     private static let items = [
+        Item(version: 5, title: "Control Center Switch", symbol: "switch.2", color: .orange,
+             text: "From iOS 26, the Simulated Location switch in Control Center sets the last location again or restores the real one. To add it, tap + in Control Center, then Add a Control, and search for LocSim."),
         Item(version: 4, title: "Pair on This iPhone", symbol: "iphone.radiowaves.left.and.right", color: .blue,
              text: "From iOS 27, LocSim can create the pairing file on this iPhone: Pair on This iPhone under Settings > Pairing. You confirm in the Settings app with your passcode and a code from LocSim. On earlier versions of iOS, the setup still needs a computer once."),
         Item(version: 3, title: "Disk Image from a Mac", symbol: "externaldrive.fill.badge.plus", color: .gray,
