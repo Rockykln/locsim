@@ -568,6 +568,149 @@
         }
       }
     },
+    "%lld saved routes could not be read. LocSim keeps their files and does not show them." : {
+      "comment" : "Favorites > Routes: footer when route files could not be read",
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld gesicherte Route konnte nicht gelesen werden. LocSim behält die Datei und zeigt sie nicht an."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld gesicherte Routen konnten nicht gelesen werden. LocSim behält die Dateien und zeigt sie nicht an."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld saved route could not be read. LocSim keeps its file and does not show it."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld saved routes could not be read. LocSim keeps their files and does not show them."
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "No se pudo leer %lld ruta guardada. LocSim conserva su archivo y no la muestra."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "No se pudieron leer %lld rutas guardadas. LocSim conserva sus archivos y no las muestra."
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld itinéraire enregistré n’a pas pu être lu. LocSim garde son fichier et ne l’affiche pas."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld itinéraires enregistrés n’ont pas pu être lus. LocSim garde leurs fichiers et ne les affiche pas."
+                }
+              }
+            }
+          }
+        },
+        "it" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Non è stato possibile leggere %lld percorso salvato. LocSim ne conserva il file e non lo mostra."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Non è stato possibile leggere %lld percorsi salvati. LocSim ne conserva i file e non li mostra."
+                }
+              }
+            }
+          }
+        },
+        "nl" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld bewaarde route kon niet worden gelezen. LocSim houdt het bestand en toont de route niet."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld bewaarde routes konden niet worden gelezen. LocSim houdt de bestanden en toont de routes niet."
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Não foi possível ler %lld rota salva. O LocSim mantém o arquivo e não a mostra."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Não foi possível ler %lld rotas salvas. O LocSim mantém os arquivos e não as mostra."
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "有%lld条已保存的路线无法读取。LocSim会保留其文件，但不显示。"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "A break is needed after an hour of movement: 15 minutes standing still or 5 minutes on the real location. Possible again in %@." : {
       "comment" : "Routes: after an hour of movement the location has to rest; the time left until it may move again",
       "localizations" : {
@@ -942,6 +1085,53 @@
         }
       }
     },
+    "A route the person saved in LocSim" : {
+      "comment" : "App Intent parameter description",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine Route, die die Person in LocSim gesichert hat"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una ruta que la persona ha guardado en LocSim"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un itinéraire que la personne a enregistré dans LocSim"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un percorso che la persona ha salvato in LocSim"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Een route die de persoon in LocSim heeft bewaard"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uma rota que a pessoa salvou no LocSim"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用户在LocSim中保存的路线"
+          }
+        }
+      }
+    },
     "A route uses more battery than a location that stays in place: LocSim keeps sending new points, and the map follows along." : {
       "comment" : "Route sheet: battery note before starting a route",
       "localizations" : {
@@ -1077,6 +1267,53 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "正在进行的模拟将停止。要创建新的配对文件，需要使用配置脚本。"
+          }
+        }
+      }
+    },
+    "A saved route plays the same way again, under Favorites > Routes." : {
+      "comment" : "Save Route alert: message under the name field",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine gesicherte Route läuft später genauso ab, unter Favoriten > Routen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una ruta guardada se recorre igual más adelante, en Favoritos > Rutas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un itinéraire enregistré se rejoue à l’identique, dans Favoris > Itinéraires."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un percorso salvato si ripete allo stesso modo, in Preferiti > Percorsi."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Een bewaarde route loopt later precies zo, onder Favorieten > Routes."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uma rota salva é percorrida do mesmo jeito depois, em Favoritos > Rotas."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存的路线以后会以同样方式运行，位于“个人收藏 > 路线”。"
           }
         }
       }
@@ -2855,6 +3092,53 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "无法打开文件"
+          }
+        }
+      }
+    },
+    "Can't Open Route" : {
+      "comment" : "Saved route page: title when its file is gone or damaged",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Route kann nicht geöffnet werden"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se puede abrir la ruta"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible d’ouvrir l’itinéraire"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile aprire il percorso"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kan route niet openen"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não é possível abrir a rota"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法打开路线"
           }
         }
       }
@@ -5308,6 +5592,53 @@
         }
       }
     },
+    "Delete" : {
+      "comment" : "Saved routes: swipe action and menu item that deletes a route after asking",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Löschen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eliminar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elimina"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verwijder"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apagar"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "删除"
+          }
+        }
+      }
+    },
     "Delete DDI Files" : {
       "localizations" : {
         "de" : {
@@ -5354,6 +5685,53 @@
         }
       }
     },
+    "Delete Route" : {
+      "comment" : "Saved routes: button that deletes a route",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Route löschen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eliminar ruta"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer l’itinéraire"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elimina percorso"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verwijder route"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apagar Rota"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "删除路线"
+          }
+        }
+      }
+    },
     "Delete the DDI files?" : {
       "localizations" : {
         "de" : {
@@ -5396,6 +5774,100 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "要删除DDI文件吗？"
+          }
+        }
+      }
+    },
+    "Delete “%@”?" : {
+      "comment" : "Saved routes: question before deleting, with the route name",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„%@“ löschen?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Eliminar “%@”?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer « %@ » ?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eliminare “%@”?"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‘%@’ verwijderen?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apagar “%@”?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "删除“%@”？"
+          }
+        }
+      }
+    },
+    "Destination" : {
+      "comment" : "Saved route page: name of the place where the route ends",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ziel"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Destino"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Destination"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Destinazione"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bestemming"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Destino"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目的地"
           }
         }
       }
@@ -7681,6 +8153,53 @@
         }
       }
     },
+    "GPX Track" : {
+      "comment" : "Saved route: the way of a route saved from a GPX file, next to Straight Line, By Car, On Foot",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPX-Track"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Track GPX"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trace GPX"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Traccia GPX"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPX-track"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trilha GPX"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPX轨迹"
+          }
+        }
+      }
+    },
     "Haptics" : {
       "localizations" : {
         "de" : {
@@ -8936,6 +9455,53 @@
         }
       }
     },
+    "Keeps places and saved routes the same on all devices with your Apple Account. They stay in your iCloud; LocSim has no server." : {
+      "comment" : "Settings: footer under iCloud Sync",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hält Orte und gesicherte Routen auf allen Geräten mit deinem Apple Account gleich. Sie bleiben in deiner iCloud; LocSim hat keinen Server."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantiene iguales los lugares y las rutas guardadas en todos los dispositivos con tu cuenta de Apple. Se quedan en tu iCloud; LocSim no tiene servidor."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Garde les lieux et les itinéraires enregistrés identiques sur tous les appareils de votre compte Apple. Ils restent dans votre iCloud ; LocSim n’a pas de serveur."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantiene uguali luoghi e percorsi salvati su tutti i dispositivi con il tuo Account Apple. Restano nel tuo iCloud; LocSim non ha server."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Houdt plaatsen en bewaarde routes gelijk op alle apparaten met je Apple Account. Ze blijven in je iCloud; LocSim heeft geen server."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantém locais e rotas salvas iguais em todos os dispositivos com sua Conta Apple. Eles ficam no seu iCloud; o LocSim não tem servidor."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在使用你的Apple账户的所有设备上保持地点和已保存的路线一致。它们保存在你的iCloud中；LocSim没有服务器。"
+          }
+        }
+      }
+    },
     "Kilometers" : {
       "comment" : "Settings, Units: km and km/h",
       "localizations" : {
@@ -9724,6 +10290,53 @@
         }
       }
     },
+    "LocSim could not save the route. Check that there is free storage, then try again." : {
+      "comment" : "Save Route: the file could not be written",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim konnte die Route nicht sichern. Prüfe, ob noch Speicherplatz frei ist, und versuche es erneut."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim no pudo guardar la ruta. Comprueba que haya espacio libre y vuelve a intentarlo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim n’a pas pu enregistrer l’itinéraire. Vérifiez qu’il reste de l’espace de stockage, puis réessayez."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim non è riuscito a salvare il percorso. Controlla che ci sia spazio libero, poi riprova."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim kon de route niet bewaren. Controleer of er opslagruimte vrij is en probeer het opnieuw."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O LocSim não conseguiu salvar a rota. Verifique se há espaço livre e tente novamente."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim无法保存路线。请确认有可用的存储空间，然后再试一次。"
+          }
+        }
+      }
+    },
     "LocSim could not start its connection to this iPhone. Allow the VPN configuration when iOS asks and try again." : {
       "localizations" : {
         "de" : {
@@ -9905,6 +10518,100 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "LocSim随后会在“设置”中显示5分钟。出现提示时，请允许通知和本地网络访问。"
+          }
+        }
+      }
+    },
+    "LocSim keeps up to %lld routes. Delete one under Favorites > Routes to save this one." : {
+      "comment" : "Save Route: the limit of saved routes is reached, e.g. 100",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim sichert bis zu %lld Routen. Lösche eine unter Favoriten > Routen, um diese zu sichern."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim guarda hasta %lld rutas. Elimina una en Favoritos > Rutas para guardar esta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim conserve jusqu’à %lld itinéraires. Supprimez-en un dans Favoris > Itinéraires pour enregistrer celui-ci."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim conserva fino a %lld percorsi. Eliminane uno in Preferiti > Percorsi per salvare questo."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim bewaart tot %lld routes. Verwijder er een onder Favorieten > Routes om deze te bewaren."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O LocSim guarda até %lld rotas. Apague uma em Favoritos > Rotas para salvar esta."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim最多保存%lld条路线。请在“个人收藏 > 路线”中删除一条，再保存这条。"
+          }
+        }
+      }
+    },
+    "LocSim moves along %@." : {
+      "comment" : "Siri and Shortcuts dialog after a saved route started, with its name",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim folgt %@."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim sigue %@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim suit %@."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim segue %@."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim volgt %@."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O LocSim segue %@."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim正在沿%@移动。"
           }
         }
       }
@@ -11583,6 +12290,53 @@
         }
       }
     },
+    "No Routes" : {
+      "comment" : "Favorites > Routes, when there are none",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Routen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay rutas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun itinéraire"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessun percorso"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen routes"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhuma Rota"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无路线"
+          }
+        }
+      }
+    },
     "No suggestions. Tap Search to look it up." : {
       "localizations" : {
         "de" : {
@@ -12555,6 +13309,53 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "打开LocSim，按名称或地址查找地点并模拟其位置。也支持坐标和地图链接。"
+          }
+        }
+      }
+    },
+    "Opens LocSim, sets the first point of a saved route and moves along it at the speed it was saved with." : {
+      "comment" : "App Intent description; must not name Apple products",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffnet LocSim, setzt den ersten Punkt einer gesicherten Route und bewegt sich mit dem gesicherten Tempo an ihr entlang."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre LocSim, establece el primer punto de una ruta guardada y la recorre a la velocidad con la que se guardó."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvre LocSim, définit le premier point d’un itinéraire enregistré et le parcourt à la vitesse enregistrée."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apre LocSim, imposta il primo punto di un percorso salvato e lo segue alla velocità con cui è stato salvato."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opent LocSim, stelt het eerste punt van een bewaarde route in en volgt de route met de bewaarde snelheid."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre o LocSim, define o primeiro ponto de uma rota salva e a percorre na velocidade com que foi salva."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开LocSim，设定已保存路线的第一个点，并以保存时的速度沿路线移动。"
           }
         }
       }
@@ -15268,6 +16069,53 @@
         }
       }
     },
+    "Restore Removed Routes" : {
+      "comment" : "Settings: adds back the saved routes that iCloud removed on this device because they were deleted on another one",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entfernte Routen wiederherstellen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restaurar rutas eliminadas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restaurer les itinéraires supprimés"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ripristina i percorsi rimossi"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Herstel verwijderde routes"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restaurar Rotas Removidas"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "恢复已移除的路线"
+          }
+        }
+      }
+    },
     "Resume" : {
       "comment" : "Route bar: resumes the route",
       "localizations" : {
@@ -15409,6 +16257,53 @@
         }
       }
     },
+    "Route" : {
+      "comment" : "App Intent parameter: a saved route",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Route"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ruta"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Itinéraire"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Percorso"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Route"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rota"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "路线"
+          }
+        }
+      }
+    },
     "Route ended" : {
       "comment" : "VoiceOver announcement after End Route",
       "localizations" : {
@@ -15499,6 +16394,53 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已找到路线：%@"
+          }
+        }
+      }
+    },
+    "Route Not Saved" : {
+      "comment" : "Save Route: alert title when the file could not be written",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Route nicht gesichert"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ruta no guardada"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Itinéraire non enregistré"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Percorso non salvato"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Route niet bewaard"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rota Não Salva"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "路线未保存"
           }
         }
       }
@@ -15691,6 +16633,100 @@
         }
       }
     },
+    "Route saved" : {
+      "comment" : "VoiceOver after a route was saved",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Route gesichert"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ruta guardada"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Itinéraire enregistré"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Percorso salvato"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Route bewaard"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rota salva"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "路线已保存"
+          }
+        }
+      }
+    },
+    "Route Saved" : {
+      "comment" : "Save button after this route was saved; not tappable then",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Route gesichert"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ruta guardada"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Itinéraire enregistré"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Percorso salvato"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Route bewaard"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rota Salva"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "路线已保存"
+          }
+        }
+      }
+    },
     "Route waits for the device" : {
       "comment" : "Route bar title: a point did not reach the device, LocSim retries",
       "localizations" : {
@@ -15734,6 +16770,100 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "路线正在等待设备"
+          }
+        }
+      }
+    },
+    "Route, %@" : {
+      "comment" : "Name suggested for a saved route without place names, e.g. Route, 15 Dec 2026 at 14:20",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Route, %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ruta, %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Itinéraire, %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Percorso, %@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Route, %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rota, %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "路线，%@"
+          }
+        }
+      }
+    },
+    "Routes" : {
+      "comment" : "Favorites: switch between Places and Routes",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Routen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rutas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Itinéraires"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Percorsi"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Routes"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rotas"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "路线"
           }
         }
       }
@@ -16203,6 +17333,53 @@
         }
       }
     },
+    "Save a route in Move Here, from the route bar while it runs, or when you open a GPX track." : {
+      "comment" : "Favorites > Routes, when there are none; Move Here is the name of the route sheet",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sichere eine Route in „Hierhin bewegen“, in der Routenleiste während sie läuft oder beim Öffnen eines GPX-Tracks."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guarda una ruta en “Mover aquí”, desde la barra de ruta mientras está en curso o al abrir un track GPX."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistrez un itinéraire dans « Se déplacer ici », depuis la barre d’itinéraire pendant le trajet, ou en ouvrant une trace GPX."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salva un percorso in “Spostati qui”, dalla barra del percorso mentre è in corso o quando apri una traccia GPX."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bewaar een route in ‘Beweeg hierheen’, vanuit de routebalk terwijl hij loopt, of bij het openen van een GPX-track."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salve uma rota em “Mover até Aqui”, na barra da rota enquanto ela está em andamento ou ao abrir uma trilha GPX."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "可在“移动到此处”中、路线进行时在路线栏中，或打开GPX轨迹时保存路线。"
+          }
+        }
+      }
+    },
     "Save favorite" : {
       "localizations" : {
         "de" : {
@@ -16245,6 +17422,194 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "添加到个人收藏"
+          }
+        }
+      }
+    },
+    "Save Route" : {
+      "comment" : "Title of the alert that asks for the route name; VoiceOver label of the save button in the route bar",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Route sichern"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardar ruta"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistrer l’itinéraire"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salva percorso"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bewaar route"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salvar Rota"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存路线"
+          }
+        }
+      }
+    },
+    "Save Route…" : {
+      "comment" : "Button in Move Here and the GPX import: asks for a name, then saves the route",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Route sichern …"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardar ruta…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistrer l’itinéraire…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salva percorso…"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bewaar route…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salvar Rota…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存路线…"
+          }
+        }
+      }
+    },
+    "Saved" : {
+      "comment" : "Saved route page: label of the date it was saved",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gesichert"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardada"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistré"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salvato"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bewaard"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salva"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存时间"
+          }
+        }
+      }
+    },
+    "Saved Route" : {
+      "comment" : "App Intent entity type",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gesicherte Route"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ruta guardada"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Itinéraire enregistré"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Percorso salvato"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bewaarde route"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rota Salva"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已保存的路线"
           }
         }
       }
@@ -17132,6 +18497,53 @@
         }
       }
     },
+    "Share as GPX…" : {
+      "comment" : "Saved routes: shares the route as a GPX file",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Als GPX teilen …"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartir como GPX…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partager en GPX…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Condividi come GPX…"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deel als GPX…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartilhar como GPX…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "以GPX共享…"
+          }
+        }
+      }
+    },
     "Share…" : {
       "comment" : "Favorite context menu: shares this favorite as a GPX file",
       "localizations" : {
@@ -17221,6 +18633,53 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "不支持Google地图短链接。请打开链接，然后从浏览器拷贝完整地址。"
+          }
+        }
+      }
+    },
+    "Show" : {
+      "comment" : "Favorites: label of the Places/Routes switch, read by VoiceOver",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anzeigen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toon"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "显示"
           }
         }
       }
@@ -17879,6 +19338,53 @@
         }
       }
     },
+    "Start ${route}" : {
+      "comment" : "Shortcuts parameter summary",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${route} starten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iniciar ${route}"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Démarrer ${route}"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avvia ${route}"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start ${route}"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iniciar ${route}"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "开始${route}"
+          }
+        }
+      }
+    },
     "Start pairing" : {
       "localizations" : {
         "de" : {
@@ -17967,6 +19473,147 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "开始配对"
+          }
+        }
+      }
+    },
+    "Start Route" : {
+      "comment" : "Saved routes: sets the first point of the route and plays it; also the short title of the Shortcut",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Route starten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iniciar ruta"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Démarrer l’itinéraire"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avvia percorso"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start route"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iniciar Rota"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "开始路线"
+          }
+        }
+      }
+    },
+    "Start Route sets the first point of the route, then moves along it." : {
+      "comment" : "Saved route page: footer under Start Route",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„Route starten“ setzt den ersten Punkt der Route und bewegt sich dann an ihr entlang."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Iniciar ruta” establece el primer punto de la ruta y luego la recorre."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« Démarrer l’itinéraire » définit le premier point de l’itinéraire, puis le parcourt."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Avvia percorso” imposta il primo punto del percorso, poi lo segue."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‘Start route’ stelt het eerste punt van de route in en volgt de route daarna."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Iniciar Rota” define o primeiro ponto da rota e depois a percorre."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“开始路线”会先设定路线的第一个点，然后沿路线移动。"
+          }
+        }
+      }
+    },
+    "Start Saved Route" : {
+      "comment" : "App Intent title",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gesicherte Route starten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iniciar ruta guardada"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Démarrer un itinéraire enregistré"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avvia percorso salvato"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start bewaarde route"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iniciar Rota Salva"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "开始已保存的路线"
           }
         }
       }
@@ -19037,6 +20684,53 @@
         }
       }
     },
+    "The file of this route is gone or cannot be read." : {
+      "comment" : "Saved route page: why it cannot be opened",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Datei dieser Route fehlt oder kann nicht gelesen werden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El archivo de esta ruta no existe o no se puede leer."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le fichier de cet itinéraire a disparu ou ne peut pas être lu."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il file di questo percorso manca o non può essere letto."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Het bestand van deze route ontbreekt of kan niet worden gelezen."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O arquivo desta rota não existe mais ou não pode ser lido."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此路线的文件已不存在或无法读取。"
+          }
+        }
+      }
+    },
     "The file you picked stays where it was. It contains a key for this device; delete it if it is in iCloud Drive or another shared place." : {
       "comment" : "Settings, Pairing footer after importing a file picked in Files",
       "localizations" : {
@@ -19404,6 +21098,53 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "此iPhone上的所有最近位置都将被删除。"
+          }
+        }
+      }
+    },
+    "The route did not start. Open LocSim to see why." : {
+      "comment" : "Shortcut error: the saved route did not start",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Route ist nicht gestartet. Öffne LocSim, um den Grund zu sehen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La ruta no se ha iniciado. Abre LocSim para ver por qué."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’itinéraire n’a pas démarré. Ouvrez LocSim pour voir pourquoi."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il percorso non è partito. Apri LocSim per vedere perché."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De route is niet gestart. Open LocSim om te zien waarom."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A rota não foi iniciada. Abra o LocSim para ver o motivo."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "路线未开始。请打开LocSim查看原因。"
           }
         }
       }
@@ -19782,6 +21523,53 @@
         }
       }
     },
+    "This route is no longer saved in LocSim." : {
+      "comment" : "Shortcut error: the saved route was deleted",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Route ist in LocSim nicht mehr gesichert."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta ruta ya no está guardada en LocSim."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cet itinéraire n’est plus enregistré dans LocSim."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Questo percorso non è più salvato in LocSim."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deze route is niet meer bewaard in LocSim."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta rota não está mais salva no LocSim."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim中已不再保存此路线。"
+          }
+        }
+      }
+    },
     "Time spent standing is left out." : {
       "comment" : "GPX import: a track with times plays without its stops",
       "localizations" : {
@@ -19966,6 +21754,147 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "要继续，请在LocSim设置中打开“在后台保持位置”。"
+          }
+        }
+      }
+    },
+    "To start a route, allow location access for LocSim in Settings." : {
+      "comment" : "Shortcut error: a route needs location access, given in the iOS Settings",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erlaube LocSim zum Starten einer Route den Standortzugriff in den Einstellungen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para iniciar una ruta, permite el acceso a la ubicación para LocSim en Ajustes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour démarrer un itinéraire, autorisez l’accès à la position pour LocSim dans Réglages."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Per avviare un percorso, consenti a LocSim l’accesso alla posizione in Impostazioni."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sta locatietoegang toe voor LocSim in Instellingen om een route te starten."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para iniciar uma rota, permita o acesso à localização para o LocSim em Ajustes."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要开始路线，请在“设置”中允许LocSim访问位置。"
+          }
+        }
+      }
+    },
+    "To start a route, turn on Keep Location in Background in LocSim’s settings." : {
+      "comment" : "Shortcut error: a route needs this setting of LocSim (same name as there)",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schalte zum Starten einer Route „Standort im Hintergrund halten“ in den Einstellungen von LocSim ein."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para iniciar una ruta, activa “Mantener la ubicación en segundo plano” en los ajustes de LocSim."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour démarrer un itinéraire, activez « Garder la position en arrière-plan » dans les réglages de LocSim."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Per avviare un percorso, attiva “Mantieni la posizione in background” nelle impostazioni di LocSim."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zet ‘Locatie op achtergrond behouden’ aan in de instellingen van LocSim om een route te starten."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para iniciar uma rota, ative “Manter Localização em Segundo Plano” nos ajustes do LocSim."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要开始路线，请在LocSim设置中打开“在后台保持位置”。"
+          }
+        }
+      }
+    },
+    "Too Many Routes" : {
+      "comment" : "Save Route: alert title when the limit of saved routes is reached",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zu viele Routen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demasiadas rutas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trop d’itinéraires"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Troppi percorsi"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Te veel routes"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rotas Demais"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "路线过多"
           }
         }
       }
