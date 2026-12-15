@@ -79,6 +79,13 @@ enum Defaults {
             SettingsKey.liveActivity: true,
         ])
     }
+
+    /// The in-app survey is gone; answers that were never sent and its flags go with it.
+    static func removeSurveyLeftovers() {
+        for key in ["surveyOffered", "surveySent", "surveyClosed", "surveySender", "surveyDraft"] {
+            UserDefaults.standard.removeObject(forKey: key)
+        }
+    }
 }
 
 struct Favorite: Codable, Identifiable, Hashable {

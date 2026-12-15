@@ -13,6 +13,7 @@ struct LocSimApp: App {
     init() {
         LocSimShortcuts.updateAppShortcutParameters()
         FavoriteExport.removeOldFiles()
+        Defaults.removeSurveyLeftovers()
     }
 
     var body: some Scene {
