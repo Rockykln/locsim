@@ -30,7 +30,8 @@ struct RouteSummary: Identifiable, Equatable, Sendable {
 
 /// Saved routes, one file each in Application Support/Routes, so one damaged file never costs
 /// the others. Included in the device's backups. A file that cannot be read is moved to
-/// Routes/Unreadable and never written over or deleted.
+/// Routes/Unreadable and never written over or deleted; a route deleted on another device goes
+/// to Routes/RemovedByICloud until it is restored.
 @MainActor
 final class RouteStore: ObservableObject {
     static let shared = RouteStore()
@@ -47,6 +48,8 @@ final class RouteStore: ObservableObject {
     @Published private(set) var items: [RouteSummary] = []
     /// Files moved aside because they could not be read.
     @Published private(set) var unreadable = 0
+    /// Routes that iCloud removed here because they were deleted on another device.
+    @Published private(set) var removedByICloud = 0
     @Published private(set) var isLoaded = false
 
     private let folder: URL
@@ -60,7 +63,10 @@ final class RouteStore: ObservableObject {
             isLoaded = true
             return
         }
-        loading = Task { await reload() }
+        loading = Task {
+            await reload()
+            RouteSync.shared.start()
+        }
     }
 
     /// The first read of the folder; changes wait for it, so it cannot drop a route added meanwhile.
@@ -71,14 +77,20 @@ final class RouteStore: ObservableObject {
     func reload() async {
         guard !Demo.isOn else { return }
         let folder = self.folder
-        let (loaded, failed) = await Task.detached(priority: .utility) { Self.readAll(in: folder) }.value
-        items = loaded.sorted { $0.created > $1.created }
-        unreadable = failed
+        let found = await Task.detached(priority: .utility) { Self.readAll(in: folder) }.value
+        items = found.routes.sorted { $0.created > $1.created }
+        unreadable = found.unreadable
+        removedByICloud = found.removed
         isLoaded = true
         listChanged()
     }
 
     var isFull: Bool { items.count >= Self.limit }
+
+    func becameActive() {
+        guard isLoaded else { return }
+        RouteSync.shared.becameActive()
+    }
 
     /// For Shortcuts, which may run right after launch.
     func waitUntilLoaded() async { await loading?.value }
@@ -106,6 +118,7 @@ final class RouteStore: ObservableObject {
         items.removeAll { $0.id == route.id }
         items.insert(RouteSummary(route), at: 0)
         listChanged()
+        RouteSync.shared.localSave(route.id)
         return .added
     }
 
@@ -129,6 +142,7 @@ final class RouteStore: ObservableObject {
         items[index].name = name
         items[index].modified = now
         listChanged()
+        RouteSync.shared.localSave(id)
     }
 
     func delete(_ id: UUID) {
@@ -143,7 +157,77 @@ final class RouteStore: ObservableObject {
         }
         items.removeAll { $0.id == id }
         listChanged()
+        RouteSync.shared.localDelete(id)
     }
+
+    // MARK: - iCloud
+
+    /// A route from iCloud, written without sending it back. False when the one here is newer.
+    func applyFromICloud(_ route: SavedRoute) async -> Bool {
+        await loading?.value
+        if let local = items.first(where: { $0.id == route.id }), local.modified > route.modified { return false }
+        let url = file(route.id)
+        let folder = self.folder
+        guard await Task.detached(priority: .utility, operation: { Self.write(route, to: url, in: folder) }).value
+        else { return true }
+        items.removeAll { $0.id == route.id }
+        let index = items.firstIndex { $0.created < route.created } ?? items.endIndex
+        items.insert(RouteSummary(route), at: index)
+        listChanged()
+        return true
+    }
+
+    /// Deleted on another device: moved aside here, never deleted.
+    func removeByICloud(_ id: UUID) async {
+        await loading?.value
+        let url = file(id)
+        let removed = removedFolder
+        let moved = await Task.detached(priority: .utility) { () -> Bool in
+            guard FileManager.default.fileExists(atPath: url.path) else { return true }
+            do {
+                try FileManager.default.createDirectory(at: removed, withIntermediateDirectories: true)
+                let target = removed.appendingPathComponent(url.lastPathComponent)
+                // An older copy of the same route, removed before, makes room.
+                try? FileManager.default.removeItem(at: target)
+                try FileManager.default.moveItem(at: url, to: target)
+                return true
+            } catch {
+                Self.log.error("could not move a route removed by iCloud: \(error.localizedDescription, privacy: .public)")
+                return false
+            }
+        }.value
+        guard moved else { return }
+        items.removeAll { $0.id == id }
+        removedByICloud = Self.count(in: removed)
+        listChanged()
+    }
+
+    /// Puts the routes iCloud removed back in the list, which sends them to iCloud again.
+    func restoreRemovedByICloud() async {
+        guard !Demo.isOn else { return }
+        await loading?.value
+        let folder = self.folder
+        let removed = removedFolder
+        let restored = await Task.detached(priority: .userInitiated) { () -> [UUID] in
+            let files = (try? FileManager.default.contentsOfDirectory(at: removed, includingPropertiesForKeys: nil)) ?? []
+            var ids: [UUID] = []
+            for url in files where url.pathExtension == "json" {
+                let target = folder.appendingPathComponent(url.lastPathComponent)
+                // Saved again meanwhile: the copy in the list is the newer one.
+                if FileManager.default.fileExists(atPath: target.path) {
+                    try? FileManager.default.removeItem(at: url)
+                    continue
+                }
+                guard (try? FileManager.default.moveItem(at: url, to: target)) != nil else { continue }
+                if let id = UUID(uuidString: url.deletingPathExtension().lastPathComponent) { ids.append(id) }
+            }
+            return ids
+        }.value
+        await reload()
+        for id in restored { RouteSync.shared.localSave(id) }
+    }
+
+    private var removedFolder: URL { folder.appendingPathComponent("RemovedByICloud", isDirectory: true) }
 
     private func file(_ id: UUID) -> URL {
         folder.appendingPathComponent(id.uuidString).appendingPathExtension("json")
@@ -151,7 +235,17 @@ final class RouteStore: ObservableObject {
 
     // MARK: - Files, off the main thread
 
-    nonisolated private static func readAll(in folder: URL) -> ([RouteSummary], Int) {
+    private struct Found: Sendable {
+        let routes: [RouteSummary]
+        let unreadable: Int
+        let removed: Int
+    }
+
+    nonisolated private static func count(in folder: URL) -> Int {
+        ((try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)) ?? []).count
+    }
+
+    nonisolated private static func readAll(in folder: URL) -> Found {
         let files = (try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)) ?? []
         var summaries: [RouteSummary] = []
         var failed = 0
@@ -167,9 +261,9 @@ final class RouteStore: ObservableObject {
             }
         }
         // Moved aside earlier and still there: the count stays visible until they are gone.
-        let aside = (try? FileManager.default.contentsOfDirectory(
-            at: folder.appendingPathComponent("Unreadable", isDirectory: true), includingPropertiesForKeys: nil)) ?? []
-        return (summaries, max(failed, aside.count))
+        let aside = count(in: folder.appendingPathComponent("Unreadable", isDirectory: true))
+        let removed = count(in: folder.appendingPathComponent("RemovedByICloud", isDirectory: true))
+        return Found(routes: summaries, unreadable: max(failed, aside), removed: removed)
     }
 
     nonisolated private static func read(_ url: URL) -> SavedRoute? {

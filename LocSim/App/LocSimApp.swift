@@ -31,6 +31,8 @@ struct LocSimApp: App {
             switch phase {
             case .active:
                 WhatsNew.noteForeground()
+                // Loads the saved routes, which starts their iCloud sync, or fetches what changed meanwhile.
+                RouteStore.shared.becameActive()
                 Task { await session.becameActive() }
             case .background:
                 WhatsNew.noteBackground()

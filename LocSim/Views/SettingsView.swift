@@ -26,6 +26,7 @@ struct SettingsView: View {
     @AppStorage(SettingsKey.recentsEnabled) private var recentsEnabled = true
     @AppStorage(SettingsKey.liveActivity) private var liveActivity = true
     @AppStorage(SettingsKey.iCloudFavorites) private var iCloudFavorites = false
+    @ObservedObject private var routes = RouteStore.shared
     @ObservedObject private var favorites = FavoriteList.shared
 
     @State private var importing = false
@@ -334,7 +335,13 @@ struct SettingsView: View {
                 item("iCloud Sync", "icloud.fill", .blue)
             }
             .onChange(of: iCloudFavorites) { _, on in
-                if on { FavoriteSync.turnedOn(FavoriteList.shared) } else { FavoriteSync.turnedOff() }
+                if on {
+                    FavoriteSync.turnedOn(FavoriteList.shared)
+                    RouteSync.shared.turnedOn()
+                } else {
+                    FavoriteSync.turnedOff()
+                    RouteSync.shared.turnedOff()
+                }
             }
             if !favorites.removedByICloud.isEmpty {
                 Button {
@@ -345,8 +352,19 @@ struct SettingsView: View {
                 }
                 .foregroundStyle(.primary)
             }
+            if routes.removedByICloud > 0 {
+                Button {
+                    Task { await routes.restoreRemovedByICloud() }
+                } label: {
+                    item("Restore Removed Routes", "arrow.uturn.backward", .orange,
+                         value: "\(routes.removedByICloud)")
+                }
+                .foregroundStyle(.primary)
+            }
         } header: {
             Text("Favorites")
+        } footer: {
+            Text("Keeps places and saved routes the same on all devices with your Apple Account. They stay in your iCloud; LocSim has no server.")
         }
     }
 
