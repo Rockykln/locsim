@@ -53,14 +53,6 @@ enum SettingsKey {
     static let iCloudFavoritesDeleted = "iCloudFavoritesDeletedBeforeJoin"
     /// Favorites that a change from iCloud removed on this device, to restore them.
     static let favoritesRemovedByICloud = "favoritesRemovedByICloud"
-    /// Survey: shown once by itself; sent from this installation; ended by the server.
-    static let surveyOffered = "surveyOffered"
-    static let surveySent = "surveySent"
-    static let surveyClosed = "surveyClosed"
-    /// Random ID that lets the server take one set of answers per installation.
-    static let surveySender = "surveySender"
-    /// Answers not sent yet.
-    static let surveyDraft = "surveyDraft"
 }
 
 enum Defaults {
@@ -86,6 +78,13 @@ enum Defaults {
             SettingsKey.recentsEnabled: true,
             SettingsKey.liveActivity: true,
         ])
+    }
+
+    /// The in-app survey is gone; answers that were never sent and its flags go with it.
+    static func removeSurveyLeftovers() {
+        for key in ["surveyOffered", "surveySent", "surveyClosed", "surveySender", "surveyDraft"] {
+            UserDefaults.standard.removeObject(forKey: key)
+        }
     }
 }
 

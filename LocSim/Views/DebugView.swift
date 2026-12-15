@@ -50,15 +50,6 @@ struct DebugView: View {
             }
             Section {
                 Button {
-                    Survey.reset()
-                } label: {
-                    Text(verbatim: "Reset survey")
-                }
-            } footer: {
-                Text(verbatim: "Offers the survey again at the next launch, as if it was never offered or sent, with a new sender. Apple's DeviceCheck still lets each iPhone send once; builds run from Xcode invite on every launch, can send again and mark their answers as test answers.")
-            }
-            Section {
-                Button {
                     Clipboard.copy(lines.joined(separator: "\n"))
                     copied += 1
                     copiedAt = Date()
@@ -85,7 +76,7 @@ struct DebugView: View {
     }
 
     private var lines: [String] {
-        [ProcessStats.appLine, ProcessStats.buildLine, sampler.line] + session.debugLines() + [MapOffset.debugLine, Survey.debugLine]
+        [ProcessStats.appLine, ProcessStats.buildLine, sampler.line] + session.debugLines() + [MapOffset.debugLine]
     }
 }
 #endif

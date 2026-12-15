@@ -13,6 +13,7 @@ struct LocSimApp: App {
     init() {
         LocSimShortcuts.updateAppShortcutParameters()
         FavoriteExport.removeOldFiles()
+        Defaults.removeSurveyLeftovers()
     }
 
     var body: some Scene {
@@ -30,7 +31,6 @@ struct LocSimApp: App {
             switch phase {
             case .active:
                 WhatsNew.noteForeground()
-                Survey.removeLeftovers()
                 Task { await session.becameActive() }
             case .background:
                 WhatsNew.noteBackground()

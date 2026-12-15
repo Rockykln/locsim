@@ -6,7 +6,7 @@ enum WhatsNew {
     static let version = 5
 
     // Builds run from Xcode show it on every launch, to try it out.
-    private(set) static var shownThisLaunch = false
+    private static var shownThisLaunch = false
 
     @MainActor static var isDue: Bool {
         guard !Demo.isOn, !shownThisLaunch else { return false }
