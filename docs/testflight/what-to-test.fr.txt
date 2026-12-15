@@ -1,11 +1,7 @@
-Le build 16 crée le fichier de jumelage directement sur l’iPhone sous iOS 27, ajoute une commande pour le Centre de contrôle à partir d’iOS 26 et corrige des plantages et d’autres problèmes. Vos favoris et réglages sont conservés.
+Le build 18 est la version 1.1. La version 1.0 arrive sur l’App Store ; TestFlight continue et reçoit les nouvelles fonctions avant l’App Store. Le build 18 a les mêmes fonctions que le build 16. Vos favoris et réglages sont conservés.
 
-À tester :
-- iOS 27 : « Jumeler sur cet iPhone », dans les étapes de configuration ou dans LocSim sous Réglages > Jumelage. Avec le mode développeur activé, touchez « Lancer le jumelage », ouvrez Réglages > Confidentialité et sécurité > Mode développeur, touchez LocSim, puis saisissez votre code d’accès et le code à 6 chiffres de LocSim. Touchez ensuite « Vérifier le fichier de jumelage » et définissez une position.
-- iOS 26 et ultérieur : la commande « Position simulée » du Centre de contrôle (touchez +, puis « Ajouter une commande », et recherchez LocSim). Activée, elle simule à nouveau la dernière position et ouvre LocSim ; désactivée, elle rétablit la position réelle sans ouvrir LocSim.
-- Itinéraires : pendant que la carte suit le point en mouvement, zoomer ou faire pivoter la carte arrête le suivi ; avant, la carte revenait en arrière.
-- Mode développeur : s’il est désactivé, LocSim l’indique désormais (LS-304) et explique comment l’activer, au lieu d’échouer à installer l’image disque avec LS-302.
+Le sondage est terminé. Merci à toutes celles et ceux qui ont répondu ! Les réponses jamais envoyées sont supprimées de l’iPhone.
 
-Corrigé : LocSim pouvait se fermer depuis une liste, par exemple dans les réglages ; les noms et heures GPX écrits en CDATA ainsi que les heures sans fuseau horaire sont désormais lus ; l’export d’un favori dont le nom contient beaucoup d’emoji ; en ouvrant rapidement deux fichiers GPX, le mauvais s’affichait ; tous les favoris qu’une liste iCloud supprime sont conservés pour « Restaurer les favoris supprimés » ; en Chine, LocSim ne détermine plus si la carte est décalée qu’à partir de deux positions distinctes.
+Merci de tester comme avant : définir et effacer une position, les itinéraires, les favoris, les widgets et l’activité en direct.
 
 En cas de problème, touchez la ligne d’état, choisissez « Copier les détails » et envoyez-le avec votre feedback. En Chine, envoyez aussi les infos de débogage (touchez Commit sept fois dans les réglages) ; elles montrent ce que LocSim a déterminé sur la carte.

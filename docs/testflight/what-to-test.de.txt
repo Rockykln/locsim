@@ -1,11 +1,7 @@
-Build 16 erstellt die Pairing-Datei unter iOS 27 direkt auf dem iPhone, bringt ab iOS 26 einen Schalter fürs Kontrollzentrum und behebt Abstürze und weitere Probleme. Deine Favoriten und Einstellungen bleiben erhalten.
+Build 18 ist Version 1.1. Version 1.0 kommt in den App Store; TestFlight geht weiter und bekommt neue Funktionen vor dem App Store. Build 18 kann dasselbe wie Build 16. Deine Favoriten und Einstellungen bleiben erhalten.
 
-Bitte testen:
-- iOS 27: „Auf diesem iPhone koppeln“, in den Einrichtungsschritten oder in LocSim unter Einstellungen > Pairing. Bei eingeschaltetem Entwicklermodus auf „Kopplung starten“ tippen, Einstellungen > Datenschutz & Sicherheit > Entwicklermodus öffnen, auf LocSim tippen und dann den Gerätecode und den 6-stelligen Code von LocSim eingeben. Danach auf „Pairing-Datei prüfen“ tippen und einen Standort setzen.
-- Ab iOS 26: der Schalter „Simulierter Standort“ im Kontrollzentrum (auf + tippen, dann „Steuerelement hinzufügen“ und nach LocSim suchen). Ein setzt den letzten Standort erneut und öffnet LocSim; Aus stellt den echten Standort wieder her, ohne LocSim zu öffnen.
-- Routen: Während die Karte dem fahrenden Punkt folgt, beendet Zoomen oder Drehen der Karte das Folgen; vorher sprang die Karte zurück.
-- Entwicklermodus: Ist er aus, sagt LocSim das jetzt (LS-304) und wie man ihn einschaltet, statt mit LS-302 am Installieren des Disk Image zu scheitern.
+Die Umfrage ist vorbei. Danke an alle, die mitgemacht haben! Antworten, die nie gesendet wurden, werden vom iPhone gelöscht.
 
-Behoben: LocSim konnte sich aus einer Liste heraus schließen, zum Beispiel in den Einstellungen; Namen und Zeiten in GPX-Dateien als CDATA sowie Zeiten ohne Zeitzone werden jetzt gelesen; Export eines Favoriten mit vielen Emoji im Namen; beim schnellen Öffnen von zwei GPX-Dateien wurde die falsche gezeigt; alle Favoriten, die eine Liste aus iCloud entfernt, bleiben für „Entfernte Favoriten wiederherstellen“ erhalten; in China entscheidet LocSim nur noch anhand von zwei verschiedenen Standortmessungen, ob die Karte verschoben ist.
+Bitte teste wie bisher: Standort setzen und zurücksetzen, Routen, Favoriten, die Widgets und die Live-Aktivität.
 
 Wenn etwas schiefgeht, tippe auf die Statuszeile, wähle „Details kopieren“ und schick es mit deinem Feedback. In China bitte auch die Debug-Infos mitschicken (in den Einstellungen siebenmal auf „Commit“ tippen); sie zeigen, was LocSim über die Karte herausgefunden hat.
