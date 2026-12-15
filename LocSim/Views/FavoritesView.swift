@@ -16,6 +16,7 @@ struct FavoritesView: View, Equatable {
     @State private var editMode: EditMode = .inactive
     @AppStorage(SettingsKey.haptics) private var haptics = true
     @State private var part = Part.places
+    @State private var removing: Favorite?
     let onSelect: (Favorite) -> Void
     let onStartRoute: (SavedRoute) -> Void
 
@@ -44,11 +45,12 @@ struct FavoritesView: View, Equatable {
                 }
             })
             .safeAreaInset(edge: .top, spacing: 0) {
-                Picker("Show", selection: $part) {
-                    Text("Places").tag(Part.places)
-                    Text("Routes").tag(Part.routes)
-                }
-                .pickerStyle(.segmented)
+                // Glass, like the way picker of Move Here: the system's solid white selection stood
+                // out on the half open sheet in dark mode.
+                GlassSegments(title: "Show", selection: $part, options: [
+                    (value: Part.places, label: "Places"),
+                    (value: Part.routes, label: "Routes"),
+                ])
                 .padding(.horizontal)
                 .padding(.vertical, 8)
                 .disabled(editMode.isEditing)
@@ -64,6 +66,17 @@ struct FavoritesView: View, Equatable {
                 TextField("Name", text: $newName)
                 Button("Save") { rename() }
                 Button("Cancel", role: .cancel) { renaming = nil }
+            }
+            .alert(
+                removing.map { String(localized: "Remove “\($0.name)” from favorites?") } ?? "",
+                isPresented: Binding(get: { removing != nil }, set: { if !$0 { removing = nil } }),
+                presenting: removing
+            ) { favorite in
+                Button("Remove", role: .destructive) {
+                    favorites.items.removeAll { $0.id == favorite.id }
+                    AccessibilityNotification.Announcement(String(localized: "Favorite removed")).post()
+                }
+                Button("Cancel", role: .cancel) {}
             }
             .alert("Export Failed", isPresented: $exportFailed) {
                 Button("OK", role: .cancel) {}
@@ -157,12 +170,14 @@ struct FavoritesView: View, Equatable {
                     row(favorite)
                 }
                 .buttonStyle(.plain)
-                .listRowBackground(Color(.secondarySystemGroupedBackground))
-                // No full swipe: a long swipe would remove the favorite without asking, also on the
-                // other devices through iCloud, while the star asks first.
+                // The sheet's own glass, except while editing: a row lifted to reorder showed as a
+                // dark rectangle without a background of its own.
+                .listRowBackground(editMode.isEditing ? Color(.secondarySystemGroupedBackground) : nil)
+                // No full swipe, and Remove asks first, as the star and saved routes do: a removed
+                // favorite also goes from the other devices through iCloud.
                 .swipeActions(edge: .trailing, allowsFullSwipe: false) {
                     Button(role: .destructive) {
-                        favorites.items.removeAll { $0.id == favorite.id }
+                        removing = favorite
                     } label: {
                         Label("Remove", systemImage: "trash")
                     }
@@ -192,7 +207,7 @@ struct FavoritesView: View, Equatable {
                         Label("Rename", systemImage: "pencil")
                     }
                     Button(role: .destructive) {
-                        favorites.items.removeAll { $0.id == favorite.id }
+                        removing = favorite
                     } label: {
                         Label("Remove", systemImage: "trash")
                     }

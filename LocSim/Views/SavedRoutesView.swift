@@ -73,7 +73,6 @@ struct SavedRoutesList: View {
                     } label: {
                         row(summary)
                     }
-                    .listRowBackground(Color(.secondarySystemGroupedBackground))
                     // No full swipe, as for places: a long swipe would delete without asking.
                     .swipeActions(edge: .trailing, allowsFullSwipe: false) {
                         Button(role: .destructive) {
