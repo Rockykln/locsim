@@ -22,7 +22,7 @@ struct SetFavoriteTool: AppIntent {
 
     @MainActor
     func perform() async throws -> some IntentResult & ProvidesDialog {
-        var intent = SetFavoriteIntent()
+        let intent = SetFavoriteIntent()
         intent.favorite = favorite
         return try await intent.perform()
     }
@@ -43,7 +43,7 @@ struct SetPlaceTool: AppIntent {
 
     @MainActor
     func perform() async throws -> some IntentResult & ProvidesDialog {
-        var intent = SetPlaceIntent()
+        let intent = SetPlaceIntent()
         intent.place = place
         return try await intent.perform()
     }
@@ -64,7 +64,7 @@ struct SetCoordinatesTool: AppIntent {
 
     @MainActor
     func perform() async throws -> some IntentResult & ProvidesDialog {
-        var intent = SetCoordinatesIntent()
+        let intent = SetCoordinatesIntent()
         intent.coordinates = coordinates
         return try await intent.perform()
     }

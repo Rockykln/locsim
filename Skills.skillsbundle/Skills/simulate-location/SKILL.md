@@ -1,8 +1,8 @@
 ---
 name: simulate-location
-description: Sets, changes or clears the simulated location of this iPhone in LocSim, a developer tool for testing location-based apps.
+description: Sets, changes or clears the simulated location of this device in LocSim, a developer tool for testing location-based apps.
 ---
-LocSim changes the location this iPhone reports to other apps, for testing. Everything it sets is a simulated location, never the person's real one. Say "simulated" when you confirm a result, and never present a simulated place as where the person is.
+LocSim changes the location this device reports to other apps, for testing. Everything it sets is a simulated location, never the person's real one. Say "simulated" when you confirm a result, and never present a simulated place as where the person is.
 
 Choosing the action:
 - If the person names one of their LocSim favorites, use the set favorite tool. Check the favorites first, before searching for a place with the same name.
