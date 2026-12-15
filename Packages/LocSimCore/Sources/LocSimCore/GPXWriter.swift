@@ -1,6 +1,6 @@
 import Foundation
 
-/// GPX 1.1 with one waypoint per place, as Xcode and map apps read it.
+/// GPX 1.1 as Xcode and map apps read it: one waypoint per place, or one track.
 public enum GPXWriter {
     public struct Place: Equatable, Sendable {
         public var name: String
@@ -32,6 +32,43 @@ public enum GPXWriter {
         lines.append("</gpx>")
         return lines.joined(separator: "\n") + "\n"
     }
+
+    /// One track with a time stamp on every point, so the speeds come back when the file is
+    /// opened again, in LocSim or in Xcode. `times` are seconds from `start`, one per point.
+    public static func track(title: String, points: [GeoPoint], times: [Double], start: Date) -> String {
+        var lines = [
+            #"<?xml version="1.0" encoding="UTF-8"?>"#,
+            #"<gpx version="1.1" creator="LocSim" xmlns="http://www.topografix.com/GPX/1/1">"#,
+        ]
+        let heading = text(title)
+        if !heading.isEmpty {
+            lines += ["  <metadata>", "    <name>\(heading)</name>", "  </metadata>"]
+        }
+        lines.append("  <trk>")
+        if !heading.isEmpty { lines.append("    <name>\(heading)</name>") }
+        lines.append("    <trkseg>")
+        for (i, point) in points.enumerated() {
+            let place = Place(name: "", latitude: point.latitude, longitude: point.longitude)
+            guard isValid(place) else { continue }
+            lines.append(#"      <trkpt lat="\#(number(point.latitude))" lon="\#(longitude(point.longitude))">"#)
+            if i < times.count, times[i].isFinite {
+                lines.append("        <time>\(timeStamp(start.addingTimeInterval(times[i])))</time>")
+            }
+            lines.append("      </trkpt>")
+        }
+        lines += ["    </trkseg>", "  </trk>", "</gpx>"]
+        return lines.joined(separator: "\n") + "\n"
+    }
+
+    /// UTC with milliseconds: whole seconds would merge close points at high speed.
+    static func timeStamp(_ date: Date) -> String { stampFormatter.string(from: date) }
+
+    private static let stampFormatter: ISO8601DateFormatter = {
+        let formatter = ISO8601DateFormatter()
+        formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        formatter.timeZone = TimeZone(identifier: "UTC")
+        return formatter
+    }()
 
     /// Always a dot and 7 decimals (about 1 cm), whatever the display setting or the locale.
     static func number(_ value: Double) -> String {
