@@ -196,10 +196,10 @@ private extension View {
             }
             Button("Cancel", role: .cancel) { renaming.wrappedValue = nil }
         }
-        .confirmationDialog(
+        // An alert like the other questions before deleting; a dialog would show as a narrow popover in a list.
+        .alert(
             deleting.wrappedValue.map { String(localized: "Delete “\($0.name)”?") } ?? "",
             isPresented: Binding(get: { deleting.wrappedValue != nil }, set: { if !$0 { deleting.wrappedValue = nil } }),
-            titleVisibility: .visible,
             presenting: deleting.wrappedValue
         ) { target in
             Button("Delete Route", role: .destructive) {
