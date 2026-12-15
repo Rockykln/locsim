@@ -163,7 +163,7 @@ struct GPXImportView: View {
                 Button {
                     saving = true
                 } label: {
-                    Label(saved ? "Route Saved" : "Save Route…", systemImage: saved ? "checkmark" : "square.and.arrow.down")
+                    Label(saved ? "Route Saved" : "Save Route…", systemImage: saved ? "bookmark.fill" : "bookmark")
                         .foregroundStyle(Self.buttonStyle(canSave))
                 }
                 .disabled(!canSave)

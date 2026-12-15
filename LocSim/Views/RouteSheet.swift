@@ -179,7 +179,7 @@ struct RouteSheet: View {
                             saving = true
                         } label: {
                             Label(savedPlan == planKey ? "Route Saved" : "Save Route…",
-                                  systemImage: savedPlan == planKey ? "checkmark" : "square.and.arrow.down")
+                                  systemImage: savedPlan == planKey ? "bookmark.fill" : "bookmark")
                         }
                         .disabled(savedPlan == planKey)
                     }
@@ -487,16 +487,24 @@ struct RouteBar: View {
                 Text(speedLabel(current))
                     .font(.caption.monospacedDigit())
                     .foregroundStyle(.secondary)
+                // A bookmark, like the star of a favorite: filled once the route is saved. A plain
+                // checkmark next to the speed read as a confirmation of the speed.
                 if !Demo.isOn {
-                    Button {
-                        saving = true
-                    } label: {
-                        Image(systemName: isSaved(current) ? "checkmark" : "square.and.arrow.down")
+                    if isSaved(current) {
+                        Image(systemName: "bookmark.fill")
                             .font(.subheadline)
+                            .foregroundStyle(.tint)
+                            .accessibilityLabel(Text("Route Saved"))
+                    } else {
+                        Button {
+                            saving = true
+                        } label: {
+                            Image(systemName: "bookmark")
+                                .font(.subheadline)
+                        }
+                        .buttonStyle(.borderless)
+                        .accessibilityLabel(Text("Save Route"))
                     }
-                    .buttonStyle(.borderless)
-                    .disabled(isSaved(current))
-                    .accessibilityLabel(Text(isSaved(current) ? "Route Saved" : "Save Route"))
                 }
             }
             ProgressView(value: traveled, total: max(length, 1))
