@@ -571,6 +571,7 @@ final class SimulationSession: ObservableObject {
             // Whether the map is offset shows best at a simulated place in mainland China.
             if ChinaOffset.isInMainland(coordinate.geo) { MapOffsetProbe.shared.start() }
             recents.add(coordinate, name: name)
+            RatingPrompt.shared.noteSet()
             // The setting may have been turned off while connecting.
             if UserDefaults.standard.bool(forKey: SettingsKey.keepAlive) { keepAlive.start() } else { keepAlive.stop() }
             startResend()
