@@ -326,37 +326,41 @@ struct SavedRouteDetail: View {
 }
 
 extension SavedRouteDetail {
-    /// Start or end with its name, if it has one, and its coordinates; a long press copies them
-    /// or adds the point to the favorites.
+    /// Start or end by name; the coordinates show only in the menu of a long press, which copies
+    /// them or adds the point to the favorites.
     private func endPoint(_ title: LocalizedStringKey, name: String?, at c: CLLocationCoordinate2D) -> some View {
         LabeledContent {
-            VStack(alignment: .trailing, spacing: 2) {
-                if let name { Text(name) }
-                Text(CoordinateParser.format(c))
-                    .font(.caption.monospacedDigit())
-                    .accessibilityLabel(CoordinateParser.spoken(c))
-            }
-            .multilineTextAlignment(.trailing)
+            Text(name ?? String(localized: "Dropped pin"))
+                .multilineTextAlignment(.trailing)
         } label: {
             Text(title)
         }
         .contentShape(Rectangle())
         .contextMenu {
-            Button {
-                copy(c)
-            } label: {
-                Label("Copy Coordinates", systemImage: "doc.on.doc")
-            }
-            if favorites.favorite(at: c) == nil {
-                Button {
-                    favoriteName = name ?? ""
-                    naming = c
-                } label: {
-                    Label("Add to Favorites", systemImage: "star")
-                }
+            Section {
+                menuItems(name: name, at: c)
+            } header: {
+                Text(verbatim: CoordinateParser.format(c))
             }
         }
         .accessibilityAction(named: "Copy Coordinates") { copy(c) }
+    }
+
+    @ViewBuilder
+    private func menuItems(name: String?, at c: CLLocationCoordinate2D) -> some View {
+        Button {
+            copy(c)
+        } label: {
+            Label("Copy Coordinates", systemImage: "doc.on.doc")
+        }
+        if favorites.favorite(at: c) == nil {
+            Button {
+                favoriteName = name ?? ""
+                naming = c
+            } label: {
+                Label("Add to Favorites", systemImage: "star")
+            }
+        }
     }
 
     private func copy(_ c: CLLocationCoordinate2D) {
