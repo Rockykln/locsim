@@ -9502,49 +9502,49 @@
         }
       }
     },
-    "Keeps places and saved routes the same on all devices with your Apple Account. They stay in your iCloud; LocSim has no server." : {
+    "Keeps places and saved routes the same on all devices with your Apple Account. They stay in your iCloud." : {
       "comment" : "Settings: footer under iCloud Sync",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hält Orte und gesicherte Routen auf allen Geräten mit deinem Apple Account gleich. Sie bleiben in deiner iCloud; LocSim hat keinen Server."
+            "value" : "Hält Orte und gesicherte Routen auf allen Geräten mit deinem Apple Account gleich. Sie bleiben in deiner iCloud."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mantiene iguales los lugares y las rutas guardadas en todos los dispositivos con tu cuenta de Apple. Se quedan en tu iCloud; LocSim no tiene servidor."
+            "value" : "Mantiene iguales los lugares y las rutas guardadas en todos los dispositivos con tu cuenta de Apple. Se quedan en tu iCloud."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Garde les lieux et les itinéraires enregistrés identiques sur tous les appareils de votre compte Apple. Ils restent dans votre iCloud ; LocSim n’a pas de serveur."
+            "value" : "Garde les lieux et les itinéraires enregistrés identiques sur tous les appareils de votre compte Apple. Ils restent dans votre iCloud."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mantiene uguali luoghi e percorsi salvati su tutti i dispositivi con il tuo Account Apple. Restano nel tuo iCloud; LocSim non ha server."
+            "value" : "Mantiene uguali luoghi e percorsi salvati su tutti i dispositivi con il tuo Account Apple. Restano nel tuo iCloud."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Houdt plaatsen en bewaarde routes gelijk op alle apparaten met je Apple Account. Ze blijven in je iCloud; LocSim heeft geen server."
+            "value" : "Houdt plaatsen en bewaarde routes gelijk op alle apparaten met je Apple Account. Ze blijven in je iCloud."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mantém locais e rotas salvas iguais em todos os dispositivos com sua Conta Apple. Eles ficam no seu iCloud; o LocSim não tem servidor."
+            "value" : "Mantém locais e rotas salvas iguais em todos os dispositivos com sua Conta Apple. Eles ficam no seu iCloud."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在使用你的Apple账户的所有设备上保持地点和已保存的路线一致。它们保存在你的iCloud中；LocSim没有服务器。"
+            "value" : "在使用你的Apple账户的所有设备上保持地点和已保存的路线一致。它们保存在你的iCloud中。"
           }
         }
       }

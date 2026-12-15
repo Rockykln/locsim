@@ -364,7 +364,7 @@ struct SettingsView: View {
         } header: {
             Text("Favorites")
         } footer: {
-            Text("Keeps places and saved routes the same on all devices with your Apple Account. They stay in your iCloud; LocSim has no server.")
+            Text("Keeps places and saved routes the same on all devices with your Apple Account. They stay in your iCloud.")
         }
     }
 
