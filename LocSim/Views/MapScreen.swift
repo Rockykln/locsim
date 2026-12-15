@@ -2085,16 +2085,102 @@ private extension View {
         if #available(iOS 18, *) {
             gesture(LongPressRecognizer(action: action))
         } else {
-            // SwiftUI only reports the position again once the finger moves or lifts.
-            simultaneousGesture(
-                LongPressGesture(minimumDuration: longPressDuration)
-                    .sequenced(before: DragGesture(minimumDistance: 0, coordinateSpace: .global))
-                    .onEnded { value in
-                        guard case .second(true, let drag?) = value,
-                              hypot(drag.translation.width, drag.translation.height) < 10 else { return }
-                        action(drag.startLocation)
-                    })
+            background(LegacyLongPress(action: action))
         }
+    }
+}
+
+/// iOS 17: any SwiftUI drag or long press gesture on the map stops MapKit's own panning and
+/// double-tap zoom, so the recognizer goes on the map's MKMapView itself, as on iOS 18 and later.
+private struct LegacyLongPress: UIViewRepresentable {
+    let action: (CGPoint) -> Void
+
+    func makeCoordinator() -> Coordinator { Coordinator(action: action) }
+
+    func makeUIView(context: Context) -> Installer {
+        let view = Installer()
+        view.isUserInteractionEnabled = false
+        view.coordinator = context.coordinator
+        return view
+    }
+
+    func updateUIView(_ view: Installer, context: Context) {
+        context.coordinator.action = action
+        view.installIfNeeded()
+    }
+
+    static func dismantleUIView(_ view: Installer, coordinator: Coordinator) {
+        coordinator.remove()
+    }
+
+    /// Sits behind the map with the same frame and finds the MKMapView there.
+    final class Installer: UIView {
+        weak var coordinator: Coordinator?
+
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            // The map is not always in the window yet at this point.
+            DispatchQueue.main.async { [weak self] in self?.installIfNeeded() }
+        }
+
+        override func layoutSubviews() {
+            super.layoutSubviews()
+            installIfNeeded()
+        }
+
+        func installIfNeeded() {
+            // Again only if there is no map yet or MapKit replaced it.
+            guard let window, let coordinator, coordinator.mapView?.window == nil else { return }
+            coordinator.remove()
+            guard let map = Self.map(covering: convert(bounds, to: nil), in: window) else { return }
+            let recognizer = UILongPressGestureRecognizer(target: coordinator, action: #selector(Coordinator.pressed))
+            recognizer.minimumPressDuration = longPressDuration
+            recognizer.delegate = coordinator
+            map.addGestureRecognizer(recognizer)
+            coordinator.mapView = map
+            coordinator.recognizer = recognizer
+        }
+
+        /// The MKMapView that covers most of `frame`. Small ones, such as the 1 × 1 map of
+        /// MapOffsetProbe, are left out.
+        private static func map(covering frame: CGRect, in window: UIWindow) -> MKMapView? {
+            var best: (map: MKMapView, area: CGFloat)?
+            func visit(_ view: UIView) {
+                if let map = view as? MKMapView, map.bounds.width > 10, map.bounds.height > 10 {
+                    let overlap = map.convert(map.bounds, to: nil).intersection(frame)
+                    let area = overlap.isNull ? 0 : overlap.width * overlap.height
+                    if area > 0, area > (best?.area ?? 0) { best = (map, area) }
+                }
+                view.subviews.forEach(visit)
+            }
+            visit(window)
+            return best?.map
+        }
+    }
+
+    final class Coordinator: NSObject, UIGestureRecognizerDelegate {
+        var action: (CGPoint) -> Void
+        weak var mapView: MKMapView?
+        weak var recognizer: UILongPressGestureRecognizer?
+
+        init(action: @escaping (CGPoint) -> Void) { self.action = action }
+
+        func remove() {
+            if let recognizer { recognizer.view?.removeGestureRecognizer(recognizer) }
+            recognizer = nil
+            mapView = nil
+        }
+
+        /// In window coordinates, like `.global` on iOS 18 and later.
+        @objc func pressed(_ recognizer: UILongPressGestureRecognizer) {
+            if recognizer.state == .began { action(recognizer.location(in: nil)) }
+        }
+
+        /// Keeps panning and zooming the map working next to the long press.
+        func gestureRecognizer(
+            _ gestureRecognizer: UIGestureRecognizer,
+            shouldRecognizeSimultaneouslyWith other: UIGestureRecognizer
+        ) -> Bool { true }
     }
 }
 
