@@ -20,6 +20,16 @@ enum FavoriteExport {
         try write([favorite], title: favorite.name, fileName: favorite.name)
     }
 
+    /// A saved route as a GPX track, with time stamps that keep its speeds.
+    static func route(_ route: SavedRoute) throws -> URL {
+        let folder = try newFolder()
+        let url = folder.appendingPathComponent(ExportFileName.make(route.name, fallback: "Route") + ".gpx")
+        // GPX files hold GPS positions; see MapOffset.
+        let gpx = route.gpx { MapOffset.device($0.coordinate).geo }
+        try Data(gpx.utf8).write(to: url, options: .atomic)
+        return url
+    }
+
     static func removeOldFiles() {
         let manager = FileManager.default
         guard let items = try? manager.contentsOfDirectory(
@@ -29,11 +39,16 @@ enum FavoriteExport {
         }
     }
 
-    private static func write(_ favorites: [Favorite], title: String, fileName: String) throws -> URL {
+    private static func newFolder() throws -> URL {
         removeOldFiles()
         let folder = FileManager.default.temporaryDirectory
             .appendingPathComponent(folderPrefix + UUID().uuidString, isDirectory: true)
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        return folder
+    }
+
+    private static func write(_ favorites: [Favorite], title: String, fileName: String) throws -> URL {
+        let folder = try newFolder()
         let url = folder.appendingPathComponent(ExportFileName.make(fileName, fallback: "Favorite") + ".gpx")
         // GPX files hold GPS positions; see MapOffset.
         let places = favorites.map {

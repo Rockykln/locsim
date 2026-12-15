@@ -31,6 +31,8 @@ struct MapScreen: View {
     @State private var showImport = false
     /// Played once the import sheet has closed, like a favorite picked in Favorites.
     @State private var trackPick: TrackStart?
+    /// A saved route picked under Favorites; it starts once the sheet is gone.
+    @State private var routePick: TrackStart?
     /// Played once the notice before the first VPN configuration is answered.
     @State private var noticeTrack: TrackStart?
     /// A widget or quick action that arrived while a sheet was open; run once it has closed.
@@ -506,12 +508,20 @@ struct MapScreen: View {
         // is still closing would not appear.
         .sheet(isPresented: $showFavorites, onDismiss: {
             runDeferredRequest()
+            if let track = routePick {
+                routePick = nil
+                play(track)
+                return
+            }
             guard let favorite = favoritePick else { return }
             favoritePick = nil
             select(favorite.coordinate, name: favorite.name, apply: autoApply)
         }) {
             FavoritesView { favorite in
                 favoritePick = favorite
+                showFavorites = false
+            } onStartRoute: { saved in
+                routePick = saved.trackStart
                 showFavorites = false
             }
             .equatable()
@@ -1904,7 +1914,7 @@ struct MapScreen: View {
             showWelcome = true
             return
         }
-        select(start, name: track.name, apply: false)
+        select(start, name: track.startName, apply: false)
         setFromApp = start
         Task {
             if await session.needsVPNNotice() {

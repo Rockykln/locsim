@@ -60,8 +60,11 @@ final class RouteStore: ObservableObject {
             isLoaded = true
             return
         }
-        Task { await reload() }
+        loading = Task { await reload() }
     }
+
+    /// The first read of the folder; changes wait for it, so it cannot drop a route added meanwhile.
+    private var loading: Task<Void, Never>?
 
     /// Reads the folder again. Files that cannot be opened yet, e.g. before the first unlock
     /// after a restart, are left alone and show up at the next reload.
@@ -85,6 +88,7 @@ final class RouteStore: ObservableObject {
 
     func add(_ route: SavedRoute) async -> AddResult {
         guard !Demo.isOn else { return .failed }
+        await loading?.value
         guard !isFull else { return .full }
         let url = file(route.id)
         let folder = self.folder
@@ -98,7 +102,9 @@ final class RouteStore: ObservableObject {
     /// Only the name changes; the path stays as it is in the file.
     func rename(_ id: UUID, to name: String) async {
         let name = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !Demo.isOn, !name.isEmpty, let index = items.firstIndex(where: { $0.id == id }) else { return }
+        guard !Demo.isOn, !name.isEmpty else { return }
+        await loading?.value
+        guard let index = items.firstIndex(where: { $0.id == id }) else { return }
         let url = file(id)
         let folder = self.folder
         let now = Date()

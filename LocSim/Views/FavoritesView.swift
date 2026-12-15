@@ -1,3 +1,4 @@
+import LocSimCore
 import SwiftUI
 import UniformTypeIdentifiers
 
@@ -14,14 +15,23 @@ struct FavoritesView: View, Equatable {
     // Held here, so the button that closes the sheet can step aside while the list is edited.
     @State private var editMode: EditMode = .inactive
     @AppStorage(SettingsKey.haptics) private var haptics = true
+    @State private var part = Part.places
     let onSelect: (Favorite) -> Void
+    let onStartRoute: (SavedRoute) -> Void
+
+    enum Part: Hashable {
+        case places
+        case routes
+    }
 
     nonisolated static func == (lhs: FavoritesView, rhs: FavoritesView) -> Bool { true }
 
     var body: some View {
         NavigationStack {
             withToolbar(Group {
-                if favorites.items.isEmpty {
+                if part == .routes {
+                    SavedRoutesList(onStart: onStartRoute)
+                } else if favorites.items.isEmpty {
                     ContentUnavailableView {
                         Label("No Favorites", systemImage: "star")
                     } description: {
@@ -33,6 +43,16 @@ struct FavoritesView: View, Equatable {
                     list
                 }
             })
+            .safeAreaInset(edge: .top, spacing: 0) {
+                Picker("Show", selection: $part) {
+                    Text("Places").tag(Part.places)
+                    Text("Routes").tag(Part.routes)
+                }
+                .pickerStyle(.segmented)
+                .padding(.horizontal)
+                .padding(.vertical, 8)
+                .disabled(editMode.isEditing)
+            }
             .navigationTitle("Favorites")
             .navigationBarTitleDisplayMode(.inline)
             .onChange(of: favorites.items.isEmpty) { _, empty in
@@ -68,7 +88,7 @@ struct FavoritesView: View, Equatable {
                 editItem
                 // EditButton shows "Done" while editing; a second "Done" would close the sheet.
                 if !editMode.isEditing {
-                    if !favorites.items.isEmpty {
+                    if hasPlaces {
                         ToolbarItem(placement: .topBarTrailing) { transferMenu }
                         ToolbarSpacer(.fixed, placement: .topBarTrailing)
                     }
@@ -88,16 +108,19 @@ struct FavoritesView: View, Equatable {
         editItem
         // EditButton shows "Done" while editing; a second "Done" would close the sheet.
         if !editMode.isEditing {
-            if !favorites.items.isEmpty {
+            if hasPlaces {
                 ToolbarItem(placement: .topBarTrailing) { transferMenu }
             }
             ToolbarItem(placement: .topBarTrailing) { doneButton }
         }
     }
 
+    /// Edit and Export belong to the places; routes have their own actions in each row.
+    private var hasPlaces: Bool { part == .places && !favorites.items.isEmpty }
+
     @ToolbarContentBuilder
     private var editItem: some ToolbarContent {
-        if !favorites.items.isEmpty {
+        if hasPlaces {
             ToolbarItem(placement: .topBarLeading) { EditButton() }
         }
     }

@@ -2,15 +2,24 @@ import CoreLocation
 import LocSimCore
 import SwiftUI
 
-/// A track picked to play: its first point is set, then it moves along like Move Here.
+/// A track or saved route picked to play: its first point is set, then it moves along like Move Here.
 struct TrackStart {
     let path: RoutePath
     let profile: SpeedProfile
-    /// The speeds from the file, so the route bar can go back to them.
+    /// The speeds from the file, so the route bar can go back to them. For a saved route by car,
+    /// the speeds by road.
     let recorded: SpeedProfile?
     /// How many times faster than recorded `recorded` plays.
     let factor: Int
     let name: String
+    var mode = RoutePlayer.Mode.track
+    /// Saved routes only: the names of start and destination, if they had any.
+    var origin: String?
+    var destination: String?
+
+    /// A track starts and ends under its own name.
+    var startName: String? { mode == .track ? name : origin }
+    var endName: String? { mode == .track ? name : destination }
 }
 
 /// What a GPX file holds: tracks to play and places to add to Favorites.
@@ -57,7 +66,7 @@ struct GPXImportView: View {
                 // Here, not on the switch: turned on, its section disappears in the same update.
                 .onChange(of: keepAlive) { _, on in session.keepAliveChanged(on) }
                 .saveRoutePrompt(isPresented: $saving, suggestion: opened.tracks.isEmpty ? "" : track.name,
-                                 make: savedTrack, onSaved: { savedPlan = planKey })
+                                 make: savedTrack(named:), onSaved: { savedPlan = planKey })
         }
         .onAppear { pickTrack(0) }
     }

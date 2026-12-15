@@ -1,0 +1,332 @@
+import LocSimCore
+import MapKit
+import SwiftUI
+
+extension SavedRoute {
+    /// Plays like a GPX track: its first point is set, then it moves along.
+    var trackStart: TrackStart {
+        TrackStart(path: path, profile: profile, recorded: automaticProfile, factor: factor, name: name,
+                   mode: RoutePlayer.Mode(mode), origin: origin, destination: destination)
+    }
+}
+
+extension SavedRoute.Mode {
+    var title: String {
+        switch self {
+        case .straight: return String(localized: "Straight Line")
+        case .driving: return String(localized: "By Car")
+        case .walking: return String(localized: "On Foot")
+        case .track: return String(localized: "GPX Track")
+        }
+    }
+
+    var symbol: String {
+        switch self {
+        case .straight: return "arrow.up.right"
+        case .driving: return "car.fill"
+        case .walking: return "figure.walk"
+        case .track: return "point.bottomleft.forward.to.point.topright.scurvepath"
+        }
+    }
+}
+
+/// The Routes part of Favorites: saved routes, newest first.
+struct SavedRoutesList: View {
+    @ObservedObject private var store = RouteStore.shared
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @State private var renaming: RouteSummary?
+    @State private var newName = ""
+    @State private var deleting: RouteSummary?
+    @State private var shareFailed = false
+    let onStart: (SavedRoute) -> Void
+
+    var body: some View {
+        Group {
+            if !store.isLoaded {
+                ProgressView()
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+            } else if store.items.isEmpty {
+                ContentUnavailableView {
+                    Label("No Routes", systemImage: SavedRoute.Mode.track.symbol)
+                } description: {
+                    Text("Save a route in Move Here, from the route bar while it runs, or when you open a GPX track.")
+                } actions: {
+                    if store.unreadable > 0 { unreadableText }
+                }
+            } else {
+                list
+            }
+        }
+        .routeActions(renaming: $renaming, newName: $newName, deleting: $deleting, shareFailed: $shareFailed)
+    }
+
+    private var unreadableText: Text {
+        Text("\(store.unreadable) saved routes could not be read. LocSim keeps their files and does not show them.")
+    }
+
+    private var list: some View {
+        List {
+            Section {
+                ForEach(store.items) { summary in
+                    NavigationLink {
+                        SavedRouteDetail(id: summary.id, onStart: onStart)
+                    } label: {
+                        row(summary)
+                    }
+                    .listRowBackground(Color(.secondarySystemGroupedBackground))
+                    // No full swipe, as for places: a long swipe would delete without asking.
+                    .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                        Button(role: .destructive) {
+                            deleting = summary
+                        } label: {
+                            Label("Delete", systemImage: "trash")
+                        }
+                        Button {
+                            newName = summary.name
+                            renaming = summary
+                        } label: {
+                            Label("Rename", systemImage: "pencil")
+                        }
+                        .tint(.orange)
+                    }
+                    .contextMenu {
+                        Button {
+                            start(summary.id)
+                        } label: {
+                            Label("Start Route", systemImage: "play.fill")
+                        }
+                        Button {
+                            share(summary.id)
+                        } label: {
+                            Label("Share as GPX…", systemImage: "square.and.arrow.up")
+                        }
+                        Button {
+                            newName = summary.name
+                            renaming = summary
+                        } label: {
+                            Label("Rename", systemImage: "pencil")
+                        }
+                        Button(role: .destructive) {
+                            deleting = summary
+                        } label: {
+                            Label("Delete", systemImage: "trash")
+                        }
+                    }
+                    .accessibilityAction(named: "Start Route") { start(summary.id) }
+                    .accessibilityAction(named: "Share as GPX…") { share(summary.id) }
+                }
+            } footer: {
+                if store.unreadable > 0 { unreadableText }
+            }
+        }
+        .listStyle(.insetGrouped)
+    }
+
+    private func row(_ summary: RouteSummary) -> some View {
+        HStack(spacing: 14) {
+            Image(systemName: summary.mode.symbol)
+                .font(.body)
+                .foregroundStyle(.tint)
+                .frame(width: 32, height: 32)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(summary.name)
+                    .foregroundStyle(.primary)
+                    .lineLimit(dynamicTypeSize.isAccessibilitySize ? 3 : 1)
+                Text(RouteDetailText.line(summary))
+                    .font(.caption.monospacedDigit())
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .frame(minHeight: 44)
+        .padding(.vertical, 2)
+    }
+
+    private func start(_ id: UUID) {
+        Task { @MainActor in
+            if let route = await store.route(id) { onStart(route) }
+        }
+    }
+
+    private func share(_ id: UUID) {
+        Task { @MainActor in
+            do {
+                guard let route = await store.route(id) else { throw CocoaError(.fileReadCorruptFile) }
+                ShareSheet.present(try FavoriteExport.route(route))
+            } catch {
+                shareFailed = true
+            }
+        }
+    }
+}
+
+enum RouteDetailText {
+    /// "12.3 km · 25 min · By Car"
+    static func line(_ summary: RouteSummary) -> String {
+        [RouteText.distance(summary.length), RouteText.duration(summary.duration), summary.mode.title]
+            .joined(separator: " · ")
+    }
+
+    static func speed(_ route: SavedRoute) -> String {
+        if let speed = route.speed { return RouteText.speed(metersPerSecond: speed, RouteText.unit) }
+        guard route.mode == .track else { return String(localized: "Automatic") }
+        switch route.factor {
+        case 2: return String(localized: "As Recorded, 2× Faster")
+        case 4: return String(localized: "As Recorded, 4× Faster")
+        default: return String(localized: "As Recorded")
+        }
+    }
+}
+
+/// Rename, delete and the export error, shared by the list and a route's own page.
+private extension View {
+    func routeActions(
+        renaming: Binding<RouteSummary?>, newName: Binding<String>, deleting: Binding<RouteSummary?>,
+        shareFailed: Binding<Bool>, onDeleted: @escaping () -> Void = {}
+    ) -> some View {
+        alert("Rename", isPresented: Binding(get: { renaming.wrappedValue != nil },
+                                             set: { if !$0 { renaming.wrappedValue = nil } })) {
+            TextField("Name", text: newName)
+            Button("Save") {
+                if let target = renaming.wrappedValue {
+                    let name = newName.wrappedValue
+                    Task { await RouteStore.shared.rename(target.id, to: name) }
+                }
+                renaming.wrappedValue = nil
+            }
+            Button("Cancel", role: .cancel) { renaming.wrappedValue = nil }
+        }
+        .confirmationDialog(
+            deleting.wrappedValue.map { String(localized: "Delete “\($0.name)”?") } ?? "",
+            isPresented: Binding(get: { deleting.wrappedValue != nil }, set: { if !$0 { deleting.wrappedValue = nil } }),
+            titleVisibility: .visible,
+            presenting: deleting.wrappedValue
+        ) { target in
+            Button("Delete Route", role: .destructive) {
+                RouteStore.shared.delete(target.id)
+                deleting.wrappedValue = nil
+                onDeleted()
+            }
+            Button("Cancel", role: .cancel) { deleting.wrappedValue = nil }
+        }
+        .alert("Export Failed", isPresented: shareFailed) {
+            Button("OK", role: .cancel) {}
+        }
+    }
+}
+
+/// One saved route: the way on a map, its numbers, and Start.
+struct SavedRouteDetail: View {
+    @ObservedObject private var store = RouteStore.shared
+    @Environment(\.dismiss) private var dismiss
+    let id: UUID
+    let onStart: (SavedRoute) -> Void
+
+    @State private var route: SavedRoute?
+    @State private var missing = false
+    @State private var renaming: RouteSummary?
+    @State private var newName = ""
+    @State private var deleting: RouteSummary?
+    @State private var shareFailed = false
+
+    private var summary: RouteSummary? { store.items.first { $0.id == id } }
+
+    var body: some View {
+        List {
+            if let route {
+                Section {
+                    RouteMapPreview(route: route)
+                        .frame(height: 220)
+                        .listRowInsets(EdgeInsets())
+                }
+                Section {
+                    LabeledContent("Distance", value: RouteText.distance(route.length))
+                    LabeledContent("Duration", value: RouteText.duration(route.duration))
+                    LabeledContent("Speed", value: RouteDetailText.speed(route))
+                    LabeledContent("Way", value: route.mode.title)
+                    if let origin = route.origin { LabeledContent("Start", value: origin) }
+                    if let destination = route.destination { LabeledContent("Destination", value: destination) }
+                    LabeledContent("Saved", value: route.created.formatted(date: .abbreviated, time: .shortened))
+                }
+                Section {
+                    Button {
+                        onStart(route)
+                    } label: {
+                        Label("Start Route", systemImage: "play.fill")
+                    }
+                    Button {
+                        do {
+                            ShareSheet.present(try FavoriteExport.route(route))
+                        } catch {
+                            shareFailed = true
+                        }
+                    } label: {
+                        Label("Share as GPX…", systemImage: "square.and.arrow.up")
+                    }
+                    if let summary {
+                        Button {
+                            newName = summary.name
+                            renaming = summary
+                        } label: {
+                            Label("Rename", systemImage: "pencil")
+                        }
+                    }
+                } footer: {
+                    Text("Start Route sets the first point of the route, then moves along it.")
+                }
+                if let summary {
+                    Section {
+                        Button(role: .destructive) {
+                            deleting = summary
+                        } label: {
+                            Label("Delete Route", systemImage: "trash")
+                        }
+                    }
+                }
+            } else if missing {
+                ContentUnavailableView("Can't Open Route", systemImage: "exclamationmark.triangle",
+                                       description: Text("The file of this route is gone or cannot be read."))
+            } else {
+                ProgressView()
+                    .frame(maxWidth: .infinity)
+            }
+        }
+        .listStyle(.insetGrouped)
+        .navigationTitle(summary?.name ?? route?.name ?? "")
+        .navigationBarTitleDisplayMode(.inline)
+        .task {
+            route = await store.route(id)
+            missing = route == nil
+        }
+        .routeActions(renaming: $renaming, newName: $newName, deleting: $deleting, shareFailed: $shareFailed,
+                      onDeleted: { dismiss() })
+    }
+}
+
+/// The way with a dot at the start and the pin at the end; only to look at.
+private struct RouteMapPreview: View {
+    let route: SavedRoute
+
+    var body: some View {
+        let path = route.path
+        let line = path.simplified().map(\.coordinate)
+        Map(initialPosition: .automatic, interactionModes: []) {
+            MapPolyline(coordinates: line)
+                .stroke(.tint, style: StrokeStyle(lineWidth: 4, lineCap: .round, lineJoin: .round))
+            if let start = path.start?.coordinate {
+                Annotation("", coordinate: start) {
+                    Circle()
+                        .fill(.white)
+                        .frame(width: 12, height: 12)
+                        .overlay(Circle().stroke(.tint, lineWidth: 3))
+                }
+            }
+            if let end = path.end?.coordinate {
+                Annotation("", coordinate: end, anchor: .bottom) {
+                    PinGlyph(height: 26)
+                }
+            }
+        }
+        .accessibilityHidden(true)
+    }
+}

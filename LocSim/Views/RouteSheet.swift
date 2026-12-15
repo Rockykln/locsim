@@ -207,7 +207,7 @@ struct RouteSheet: View {
             .saveRoutePrompt(
                 isPresented: $saving,
                 suggestion: RouteName.suggestion(origin: session.announcedPlace?.name, destination: name),
-                make: savedRoute, onSaved: { savedPlan = planKey })
+                make: savedRoute(named:), onSaved: { savedPlan = planKey })
             // Here, not on the switch: turned on, its section disappears in the same update.
             .onChange(of: keepAlive) { _, on in session.keepAliveChanged(on) }
             .toolbar {

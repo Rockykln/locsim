@@ -1024,7 +1024,7 @@ final class SimulationSession: ObservableObject {
         // e.g. this track played again.
         let atStart = active.map { $0.distance(to: start) < 1 } ?? false
         if !(canStartRoute && atStart) {
-            guard case .set = await setAndWait(start, name: track.name) else {
+            guard case .set = await setAndWait(start, name: track.startName) else {
                 write("track not started: its first point was not set")
                 return
             }
@@ -1035,13 +1035,13 @@ final class SimulationSession: ObservableObject {
         }
         let recorded = track.recorded.map { $0 == track.profile } ?? false
         let started = startRoute(track.path, profile: track.profile, automatic: track.recorded, isAutomatic: recorded,
-                                 to: track.name, mode: .track, roads: nil, factor: track.factor)
+                                 to: track.endName, mode: track.mode, roads: nil, factor: track.factor)
         // The pin goes to the end, as with Move Here: after arrival it stands on the simulated place
         // instead of offering Move Here back to the start.
         if started, let end = track.path.end?.coordinate {
             target = end
             // A favorite at the end keeps its name, as when the pin is put there by hand.
-            targetName = knownName(for: end) ?? track.name
+            targetName = knownName(for: end) ?? track.endName
         }
     }
 

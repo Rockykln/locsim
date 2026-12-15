@@ -77,8 +77,9 @@ public struct SavedRoute: Codable, Equatable, Identifiable, Sendable {
     public var duration: Double { profile.time(from: 0, to: length) }
 
     /// A GPX file with the path as a track, time-stamped at `profile` from `created` on, so
-    /// the speeds come back when it is opened again.
-    public func gpx() -> String {
+    /// the speeds come back when it is opened again. `convert` turns a stored point into the
+    /// one the file holds.
+    public func gpx(convert: (GeoPoint) -> GeoPoint = { $0 }) -> String {
         let path = self.path
         let profile = self.profile
         var times: [Double] = []
@@ -88,7 +89,7 @@ public struct SavedRoute: Codable, Equatable, Identifiable, Sendable {
             if i > 0 { elapsed += profile.time(from: path.offsets[i - 1], to: path.offsets[i]) }
             times.append(elapsed)
         }
-        return GPXWriter.track(title: name, points: path.points, times: times, start: created)
+        return GPXWriter.track(title: name, points: path.points.map(convert), times: times, start: created)
     }
 
     // Stored compactly: points and speeds as flat lists of numbers, rounded to what matters

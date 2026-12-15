@@ -167,7 +167,8 @@ enum Demo {
 
     /// Saved routes for the Routes list: a walk to the station and a test drive, with fixed
     /// paths, so no Apple Maps request is needed.
-    static var routes: [SavedRoute] {
+    // Made once: the list and a route's page find it again by its id.
+    static let routes: [SavedRoute] = {
         let walk = [
             GeoPoint(latitude: place.latitude, longitude: place.longitude),
             GeoPoint(latitude: 52.37330, longitude: 4.88910),
@@ -191,7 +192,7 @@ enum Demo {
                        origin: berlin.name, destination: berlin.name, path: RoutePath(drive),
                        automatic: nil, speed: RouteSpeed.metersPerSecond(50, .kilometersPerHour)),
         ].compactMap { $0 }
-    }
+    }()
 
     /// How far the demo route is when the screenshot is taken.
     static let routeShare = 0.4
