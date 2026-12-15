@@ -15,7 +15,7 @@ enum WhatsNew {
         #else
         // Nothing new for this iPhone's iOS: the page would only repeat the rows every page shows.
         return UserDefaults.standard.integer(forKey: SettingsKey.whatsNewSeen) < version
-            && WhatsNewView.hasNews(since: since)
+            && WhatsNewView.hasContent(page)
         #endif
     }
 
@@ -31,6 +31,18 @@ enum WhatsNew {
             defaults.set(version, forKey: SettingsKey.whatsNewSeen)
         }
         #endif
+    }
+
+    enum Page: Equatable {
+        /// Someone who never saw a page: an introduction to LocSim instead of a list of changes.
+        case intro
+        /// The features of the versions after this one, at most the newest few.
+        case news(since: Int)
+    }
+
+    /// Read once when the page opens: marking it seen must not change what it shows.
+    static var page: Page {
+        UserDefaults.standard.integer(forKey: SettingsKey.whatsNewSeen) == 0 ? .intro : .news(since: since)
     }
 
     /// The page shows the features of the versions after this one: whoever missed a page sees
@@ -89,6 +101,11 @@ struct WhatsNewView: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     /// Pushed in Settings: no navigation of its own and no button to close it.
     var fromSettings = false
+    @State private var page = WhatsNew.page
+
+    private var title: Text {
+        !fromSettings && page == .intro ? Text("What LocSim Can Do") : Text("What's New in LocSim")
+    }
 
     var body: some View {
         if fromSettings {
@@ -97,7 +114,7 @@ struct WhatsNewView: View {
             NavigationStack {
                 list
                     // Large titles never wrap, so at accessibility sizes the title moves into the list.
-                    .navigationTitle(dynamicTypeSize.isAccessibilitySize ? Text(verbatim: "") : Text("What's New in LocSim"))
+                    .navigationTitle(dynamicTypeSize.isAccessibilitySize ? Text(verbatim: "") : title)
                     .navigationBarTitleDisplayMode(dynamicTypeSize.isAccessibilitySize ? .inline : .large)
                     .safeAreaInset(edge: .bottom) {
                         Button {
@@ -119,13 +136,13 @@ struct WhatsNewView: View {
     private var list: some View {
         List {
             if !fromSettings, dynamicTypeSize.isAccessibilitySize {
-                Text("What's New in LocSim")
+                title
                     .font(.largeTitle.bold())
                     .accessibilityAddTraits(.isHeader)
             }
             Section {
-                ForEach(Self.items.indices.filter { Self.shows(Self.items[$0], since: WhatsNew.since) }, id: \.self) { index in
-                    row(Self.items[index])
+                ForEach(Array(Self.rows(page, fromSettings: fromSettings).enumerated()), id: \.offset) { _, shown in
+                    row(shown.item, note: shown.note)
                 }
             }
         }
@@ -139,24 +156,79 @@ struct WhatsNewView: View {
         let color: Color
         let text: LocalizedStringKey
         var link: (title: LocalizedStringKey, url: URL)? = nil
-        /// Shown on every page, also to people who saw it before.
-        var always = false
         /// Hidden on earlier versions of iOS, which do not have the feature.
         var minimumOS = 0
     }
 
-    private static func shows(_ item: Item, since: Int) -> Bool {
+    /// After an update the page lists at most this many changes, the newest first.
+    private static let newsLimit = 5
+
+    private static func available(_ item: Item) -> Bool {
         let os = OperatingSystemVersion(majorVersion: item.minimumOS, minorVersion: 0, patchVersion: 0)
-        guard ProcessInfo.processInfo.isOperatingSystemAtLeast(os) else { return false }
-        return item.always || item.version > since
+        return ProcessInfo.processInfo.isOperatingSystemAtLeast(os)
     }
 
-    /// Something new for this iPhone, besides the rows every page shows.
-    static func hasNews(since: Int) -> Bool {
-        items.contains { !$0.always && shows($0, since: since) }
+    private static func newest(since: Int) -> [Item] {
+        Array(news.filter { available($0) && $0.version > since }.prefix(newsLimit))
     }
 
-    private static let items = [
+    /// Something for this iPhone besides the fixed rows.
+    static func hasContent(_ page: WhatsNew.Page) -> Bool {
+        switch page {
+        case .intro: return intro.contains(where: available)
+        case .news(let since): return !newest(since: since).isEmpty
+        }
+    }
+
+    /// The introduction for someone new, or the newest changes; the fixed rows below either.
+    /// Settings shows the newest changes. Builds from Xcode show everything, with a note.
+    private static func rows(_ page: WhatsNew.Page, fromSettings: Bool) -> [(item: Item, note: String?)] {
+        let fixedRows: [(item: Item, note: String?)] = fixed.map { (item: $0, note: nil) }
+        #if DEBUG
+        let introRows: [(item: Item, note: String?)] = intro.filter(available).map {
+            (item: $0, note: "Introduction: shown only to people new to LocSim")
+        }
+        let newsRows: [(item: Item, note: String?)] = newest(since: 0).map {
+            (item: $0, note: $0.version < WhatsNew.version ? "From page \($0.version): shown only to people who did not see it" : nil)
+        }
+        return introRows + newsRows + fixedRows
+        #else
+        let main: [Item]
+        switch (fromSettings, page) {
+        case (false, .intro): main = intro.filter(available)
+        case (false, .news(let since)): main = newest(since: since)
+        case (true, _): main = newest(since: 0)
+        }
+        return main.map { (item: $0, note: nil) } + fixedRows
+        #endif
+    }
+
+    /// For someone who opens LocSim for the first time, after the setup.
+    private static let intro = [
+        Item(version: 0, title: "Set a Location", symbol: "location.fill", color: .blue,
+             text: "Search for a place or coordinates, or touch and hold the map, then tap Set Location. Clear brings your real location back."),
+        Item(version: 0, title: "Move Here", symbol: "point.topleft.down.to.point.bottomright.curvepath", color: .blue,
+             text: "With a location set, drop a pin and tap Move Here. The location moves there in a straight line or along roads, by car or on foot."),
+        Item(version: 0, title: "Favorites", symbol: "star.fill", color: .yellow,
+             text: "Save places with the star and routes with the bookmark. Under Favorites they are one tap away, and with iCloud Sync on all your devices."),
+        Item(version: 0, title: "GPX Files", symbol: "square.and.arrow.down", color: .indigo,
+             text: "Open GPX files from Files or AirDrop to add their places to your favorites or play their tracks at the recorded speeds."),
+        Item(version: 0, title: "Shortcuts and Widgets", symbol: "square.grid.2x2.fill", color: .purple,
+             text: "Set a favorite or start a saved route from Shortcuts or with Siri. The widget shows on the Home Screen whether a location is simulated, and a tap on a favorite sets it."),
+    ]
+
+    /// On every page.
+    private static let fixed = [
+        Item(version: 0, title: "Translators Wanted", symbol: "character.bubble.fill", color: .purple,
+             text: "Help translate LocSim into your language. All you need is your native language and English, no technical knowledge.",
+             link: (title: "Help Translate", url: AppLinks.translationDiscussion)),
+        Item(version: 0, title: "Questions & Ideas", symbol: "bubble.left.and.bubble.right.fill", color: .green,
+             text: "Ask a question or share an idea in GitHub Discussions, in any language, from Settings.",
+             link: (title: "Ask a Question", url: AppLinks.discussions)),
+    ]
+
+    /// New features, the newest first; `version` is the page they came with.
+    private static let news = [
         Item(version: 6, title: "Saved Routes", symbol: "bookmark.fill", color: .blue,
              text: "Save a route with the bookmark in Move Here, in the route bar or when you open a GPX track. Under Favorites > Routes it plays the same way again, also from Shortcuts. With iCloud Sync on, your routes are on all your devices."),
         Item(version: 5, title: "Control Center Switch", symbol: "switch.2", color: .orange,
@@ -177,15 +249,9 @@ struct WhatsNewView: View {
              text: "Choose a speed, enter your own, or use Automatic, which goes by the roads it knows. Pause or end the route at any time."),
         Item(version: 1, title: "Notifications", symbol: "bell.badge.fill", color: .red,
              text: "LocSim tells you when the simulated location ended in the background, and when a route may move again after its break."),
-        Item(version: 3, title: "Translators Wanted", symbol: "character.bubble.fill", color: .purple,
-             text: "Help translate LocSim into your language. All you need is your native language and English, no technical knowledge.",
-             link: (title: "Help Translate", url: AppLinks.translationDiscussion), always: true),
-        Item(version: 3, title: "Questions & Ideas", symbol: "bubble.left.and.bubble.right.fill", color: .green,
-             text: "Ask a question or share an idea in GitHub Discussions, in any language, from Settings.",
-             link: (title: "Ask a Question", url: AppLinks.discussions), always: true),
     ]
 
-    private func row(_ item: Item) -> some View {
+    private func row(_ item: Item, note: String?) -> some View {
         HStack(alignment: .top, spacing: 14) {
             RowTile(symbol: item.symbol, color: item.color)
                 .accessibilityHidden(true)
@@ -196,14 +262,12 @@ struct WhatsNewView: View {
                     Text(item.text)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
-                    #if DEBUG
-                    if item.version < WhatsNew.version, !item.always {
-                        // Only in builds from Xcode, which show every row.
-                        Text(verbatim: "From page \(item.version): shown only to people who did not see it")
+                    // Only in builds from Xcode, which show every row.
+                    if let note {
+                        Text(verbatim: note)
                             .font(.caption)
                             .foregroundStyle(.orange)
                     }
-                    #endif
                 }
                 // The link stays an element of its own, so VoiceOver can open it.
                 .accessibilityElement(children: .combine)
