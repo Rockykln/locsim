@@ -121,44 +121,15 @@ Requests for Early Access arrive at locsim@rockykln.com
 
 ## Survey
 
-Build 14 brings a survey (`LocSim/Session/Survey.swift`, `LocSim/Views/SurveyInviteView.swift`,
-`LocSim/Views/SurveyView.swift`). Its invitation shows once per installation, about two seconds
-after What's New (or in a later session, once a location was set), and the survey stays at the
-top of Settings until it is sent or ends on 31 January 2027. The answers go to the website's Worker (`site/src/survey.mjs`, path `/api/survey`), which
-keeps them in the D1 database `locsim-survey`: without IP address, with the app version, model
-identifier, iOS version, language and a hash of a random ID that allows one set of answers per
-installation. An hourly cron in the same Worker deletes answers before they are 90 days old.
+Builds 14 to 16 had a survey. Build 17 removed it from the app; at launch it deletes what the
+survey left on the iPhone (answers never sent, its flags). Testers with build 16 can still send
+answers until LocSim is released in the App Store. They go to the website's Worker
+(`site/src/survey.mjs`, path `/api/survey`), which keeps them in the D1 database
+`locsim-survey`, checks them with Apple's DeviceCheck (secrets `DEVICECHECK_KEY`,
+`DEVICECHECK_KEY_ID`, `APPLE_TEAM_ID`, outside the repository) and deletes them with an hourly
+cron before they are 90 days old.
 
-Builds run from Xcode invite on every launch and can send again. Their answers are marked as
-test answers, do not set the iPhone's DeviceCheck bit and are left out of the report; delete
-them with `npx wrangler@4 d1 execute locsim-survey --remote --command "DELETE FROM answers WHERE test = 1"`.
-
-Once, before the build with the survey goes out (from the `site/` folder):
-
-```
-npx wrangler@4 d1 create locsim-survey --jurisdiction=eu --update-config=false   # database_id into wrangler.jsonc
-npx wrangler@4 d1 execute locsim-survey --remote --file schema.sql
-```
-
-The Worker takes answers only with Apple's DeviceCheck: it confirms a real iPhone with an app of
-the team and keeps one bit per iPhone ("sent"), so each iPhone sends once. Without the secrets
-below it answers 503. In the developer account, under *Certificates, Identifiers & Profiles >
-Keys*, create a key with *DeviceCheck* and download the `.p8` file (only once possible). Then,
-from `site/`:
-
-```
-npx wrangler@4 secret put DEVICECHECK_KEY < AuthKey_XXXXXXXXXX.p8
-npx wrangler@4 secret put DEVICECHECK_KEY_ID      # the 10 characters of the key ID
-npx wrangler@4 secret put APPLE_TEAM_ID           # the team ID
-```
-
-These stay out of the repository. Answers from builds run from Xcode are checked against
-Apple's development environment, all others against production. At most 2000 answers a day
-are taken.
-
-Then merge the site branch into `main`; Workers Builds deploys the Worker with the site.
-
-To evaluate:
+To evaluate (from `site/`):
 
 ```
 npx wrangler@4 d1 execute locsim-survey --remote --json \
@@ -166,14 +137,17 @@ npx wrangler@4 d1 execute locsim-survey --remote --json \
 python3 tools/survey-report.py answers.json          # --test for the test answers alone
 ```
 
-Build 16 is the last build with the survey: from build 17 on, it is only built with
-`LOCSIM_SURVEY`, which no configuration sets. **When LocSim is released in the App Store**, the
-Worker stops taking answers (HTTP 410, which the app shows as ended) and all answers are deleted,
-as the privacy policy promises:
+Test answers from builds run from Xcode:
+`npx wrangler@4 d1 execute locsim-survey --remote --command "DELETE FROM answers WHERE test = 1"`.
+
+**When LocSim is released in the App Store**, the Worker stops taking answers (HTTP 410, which
+build 16 shows as ended) and all answers are deleted, as the privacy policy promises:
 `npx wrangler@4 d1 execute locsim-survey --remote --command "DELETE FROM answers"`. The
-privacy policy then says that the survey has ended. In January 2027, remove the survey code from
-the app, the `/api/survey` part, the cron and the D1 binding from the Worker, the database itself
-(`npx wrangler@4 d1 delete locsim-survey`) and the survey section of the privacy policy.
+privacy policy then says that the survey has ended. In January 2027, remove the `/api/survey`
+part, the cron and the D1 binding from the Worker, the three secrets
+(`npx wrangler@4 secret delete <name>`), the database itself
+(`npx wrangler@4 d1 delete locsim-survey`), `tools/survey-report.py` and the survey section of
+the privacy policy.
 
 ## Notes
 

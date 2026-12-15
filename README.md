@@ -209,11 +209,8 @@ All codes and what to do are on the [support page](https://locsim.rockykln.com/s
 ## Privacy
 
 No account, no analytics, no ads. The pairing file, favorites and recent locations stay
-on the device, and the local tunnel sends nothing off it. The only thing that goes to the
-developer is the optional survey (until 31 January 2027): its answers, the app version, iPhone
-model, iOS version, language and a random number made only for the survey (deleted from the
-iPhone once sent), sent only on *Send* and deleted within 90 days. With Apple's DeviceCheck, the server checks
-that the answers come from a real iPhone, and Apple keeps one bit per iPhone to note that it has sent. Location fixes are only
+on the device, and the local tunnel sends nothing off it. Nothing goes to the developer;
+TestFlight builds 14 to 16 had an optional survey, described in the privacy policy. Location fixes are only
 compared with the simulated location and, in mainland China, with where the map shows the
 iPhone, and never stored; of that comparison LocSim keeps only whether the map is offset.
 For the widgets, the app writes the simulated place and the favorites (name and
@@ -222,8 +219,8 @@ used ones or the ones chosen for it. How often each favorite was used is counted
 device only. Only with iCloud Sync turned on are the favorites also kept in the user's
 iCloud, for their other devices; LocSim runs no server for them. Notifications are made on the
 device. LocSim only talks to Apple Maps for map tiles, search and routes on roads, to
-GitHub when the Developer Disk Image has to be downloaded, to Apple's signing server
-when it is installed, and, when the survey is sent, to `locsim.rockykln.com/api/survey`.
+GitHub when the Developer Disk Image has to be downloaded, and to Apple's signing server
+when it is installed.
 Only if the iPhone's pairing service does not answer on its usual port does it look for it
 in the local network with Bonjour. A Developer Disk Image imported in Settings is used
 instead of the download, so GitHub is not contacted. Details:
