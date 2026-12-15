@@ -16,6 +16,8 @@ struct TrackStart {
     /// Saved routes only: the names of start and destination, if they had any.
     var origin: String?
     var destination: String?
+    /// The saved route this plays, so the route bar shows it as saved already.
+    var savedID: UUID?
 
     /// A track starts and ends under its own name.
     var startName: String? { mode == .track ? name : origin }

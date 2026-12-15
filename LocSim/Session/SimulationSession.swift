@@ -983,7 +983,7 @@ final class SimulationSession: ObservableObject {
     @discardableResult
     func startRoute(
         _ path: RoutePath, profile: SpeedProfile, automatic: SpeedProfile?, isAutomatic: Bool, to name: String?,
-        mode: RoutePlayer.Mode, roads: String?, factor: Int = 1
+        mode: RoutePlayer.Mode, roads: String?, factor: Int = 1, savedID: UUID? = nil
     ) -> Bool {
         guard canStartRoute, !routeNeedsBackground, path.length > 0, path.length <= MovementLimit.maxLength,
               routeRestLeft == 0 else { return false }
@@ -1001,7 +1001,7 @@ final class SimulationSession: ObservableObject {
         // The time on the way is no use of the favorite it started at.
         if !isSimulated { FavoriteUsage.end() }
         route.start(path, origin: activeName, destination: name, mode: mode, profile: profile, automatic: automatic,
-                    isAutomatic: isAutomatic, factor: factor)
+                    isAutomatic: isAutomatic, factor: factor, savedID: savedID)
         // A new route shows again in a Live Activity that was swiped away.
         liveActivity.resetDismissal()
         // The map goes to the moving point and follows it; moving the map or the pin button ends that.
@@ -1036,7 +1036,8 @@ final class SimulationSession: ObservableObject {
         }
         let recorded = track.recorded.map { $0 == track.profile } ?? false
         let started = startRoute(track.path, profile: track.profile, automatic: track.recorded, isAutomatic: recorded,
-                                 to: track.endName, mode: track.mode, roads: nil, factor: track.factor)
+                                 to: track.endName, mode: track.mode, roads: nil, factor: track.factor,
+                                 savedID: track.savedID)
         // The pin goes to the end, as with Move Here: after arrival it stands on the simulated place
         // instead of offering Move Here back to the start.
         if started, let end = track.path.end?.coordinate {

@@ -28,6 +28,8 @@ final class RoutePlayer: ObservableObject {
         let automatic: SpeedProfile?
         /// For a track: how many times faster than recorded `automatic` plays.
         let factor: Int
+        /// Played from Favorites > Routes.
+        let savedID: UUID?
         /// The path with only the points needed to draw it.
         let line: [CLLocationCoordinate2D]
 
@@ -130,14 +132,14 @@ final class RoutePlayer: ObservableObject {
 
     func start(
         _ path: RoutePath, origin: String?, destination: String?, mode: Mode, profile: SpeedProfile, automatic: SpeedProfile?,
-        isAutomatic: Bool, factor: Int = 1
+        isAutomatic: Bool, factor: Int = 1, savedID: UUID? = nil
     ) {
         stop()
         movingCPU = 0
         movingTime = 0
         lastCPU = nil
         route = Route(path: path, origin: origin, destination: destination, mode: mode, automatic: automatic,
-                      factor: factor, line: path.simplified().map(\.coordinate))
+                      factor: factor, savedID: savedID, line: path.simplified().map(\.coordinate))
         self.isAutomatic = isAutomatic && automatic != nil
         position = path.start.map(\.coordinate)
         shownPosition = position

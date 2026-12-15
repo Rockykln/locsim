@@ -440,6 +440,7 @@ struct RouteBar: View {
     @State private var saving = false
     /// The route that was saved from this bar, so its button shows it.
     @State private var savedRoute: UUID?
+    @ObservedObject private var routes = RouteStore.shared
     private let unit = RouteText.unit
 
     init(titleFocus: AccessibilityFocusState<Bool>.Binding) {
@@ -490,12 +491,12 @@ struct RouteBar: View {
                     Button {
                         saving = true
                     } label: {
-                        Image(systemName: savedRoute == current.id ? "checkmark" : "square.and.arrow.down")
+                        Image(systemName: isSaved(current) ? "checkmark" : "square.and.arrow.down")
                             .font(.subheadline)
                     }
                     .buttonStyle(.borderless)
-                    .disabled(savedRoute == current.id)
-                    .accessibilityLabel(Text(savedRoute == current.id ? "Route Saved" : "Save Route"))
+                    .disabled(isSaved(current))
+                    .accessibilityLabel(Text(isSaved(current) ? "Route Saved" : "Save Route"))
                 }
             }
             ProgressView(value: traveled, total: max(length, 1))
@@ -566,6 +567,11 @@ struct RouteBar: View {
         } message: {
             Text(RouteText.rangeHint(unit))
         }
+    }
+
+    /// Saved from this bar, or played from Favorites > Routes and still there.
+    private func isSaved(_ current: RoutePlayer.Route) -> Bool {
+        savedRoute == current.id || current.savedID.map { id in routes.items.contains { $0.id == id } } == true
     }
 
     private func buttons(

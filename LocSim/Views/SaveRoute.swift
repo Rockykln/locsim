@@ -32,6 +32,17 @@ enum RouteName {
     }
 }
 
+extension RouteName {
+    /// "Name", or "Name 2", "Name 3" … when the list has it already, so suggestions can be told apart.
+    static func unique(_ name: String, among names: [String]) -> String {
+        let taken = Set(names)
+        guard taken.contains(name) else { return name }
+        var number = 2
+        while taken.contains("\(name) \(number)") { number += 1 }
+        return "\(name) \(number)"
+    }
+}
+
 private extension String {
     var nonEmpty: String? { isEmpty ? nil : self }
 }
@@ -69,7 +80,7 @@ private struct SaveRoutePrompt: ViewModifier {
                 Text(problemMessage)
             }
             .onChange(of: isPresented) { _, shown in
-                if shown { name = suggestion }
+                if shown { name = RouteName.unique(suggestion, among: RouteStore.shared.items.map(\.name)) }
             }
     }
 
@@ -85,7 +96,8 @@ private struct SaveRoutePrompt: ViewModifier {
 
     private func save() {
         let typed = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard let route = make(typed.isEmpty ? suggestion : typed) else {
+        let fallback = RouteName.unique(suggestion, among: RouteStore.shared.items.map(\.name))
+        guard let route = make(typed.isEmpty ? fallback : typed) else {
             problem = .failed
             return
         }

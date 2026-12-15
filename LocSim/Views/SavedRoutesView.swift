@@ -6,7 +6,7 @@ extension SavedRoute {
     /// Plays like a GPX track: its first point is set, then it moves along.
     var trackStart: TrackStart {
         TrackStart(path: path, profile: profile, recorded: automaticProfile, factor: factor, name: name,
-                   mode: RoutePlayer.Mode(mode), origin: origin, destination: destination)
+                   mode: RoutePlayer.Mode(mode), origin: origin, destination: destination, savedID: id)
     }
 }
 
@@ -231,6 +231,13 @@ struct SavedRouteDetail: View {
 
     private var summary: RouteSummary? { store.items.first { $0.id == id } }
 
+    /// The route as loaded, with a name changed on this page since.
+    private func current(_ route: SavedRoute) -> SavedRoute {
+        var route = route
+        if let summary { route.name = summary.name }
+        return route
+    }
+
     var body: some View {
         List {
             if let route {
@@ -249,13 +256,13 @@ struct SavedRouteDetail: View {
                 }
                 Section {
                     Button {
-                        onStart(route)
+                        onStart(current(route))
                     } label: {
                         Label("Start Route", systemImage: "play.fill")
                     }
                     Button {
                         do {
-                            ShareSheet.present(try FavoriteExport.route(route))
+                            ShareSheet.present(try FavoriteExport.route(current(route)))
                         } catch {
                             shareFailed = true
                         }
