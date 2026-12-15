@@ -191,5 +191,13 @@ struct LocSimShortcuts: AppShortcutsProvider {
             ],
             shortTitle: "Clear Location",
             systemImageName: "arrow.uturn.backward")
+        AppShortcut(
+            intent: StartSavedRouteIntent(),
+            phrases: [
+                "Start \(\.$route) in \(.applicationName)",
+                "Start a saved route in \(.applicationName)",
+            ],
+            shortTitle: "Start Route",
+            systemImageName: "point.bottomleft.forward.to.point.topright.scurvepath")
     }
 }

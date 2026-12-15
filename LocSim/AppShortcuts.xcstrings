@@ -165,6 +165,84 @@
           }
         }
       }
+    },
+    "Start ${route} in ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${route} in ${applicationName} starten",
+              "Gespeicherte Route in ${applicationName} starten"
+            ]
+          }
+        },
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "Start ${route} in ${applicationName}",
+              "Start a saved route in ${applicationName}"
+            ]
+          }
+        },
+        "es" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Iniciar ${route} en ${applicationName}",
+              "Iniciar una ruta guardada en ${applicationName}"
+            ]
+          }
+        },
+        "fr" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Démarrer ${route} dans ${applicationName}",
+              "Démarrer un itinéraire enregistré dans ${applicationName}"
+            ]
+          }
+        },
+        "it" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Avvia ${route} in ${applicationName}",
+              "Avvia un percorso salvato in ${applicationName}"
+            ]
+          }
+        },
+        "nl" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Start ${route} in ${applicationName}",
+              "Start een opgeslagen route in ${applicationName}"
+            ]
+          }
+        },
+        "pt-BR" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Iniciar ${route} no ${applicationName}",
+              "Iniciar uma rota salva no ${applicationName}"
+            ]
+          }
+        },
+        "zh-Hans" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "在 ${applicationName} 中开始 ${route}",
+              "用 ${applicationName} 开始 ${route}",
+              "在 ${applicationName} 中开始已存路线"
+            ]
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

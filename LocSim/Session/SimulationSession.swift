@@ -1018,15 +1018,16 @@ final class SimulationSession: ObservableObject {
 
     /// A track from a GPX file: its first point is set like any other place, then it plays as a
     /// route. A Set that fails or asks a question first shows as usual, and the track does not start.
-    func playTrack(_ track: TrackStart) async {
-        guard let start = track.path.start?.coordinate, !Demo.isOn else { return }
+    @discardableResult
+    func playTrack(_ track: TrackStart) async -> Bool {
+        guard let start = track.path.start?.coordinate, !Demo.isOn else { return false }
         // Without a Set only when it can start right away; a Set also ends a route that runs,
         // e.g. this track played again.
         let atStart = active.map { $0.distance(to: start) < 1 } ?? false
         if !(canStartRoute && atStart) {
             guard case .set = await setAndWait(start, name: track.startName) else {
                 write("track not started: its first point was not set")
-                return
+                return false
             }
         }
         // The Set may still be finishing its bookkeeping.
@@ -1043,6 +1044,7 @@ final class SimulationSession: ObservableObject {
             // A favorite at the end keeps its name, as when the pin is put there by hand.
             targetName = knownName(for: end) ?? track.endName
         }
+        return started
     }
 
     func pauseRoute() { route.pause() }

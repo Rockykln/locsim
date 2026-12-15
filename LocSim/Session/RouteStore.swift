@@ -75,9 +75,18 @@ final class RouteStore: ObservableObject {
         items = loaded.sorted { $0.created > $1.created }
         unreadable = failed
         isLoaded = true
+        listChanged()
     }
 
     var isFull: Bool { items.count >= Self.limit }
+
+    /// For Shortcuts, which may run right after launch.
+    func waitUntilLoaded() async { await loading?.value }
+
+    /// So Siri knows the route names in "Start … in LocSim".
+    private func listChanged() {
+        LocSimShortcuts.updateAppShortcutParameters()
+    }
 
     /// The whole route, read from its file; nil if it is gone or cannot be read.
     func route(_ id: UUID) async -> SavedRoute? {
@@ -96,6 +105,7 @@ final class RouteStore: ObservableObject {
         guard written else { return .failed }
         items.removeAll { $0.id == route.id }
         items.insert(RouteSummary(route), at: 0)
+        listChanged()
         return .added
     }
 
@@ -118,6 +128,7 @@ final class RouteStore: ObservableObject {
         guard written, index < items.count, items[index].id == id else { return }
         items[index].name = name
         items[index].modified = now
+        listChanged()
     }
 
     func delete(_ id: UUID) {
@@ -131,6 +142,7 @@ final class RouteStore: ObservableObject {
             return
         }
         items.removeAll { $0.id == id }
+        listChanged()
     }
 
     private func file(_ id: UUID) -> URL {
