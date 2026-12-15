@@ -36,6 +36,9 @@ struct GPXImportView: View {
     @State private var trackIndex = 0
     @State private var choice = SpeedChoice.preset(0)
     @State private var customText = ""
+    @State private var saving = false
+    /// Track and speed as saved, so the same one is not saved twice by accident.
+    @State private var savedPlan: String?
     private let unit = RouteText.unit
     /// Well below what the iCloud key-value store takes, so a synced list always fits.
     private static let listLimit = 64_000
@@ -53,6 +56,8 @@ struct GPXImportView: View {
                 }
                 // Here, not on the switch: turned on, its section disappears in the same update.
                 .onChange(of: keepAlive) { _, on in session.keepAliveChanged(on) }
+                .saveRoutePrompt(isPresented: $saving, suggestion: opened.tracks.isEmpty ? "" : track.name,
+                                 make: savedTrack, onSaved: { savedPlan = planKey })
         }
         .onAppear { pickTrack(0) }
     }
@@ -141,7 +146,33 @@ struct GPXImportView: View {
                     .foregroundStyle(Self.buttonStyle(enabled))
             }
             .disabled(!enabled)
+            if !Demo.isOn {
+                let saved = savedPlan == planKey
+                let canSave = profile(plan) != nil && plan.length <= MovementLimit.maxLength && !saved
+                Button {
+                    saving = true
+                } label: {
+                    Label(saved ? "Route Saved" : "Save Route…", systemImage: saved ? "checkmark" : "square.and.arrow.down")
+                        .foregroundStyle(Self.buttonStyle(canSave))
+                }
+                .disabled(!canSave)
+            }
         }
+    }
+
+    private var planKey: String { "\(trackIndex)-\(choice)-\(customText)" }
+
+    /// The track with the speed chosen here: as recorded keeps the recorded speeds, already as
+    /// many times faster as chosen; a fixed speed keeps them too, for the route bar.
+    private func savedTrack(named name: String) -> SavedRoute? {
+        let plan = track.plan
+        guard let profile = profile(plan) else { return nil }
+        if case .recorded(let factor) = choice {
+            return SavedRoute(name: name, mode: .track, origin: nil, destination: nil, path: plan.path,
+                              automatic: profile, speed: nil, factor: factor)
+        }
+        return SavedRoute(name: name, mode: .track, origin: nil, destination: nil, path: plan.path,
+                          automatic: plan.recorded(), speed: profile.speed(at: 0))
     }
 
     /// In a form a disabled button keeps its colors; it is greyed out here so it looks unavailable.

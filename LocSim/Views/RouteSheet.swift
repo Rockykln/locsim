@@ -150,6 +150,9 @@ struct RouteSheet: View {
     @State private var onlyInMainland = false
     /// The break ended while the sheet was open; Start is possible from that moment.
     @State private var breakOver = false
+    @State private var saving = false
+    /// The route as it was saved, so the same one is not saved twice by accident.
+    @State private var savedPlan: String?
     private let unit = RouteText.unit
 
     var body: some View {
@@ -171,6 +174,15 @@ struct RouteSheet: View {
                         (value: RoutePlayer.Mode.walking, label: "On Foot"),
                     ])
                     summary
+                    if canSave {
+                        Button {
+                            saving = true
+                        } label: {
+                            Label(savedPlan == planKey ? "Route Saved" : "Save Route…",
+                                  systemImage: savedPlan == planKey ? "checkmark" : "square.and.arrow.down")
+                        }
+                        .disabled(savedPlan == planKey)
+                    }
                 } footer: {
                     if mode != .straight {
                         Text("Apple Maps finds the route and receives the start and the destination.")
@@ -192,6 +204,10 @@ struct RouteSheet: View {
             }
             .navigationTitle("Move Here")
             .navigationBarTitleDisplayMode(.inline)
+            .saveRoutePrompt(
+                isPresented: $saving,
+                suggestion: RouteName.suggestion(origin: session.announcedPlace?.name, destination: name),
+                make: savedRoute, onSaved: { savedPlan = planKey })
             // Here, not on the switch: turned on, its section disappears in the same update.
             .onChange(of: keepAlive) { _, on in session.keepAliveChanged(on) }
             .toolbar {
@@ -315,6 +331,32 @@ struct RouteSheet: View {
         }
     }
 
+    private var canSave: Bool {
+        guard let path, path.length > 0, path.length <= MovementLimit.maxLength, profile != nil, !finding else { return false }
+        return !Demo.isOn
+    }
+
+    /// Way and speed as they are now; a change makes it a different route to save.
+    private var planKey: String {
+        "\(mode.rawValue)-\(path?.length ?? 0)-\(profile?.time(from: 0, to: path?.length ?? 0) ?? 0)"
+    }
+
+    private func savedRoute(named routeName: String) -> SavedRoute? {
+        guard let path, profile != nil else { return nil }
+        return SavedRoute(
+            name: routeName, mode: .init(mode), origin: session.announcedPlace?.name, destination: name, path: path,
+            automatic: automatic, speed: chosenSpeed)
+    }
+
+    /// Meters per second of a fixed speed; nil for the speeds by road.
+    private var chosenSpeed: Double? {
+        switch choice {
+        case .automatic: return nil
+        case .preset(let index): return RouteSpeed.metersPerSecond(RouteSpeed.presets(unit)[index], unit)
+        case .custom: return RouteText.parse(customText, unit).map { RouteSpeed.metersPerSecond($0, unit) }
+        }
+    }
+
     private var canStart: Bool {
         guard let path, path.length > 0, path.length <= MovementLimit.maxLength, profile != nil, !finding
         else { return false }
@@ -395,6 +437,9 @@ struct RouteBar: View {
     @State private var speedText = ""
     /// Counts the breaks that ended while the bar was shown.
     @State private var breaksOver = 0
+    @State private var saving = false
+    /// The route that was saved from this bar, so its button shows it.
+    @State private var savedRoute: UUID?
     private let unit = RouteText.unit
 
     init(titleFocus: AccessibilityFocusState<Bool>.Binding) {
@@ -441,6 +486,17 @@ struct RouteBar: View {
                 Text(speedLabel(current))
                     .font(.caption.monospacedDigit())
                     .foregroundStyle(.secondary)
+                if !Demo.isOn {
+                    Button {
+                        saving = true
+                    } label: {
+                        Image(systemName: savedRoute == current.id ? "checkmark" : "square.and.arrow.down")
+                            .font(.subheadline)
+                    }
+                    .buttonStyle(.borderless)
+                    .disabled(savedRoute == current.id)
+                    .accessibilityLabel(Text(savedRoute == current.id ? "Route Saved" : "Save Route"))
+                }
             }
             ProgressView(value: traveled, total: max(length, 1))
                 .accessibilityLabel(Text("Route progress"))
@@ -479,6 +535,15 @@ struct RouteBar: View {
             .lineLimit(1)
             .minimumScaleFactor(0.7)
         }
+        .saveRoutePrompt(
+            isPresented: $saving,
+            suggestion: RouteName.suggestion(origin: current.origin, destination: current.destination),
+            make: { name in
+                SavedRoute(name: name, mode: .init(current.mode), origin: current.origin, destination: current.destination,
+                           path: current.path, automatic: current.automatic,
+                           speed: route.isAutomatic ? nil : route.currentSpeed, factor: current.factor)
+            },
+            onSaved: { savedRoute = current.id })
         .alert("Speed", isPresented: $askingSpeed) {
             TextField(RouteText.unitSpeed(unit).symbol, text: $speedText)
                 .keyboardType(.decimalPad)
