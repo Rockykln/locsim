@@ -13,6 +13,7 @@ struct WelcomeView: View {
     @State private var notes = PairingNotes()
     @State private var appeared = false
     @State private var vpnReady = false
+    @State private var autoChecked = false
     /// Opened from Settings rather than on first launch.
     var fromSettings = false
 
@@ -149,6 +150,16 @@ struct WelcomeView: View {
             // from Settings, where it may have been deleted.
             .task(id: "\(session.pairingCheck)-\(scenePhase)") {
                 vpnReady = await session.hasVPNConfiguration()
+            }
+            // Once per opening: the steps a check can confirm get their checkmarks without a tap.
+            .task(id: hasPairing) {
+                guard hasPairing, !autoChecked else { return }
+                autoChecked = true
+                guard session.pairingCheck != .checking,
+                      !(session.pairingCheck == .valid && session.developerModeOn == true) else { return }
+                // Only without the iOS prompt for the VPN configuration, which step 5 announces for the first Set.
+                guard await session.hasVPNConfiguration() else { return }
+                await session.checkPairing()
             }
         }
     }

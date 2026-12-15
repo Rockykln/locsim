@@ -1707,9 +1707,11 @@ final class SimulationSession: ObservableObject {
 
     func checkPairing() async {
         guard !isSimulated else { return }
-        // A running simulation already proves that the device accepts the file.
+        // A running simulation already proves that the device accepts the file, and Developer
+        // Mode, without which iOS refuses the disk image.
         if active != nil, state == .active {
             setPairingCheck(.valid)
+            if developerModeOn != true { developerModeOn = true }
             return
         }
         guard active == nil else { return }
