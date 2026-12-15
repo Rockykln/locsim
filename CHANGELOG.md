@@ -1,6 +1,14 @@
 # Changelog
 
-What changed in each version that testers received through TestFlight.
+What changed in each version that testers received through TestFlight, and in the App Store.
+
+## 1.0 (17), App Store
+
+The first App Store version: the same app as build 16, without what was only there for testing.
+
+- No survey. Answers that were never sent are deleted from the iPhone
+- No debug screen and no test settings such as faster route playback or the map offset choice;
+  TestFlight builds keep them
 
 ## 1.0 (16), 14 December 2026
 
