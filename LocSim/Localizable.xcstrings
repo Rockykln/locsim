@@ -17427,6 +17427,53 @@
         }
       }
     },
+    "Save a route with the bookmark in Move Here, in the route bar or when you open a GPX track. Under Favorites > Routes it plays the same way again, also from Shortcuts. With iCloud Sync on, your routes are on all your devices." : {
+      "comment" : "What's New: saved routes; Move Here, Favorites > Routes and iCloud Sync as named in the app, Shortcuts is the system app",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sichere eine Route mit dem Lesezeichen in „Hierhin bewegen“, in der Routenleiste oder beim Öffnen eines GPX-Tracks. Unter Favoriten > Routen läuft sie genauso wieder ab, auch über Kurzbefehle. Mit eingeschalteter iCloud-Synchronisierung sind deine Routen auf all deinen Geräten."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guarda una ruta con el marcador en “Mover aquí”, en la barra de ruta o al abrir un track GPX. En Favoritos > Rutas se recorre igual otra vez, también desde Atajos. Con la Sincronización con iCloud activada, tus rutas están en todos tus dispositivos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistrez un itinéraire avec le signet dans « Se déplacer ici », dans la barre d’itinéraire ou en ouvrant une trace GPX. Dans Favoris > Itinéraires, il se rejoue à l’identique, aussi depuis Raccourcis. Avec la Synchronisation iCloud activée, vos itinéraires sont sur tous vos appareils."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salva un percorso con il segnalibro in “Spostati qui”, nella barra del percorso o quando apri una traccia GPX. In Preferiti > Percorsi si ripete allo stesso modo, anche da Comandi Rapidi. Con la Sincronizzazione iCloud attiva, i tuoi percorsi sono su tutti i tuoi dispositivi."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bewaar een route met de bladwijzer in ‘Beweeg hierheen’, in de routebalk of bij het openen van een GPX-track. Onder Favorieten > Routes loopt hij precies zo opnieuw, ook vanuit Opdrachten. Met iCloud-synchronisatie aan staan je routes op al je apparaten."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salve uma rota com o marcador em “Mover até Aqui”, na barra da rota ou ao abrir uma trilha GPX. Em Favoritos > Rotas ela é percorrida do mesmo jeito de novo, também pelo app Atalhos. Com a Sincronização do iCloud ativada, suas rotas ficam em todos os seus dispositivos."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在“移动到此处”、路线栏中或打开GPX轨迹时，用书签保存路线。在“个人收藏 > 路线”中可以同样的方式再次运行，也可通过“快捷指令”启动。打开iCloud同步后，你的路线会出现在你的所有设备上。"
+          }
+        }
+      }
+    },
     "Save favorite" : {
       "localizations" : {
         "de" : {
@@ -17651,6 +17698,53 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rota Salva"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已保存的路线"
+          }
+        }
+      }
+    },
+    "Saved Routes" : {
+      "comment" : "What's New: title of the saved routes feature",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gesicherte Routen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rutas guardadas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Itinéraires enregistrés"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Percorsi salvati"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bewaarde routes"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rotas Salvas"
           }
         },
         "zh-Hans" : {

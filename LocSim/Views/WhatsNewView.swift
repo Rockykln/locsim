@@ -3,7 +3,7 @@ import SwiftUI
 /// When the page of new features shows by itself.
 enum WhatsNew {
     /// Raise when the page gets new features: everyone sees it once more.
-    static let version = 5
+    static let version = 6
 
     // Builds run from Xcode show it on every launch, to try it out.
     private static var shownThisLaunch = false
@@ -157,6 +157,8 @@ struct WhatsNewView: View {
     }
 
     private static let items = [
+        Item(version: 6, title: "Saved Routes", symbol: "bookmark.fill", color: .blue,
+             text: "Save a route with the bookmark in Move Here, in the route bar or when you open a GPX track. Under Favorites > Routes it plays the same way again, also from Shortcuts. With iCloud Sync on, your routes are on all your devices."),
         Item(version: 5, title: "Control Center Switch", symbol: "switch.2", color: .orange,
              text: "From iOS 26, the Simulated Location switch in Control Center sets the last location again or restores the real one. To add it, tap + in Control Center, then Add a Control, and search for LocSim.", minimumOS: 26),
         Item(version: 4, title: "Pair on This iPhone", symbol: "iphone.radiowaves.left.and.right", color: .blue,
