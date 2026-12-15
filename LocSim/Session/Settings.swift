@@ -3,6 +3,11 @@ import Foundation
 import LocSimCore
 
 enum SettingsKey {
+    // When to ask for an App Store rating, see RatingPrompt.
+    static let ratingSets = "ratingSets"
+    static let ratingDays = "ratingDays"
+    static let ratingFirstUse = "ratingFirstUse"
+    static let ratingAskedVersion = "ratingAskedVersion"
     static let hostname = "pairingHostname"
     static let port = "portOverride"
     static let resend = "resendSeconds"
