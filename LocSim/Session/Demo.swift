@@ -165,6 +165,34 @@ enum Demo {
     /// Where the demo route goes, from `place`; a station name, the same in every language.
     static let routeEnd = Favorite(name: "Amsterdam Centraal", latitude: 52.37890, longitude: 4.90060)
 
+    /// Saved routes for the Routes list: a walk to the station and a test drive, with fixed
+    /// paths, so no Apple Maps request is needed.
+    static var routes: [SavedRoute] {
+        let walk = [
+            GeoPoint(latitude: place.latitude, longitude: place.longitude),
+            GeoPoint(latitude: 52.37330, longitude: 4.88910),
+            GeoPoint(latitude: 52.37620, longitude: 4.89480),
+            GeoPoint(latitude: routeEnd.latitude, longitude: routeEnd.longitude),
+        ]
+        let berlin = favorites[6]
+        let drive = [
+            GeoPoint(latitude: berlin.latitude, longitude: berlin.longitude),
+            GeoPoint(latitude: 52.48610, longitude: 13.42420),
+            GeoPoint(latitude: 52.49960, longitude: 13.41810),
+            GeoPoint(latitude: 52.49470, longitude: 13.38680),
+            GeoPoint(latitude: berlin.latitude, longitude: berlin.longitude + 0.0005),
+        ]
+        let day: TimeInterval = 24 * 60 * 60
+        return [
+            SavedRoute(name: "\(place.name) → \(routeEnd.name)", created: Date().addingTimeInterval(-2 * day),
+                       mode: .walking, origin: place.name, destination: routeEnd.name, path: RoutePath(walk),
+                       automatic: nil, speed: RouteSpeed.metersPerSecond(5, .kilometersPerHour)),
+            SavedRoute(name: berlin.name, created: Date().addingTimeInterval(-9 * day), mode: .driving,
+                       origin: berlin.name, destination: berlin.name, path: RoutePath(drive),
+                       automatic: nil, speed: RouteSpeed.metersPerSecond(50, .kilometersPerHour)),
+        ].compactMap { $0 }
+    }
+
     /// How far the demo route is when the screenshot is taken.
     static let routeShare = 0.4
 
