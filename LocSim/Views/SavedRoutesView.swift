@@ -243,7 +243,6 @@ struct SavedRouteDetail: View {
                     LabeledContent("Distance", value: RouteText.distance(route.length))
                     LabeledContent("Duration", value: RouteText.duration(route.duration))
                     LabeledContent("Speed", value: RouteDetailText.speed(route))
-                    LabeledContent("Way", value: route.mode.title)
                     if let origin = route.origin { LabeledContent("Start", value: origin) }
                     if let destination = route.destination { LabeledContent("Destination", value: destination) }
                     LabeledContent("Saved", value: route.created.formatted(date: .abbreviated, time: .shortened))
