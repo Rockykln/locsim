@@ -1,3 +1,4 @@
+import CoreLocation
 import LocSimCore
 import MapKit
 import SwiftUI
@@ -227,6 +228,12 @@ struct SavedRouteDetail: View {
     @State private var newName = ""
     @State private var deleting: RouteSummary?
     @State private var shareFailed = false
+    @EnvironmentObject private var favorites: FavoriteList
+    @AppStorage(SettingsKey.haptics) private var haptics = true
+    @State private var copied = 0
+    /// The end point a long press adds to the favorites, and the name typed for it.
+    @State private var naming: CLLocationCoordinate2D?
+    @State private var favoriteName = ""
 
     private var summary: RouteSummary? { store.items.first { $0.id == id } }
 
@@ -249,8 +256,12 @@ struct SavedRouteDetail: View {
                     LabeledContent("Distance", value: RouteText.distance(route.length))
                     LabeledContent("Duration", value: RouteText.duration(route.duration))
                     LabeledContent("Speed", value: RouteDetailText.speed(route))
-                    if let origin = route.origin { LabeledContent("Start", value: origin) }
-                    if let destination = route.destination { LabeledContent("Destination", value: destination) }
+                    if let start = route.path.start?.coordinate {
+                        endPoint("Starting Point", name: route.origin, at: start)
+                    }
+                    if let end = route.path.end?.coordinate {
+                        endPoint("Destination", name: route.destination, at: end)
+                    }
                     LabeledContent("Saved", value: route.created.formatted(date: .abbreviated, time: .shortened))
                 }
                 Section {
@@ -303,8 +314,66 @@ struct SavedRouteDetail: View {
             route = await store.route(id)
             missing = route == nil
         }
+        .sensoryFeedback(trigger: copied) { _, _ in haptics ? .success : nil }
+        .alert("Save favorite", isPresented: Binding(get: { naming != nil }, set: { if !$0 { naming = nil } })) {
+            TextField("Name", text: $favoriteName)
+            Button("Save") { saveFavorite() }
+            Button("Cancel", role: .cancel) {}
+        }
         .routeActions(renaming: $renaming, newName: $newName, deleting: $deleting, shareFailed: $shareFailed,
                       onDeleted: { dismiss() })
+    }
+}
+
+extension SavedRouteDetail {
+    /// Start or end with its name, if it has one, and its coordinates; a long press copies them
+    /// or adds the point to the favorites.
+    private func endPoint(_ title: LocalizedStringKey, name: String?, at c: CLLocationCoordinate2D) -> some View {
+        LabeledContent {
+            VStack(alignment: .trailing, spacing: 2) {
+                if let name { Text(name) }
+                Text(CoordinateParser.format(c))
+                    .font(.caption.monospacedDigit())
+                    .accessibilityLabel(CoordinateParser.spoken(c))
+            }
+            .multilineTextAlignment(.trailing)
+        } label: {
+            Text(title)
+        }
+        .contentShape(Rectangle())
+        .contextMenu {
+            Button {
+                copy(c)
+            } label: {
+                Label("Copy Coordinates", systemImage: "doc.on.doc")
+            }
+            if favorites.favorite(at: c) == nil {
+                Button {
+                    favoriteName = name ?? ""
+                    naming = c
+                } label: {
+                    Label("Add to Favorites", systemImage: "star")
+                }
+            }
+        }
+        .accessibilityAction(named: "Copy Coordinates") { copy(c) }
+    }
+
+    private func copy(_ c: CLLocationCoordinate2D) {
+        Clipboard.copy(CoordinateParser.format(c))
+        copied += 1
+        AccessibilityNotification.Announcement(String(localized: "Coordinates copied")).post()
+    }
+
+    /// As with the star on the map: without a name, the coordinates are the name.
+    private func saveFavorite() {
+        guard let c = naming else { return }
+        naming = nil
+        guard favorites.favorite(at: c) == nil else { return }
+        let name = favoriteName.trimmingCharacters(in: .whitespacesAndNewlines)
+        favorites.items.append(Favorite(name: name.isEmpty ? CoordinateParser.format(c) : name,
+                                        latitude: c.latitude, longitude: c.longitude))
+        AccessibilityNotification.Announcement(String(localized: "Added to favorites")).post()
     }
 }
 

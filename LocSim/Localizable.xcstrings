@@ -1785,6 +1785,53 @@
         }
       }
     },
+    "Added to favorites" : {
+      "comment" : "VoiceOver after a point of a saved route was added to the favorites",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zu Favoriten hinzugefügt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añadido a favoritos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouté aux favoris"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiunto ai preferiti"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toegevoegd aan favorieten"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicionado aos favoritos"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已添加到个人收藏"
+          }
+        }
+      }
+    },
     "Adjusts the speed to the roads it recognizes. It can be wrong." : {
       "comment" : "Route sheet footer for the automatic speed",
       "localizations" : {
@@ -5826,7 +5873,7 @@
       }
     },
     "Destination" : {
-      "comment" : "Saved route page: name of the place where the route ends",
+      "comment" : "Saved route page: label of the point where the route ends; a long press copies its coordinates",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -19614,6 +19661,53 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "开始已保存的路线"
+          }
+        }
+      }
+    },
+    "Starting Point" : {
+      "comment" : "Saved route page: label of the point where the route starts; a long press copies its coordinates",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Startpunkt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Punto de partida"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Point de départ"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Punto di partenza"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Startpunt"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ponto de partida"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "起点"
           }
         }
       }
