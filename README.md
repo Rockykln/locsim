@@ -5,6 +5,7 @@
 [![TestFlight](https://img.shields.io/badge/TestFlight-public%20beta-0a84ff)](#testflight)
 ![Languages](https://img.shields.io/badge/languages-en%20%7C%20de%20%7C%20fr%20%7C%20es%20%7C%20it%20%7C%20pt--BR%20%7C%20nl%20%7C%20zh--Hans-lightgrey)
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-buy%20me%20a%20coffee-ff5e5b?logo=kofi&logoColor=white)](https://ko-fi.com/rockykln)
 
 Simulate the location of an iPhone on the iPhone itself, without a computer attached.
 A developer tool for testing location-based apps.
