@@ -82,6 +82,8 @@ final class SimulationSession: ObservableObject {
     /// The location is active, but without location access iOS suspends the app in the background.
     @Published private(set) var backgroundDenied = false
     @Published private(set) var pairingCheck = PairingCheck.notChecked
+    /// Read from the device during a pairing check or before the disk image; nil until then.
+    @Published private(set) var developerModeOn: Bool?
     /// Shows the app without a device connection; the location of the device does not change.
     @Published private(set) var isPreview = false
     /// Mirrors the device link, which is not observable, so Clear updates when it opens or closes.
@@ -1525,6 +1527,7 @@ final class SimulationSession: ObservableObject {
             developerMode = nil
         }
         try ensureCurrent(started)
+        if let developerMode { developerModeOn = developerMode }
         if developerMode == false {
             throw DeviceError(.developerModeOff, "Developer Mode is off")
         }
@@ -1733,6 +1736,8 @@ final class SimulationSession: ObservableObject {
         do {
             renewLinkIfStuck()
             try await openTunnel(started)
+            // For the setup steps; unknown leaves the step as it is.
+            if let mode = try? await link.developerMode(), checkToken == token { developerModeOn = mode }
             await link.close()
             guard checkToken == token else { return }
             // The file was replaced meanwhile; the next check reports on the new one.
@@ -1756,6 +1761,12 @@ final class SimulationSession: ObservableObject {
     /// Before LocSim adds its VPN configuration: iOS turns off another VPN that is selected, so the
     /// user is told first, also when the configuration was deleted later. Not needed while it exists,
     /// or while another app's loopback VPN is used instead.
+    /// LocSim's VPN configuration exists, or another app's loopback VPN is used instead.
+    func hasVPNConfiguration() async -> Bool {
+        guard !isSimulated else { return false }
+        return await tunnel.startsWithoutPrompt()
+    }
+
     func needsVPNNotice() async -> Bool {
         guard !isSimulated, !tunnel.allowCreate else { return false }
         let silent = await tunnel.startsWithoutPrompt()
