@@ -2,6 +2,13 @@
 
 What changed in each version that testers received through TestFlight, and in the App Store.
 
+## 1.1 (18), TestFlight
+
+The same app as 1.0 (17) in the App Store, with the debug screen and test settings that only
+TestFlight builds have. From now on TestFlight gets new features before the App Store.
+
+- No survey. Answers that were never sent are deleted from the iPhone
+
 ## 1.0 (17), App Store
 
 The first App Store version: the same app as build 16, without what was only there for testing.

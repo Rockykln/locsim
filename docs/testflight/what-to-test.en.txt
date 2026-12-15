@@ -1,11 +1,7 @@
-Build 16 creates the pairing file on the iPhone itself on iOS 27, adds one switch for Control Center on iOS 26 and fixes crashes and other problems. Your favorites and settings are kept.
+Build 18 is version 1.1. Version 1.0 goes to the App Store; TestFlight continues and gets new features before the App Store. Build 18 has the same features as build 16. Your favorites and settings are kept.
 
-Please test:
-- iOS 27: Pair on This iPhone, in the setup steps or in LocSim under Settings > Pairing. With Developer Mode on, tap Start Pairing, open Settings > Privacy & Security > Developer Mode, tap LocSim, then enter your passcode and the 6-digit code from LocSim. Then tap Check Pairing File and set a location.
-- iOS 26 and later: the Simulated Location switch in Control Center (tap +, then Add a Control, and search for LocSim). On sets the last location again and opens LocSim; off restores the real location without opening it.
-- Routes: while the map follows the moving point, zooming or turning the map ends following; before, the map jumped back.
-- Developer Mode: if it is off, LocSim now says so (LS-304) and how to turn it on, instead of failing to install the disk image with LS-302.
+The survey is over. Thank you to everyone who answered! Answers that were never sent are deleted from the iPhone.
 
-Fixed: LocSim could close from a list, for example in Settings; GPX names and times written as CDATA, and times without a time zone, are now read; exporting a favorite with many emoji in its name; opening two GPX files quickly showed the wrong one; all favorites a list from iCloud removes are kept for Restore Removed Favorites; in China, LocSim decides whether the map is offset only from two separate location fixes.
+Please test as before: setting and clearing a location, routes, favorites, the widgets and the Live Activity.
 
 If something fails, tap the status line, choose Copy Details and send it with your feedback. In China, please also send Debug Info (tap Commit in Settings seven times); it shows what LocSim found out about the map.
