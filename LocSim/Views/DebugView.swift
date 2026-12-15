@@ -57,7 +57,7 @@ struct DebugView: View {
                     Text(verbatim: "Show Rating Prompt")
                 }
             } footer: {
-                Text(verbatim: "The App Store prompt as App Store builds show it after a few uses. iOS shows it in Xcode builds, where it cannot be sent, but never in TestFlight.")
+                Text(verbatim: "The App Store prompt as App Store builds show it after a few uses.")
             }
             Section {
                 Button {
