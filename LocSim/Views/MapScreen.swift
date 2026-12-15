@@ -1,5 +1,6 @@
 import LocSimCore
 import MapKit
+import StoreKit
 import SwiftUI
 import UniformTypeIdentifiers
 
@@ -11,6 +12,7 @@ struct MapScreen: View {
     @ObservedObject private var requests = ExternalRequests.shared
     // Redraws the map once per point while a route runs; the session itself stays quiet meanwhile.
     @ObservedObject private var route = RoutePlayer.shared
+    @ObservedObject private var rating = RatingPrompt.shared
     @State private var showRoute = false
     // The map is taken out a few seconds into the background: MapKit's tiles and renderer take most
     // of LocSim's memory, and nobody sees the map while the app under test is in front.
@@ -103,6 +105,7 @@ struct MapScreen: View {
     @State private var searchTask: Task<Void, Never>?
     @Environment(\.openURL) private var openURL
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.requestReview) private var requestReview
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     // Compact height is an iPhone held sideways.
@@ -420,6 +423,19 @@ struct MapScreen: View {
             suspendMapInBackground(phase)
         }
         .onChange(of: session.state) { _, _ in showRealPositionIfAllowed() }
+        // A moment after the Set, once the pin and the status have settled; never over a sheet or
+        // during a route, and only while the place is still simulated.
+        .task(id: rating.isDue) {
+            guard rating.isDue else { return }
+            try? await Task.sleep(for: .seconds(2))
+            guard !Task.isCancelled, rating.isDue else { return }
+            guard scenePhase == .active, session.state == .active, !route.isActive, RatingPrompt.screenIsFree else {
+                rating.postpone()
+                return
+            }
+            requestReview()
+            rating.asked()
+        }
         // A Clear from Control Center or a Shortcut ends an open question; its alert goes with it.
         .onChange(of: session.isClearing) { _, clearing in if clearing { question = nil } }
         // A renamed favorite renames the pin on it, unless the pin got its name elsewhere. The
