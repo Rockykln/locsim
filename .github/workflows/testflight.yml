@@ -15,10 +15,6 @@ defaults:
 # One run per tag; a second tag must not cancel one that waits for approval.
 concurrency: testflight-${{ github.ref }}
 
-env:
-  IDEVICE_VERSION: v0.1.68
-  IDEVICE_SHA256: c9eccdd1942de756d746a2569d93302774ab0eff1cff314ec8118f768b3d8dc7
-
 jobs:
   # Checked before the approval is requested, so a mistyped tag fails right away.
   verify:
@@ -62,52 +58,8 @@ jobs:
             [ -n "${!name}" ] || { echo "::error::secret $name is missing in the testflight environment"; exit 1; }
           done
 
-      # The newest Xcode 27 release on the image, so an image update does not break the build.
-      # Betas and release candidates are skipped: sort -V puts Xcode_27.1_beta after Xcode_27.1.
-      # Images often install the iOS platform only for their default Xcode; without it the
-      # step falls back to that one.
-      - name: Select Xcode
-        run: |
-          default=$(xcode-select -p)
-          # grep without -q reads all of the output, so pipefail does not see a SIGPIPE.
-          has_ios() { xcodebuild -showsdks 2>/dev/null | grep iphoneos > /dev/null; }
-          xcode=$(ls -d /Applications/Xcode_27*.app 2>/dev/null | grep -viE 'beta|_rc|release_candidate' | sort -V | tail -1 || true)
-          if [ -z "$xcode" ]; then
-            echo "::warning::no Xcode_27 release found in /Applications, using the default $default"
-          else
-            sudo xcode-select -s "$xcode"
-            if ! has_ios; then
-              echo "::warning::$xcode lists no iOS SDK, falling back to the default $default"
-              sudo xcode-select -s "$default"
-            fi
-          fi
-          version=$(xcodebuild -version | awk '/^Xcode/ { print $2 }')
-          major=${version%%.*}
-          minor=$(echo "$version" | cut -d. -f2)
-          [ "$major" -gt 27 ] || { [ "$major" -eq 27 ] && [ "${minor:-0}" -ge 1 ]; } \
-            || { echo "::error::Xcode 27.1 or later is required, found: $version"; exit 1; }
-          has_ios || { echo "::error::the selected Xcode lists no iOS SDK (xcodebuild -showsdks)"; exit 1; }
-          xcodebuild -version
-
-      - name: Fetch IDevice.xcframework
-        run: |
-          curl -fsSL -o idevice.zip \
-            "https://github.com/jkcoxson/idevice/releases/download/$IDEVICE_VERSION/idevice-xcframework-$IDEVICE_VERSION.zip"
-          echo "$IDEVICE_SHA256  idevice.zip" | shasum -a 256 -c -
-          unzip -q idevice.zip -d idevice
-          mkdir -p Frameworks
-          mv idevice/swift/IDevice.xcframework Frameworks/
-
-      - name: Generate project
-        env:
-          XCODEGEN_VERSION: "2.46.0"
-          XCODEGEN_SHA256: 4d9e34b62172d645eed6457cac13fc222569974098ef4ee9c3368bedf0196806
-        run: |
-          curl -fsSL -o xcodegen.zip \
-            "https://github.com/yonaskolb/XcodeGen/releases/download/$XCODEGEN_VERSION/xcodegen.zip"
-          echo "$XCODEGEN_SHA256  xcodegen.zip" | shasum -a 256 -c -
-          unzip -q xcodegen.zip -d "$RUNNER_TEMP"
-          "$RUNNER_TEMP/xcodegen/bin/xcodegen" generate
+      # Xcode, IDevice.xcframework and the project, the same for both workflows.
+      - uses: ./.github/actions/prepare-ios
 
       - name: App Store Connect key
         env:

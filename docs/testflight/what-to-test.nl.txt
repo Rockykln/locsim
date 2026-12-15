@@ -1,0 +1,7 @@
+Build 18 is versie 1.1. Versie 1.0 gaat naar de App Store; TestFlight gaat door en krijgt nieuwe functies eerder dan de App Store. Build 18 kan hetzelfde als build 16. Je favorieten en instellingen blijven behouden.
+
+De enquête is afgelopen. Bedankt aan iedereen die heeft meegedaan! Antwoorden die nooit zijn verstuurd, worden van de iPhone verwijderd.
+
+Test zoals eerder: een locatie instellen en wissen, routes, favorieten, de widgets en de Live-activiteit.
+
+Als er iets misgaat, tik dan op de statusregel, kies ‘Kopieer details’ en stuur het mee met je feedback. In China graag ook de debuginfo meesturen (tik in Instellingen zeven keer op Commit); die toont wat LocSim over de kaart heeft uitgezocht.

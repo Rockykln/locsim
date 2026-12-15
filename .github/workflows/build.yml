@@ -2,7 +2,16 @@ name: build
 
 on:
   push:
-    branches: [main]
+    # preview is what the Mac archives builds from: a red check there comes before the upload.
+    branches: [main, preview]
+    # Website and documentation alone need no app build. THIRD_PARTY_LICENSES.md is bundled
+    # into the app, so it still counts.
+    paths:
+      - '**'
+      - '!site/**'
+      - '!docs/**'
+      - '!*.md'
+      - 'THIRD_PARTY_LICENSES.md'
   pull_request:
   workflow_dispatch:
 
@@ -18,10 +27,6 @@ defaults:
   run:
     shell: bash
 
-env:
-  IDEVICE_VERSION: v0.1.68
-  IDEVICE_SHA256: c9eccdd1942de756d746a2569d93302774ab0eff1cff314ec8118f768b3d8dc7
-
 jobs:
   test:
     runs-on: ubuntu-24.04
@@ -34,7 +39,17 @@ jobs:
       # The setup scripts are not built anywhere else, so a syntax error would only show up on a user's computer.
       - name: Check setup scripts
         run: |
-          for script in tools/*.sh; do bash -n "$script"; done
+          # Each script with the shell named in its first line: bash -n alone misses bashisms in sh scripts.
+          for script in tools/*.sh; do
+            case $(head -1 "$script") in
+              *bash*) bash -n "$script" ;;
+              *) sh -n "$script" ;;
+            esac
+          done
+          # Windows PowerShell 5.1 reads a file without BOM as ANSI; non-ASCII text would break it.
+          if LC_ALL=C grep -n '[^[:print:][:space:]]' tools/make-pairing.ps1; then
+            echo "::error file=tools/make-pairing.ps1::non-ASCII characters"; exit 1
+          fi
           pwsh -NoProfile -Command '
             $tokens = $null; $errors = $null
             $path = Join-Path $PWD "tools/make-pairing.ps1"
@@ -43,6 +58,10 @@ jobs:
               $errors | ForEach-Object { Write-Host "::error file=tools/make-pairing.ps1,line=$($_.Extent.StartLineNumber)::$($_.Message)" }
               exit 1
             }'
+
+      # translations/<language>.json must match the String Catalogs, and no language may lack a text.
+      - name: Check translations
+        run: python3 tools/l10n.py check
 
       - name: Unit tests
         run: swift test --package-path Packages/LocSimCore
@@ -57,52 +76,8 @@ jobs:
         with:
           persist-credentials: false
 
-      # The newest Xcode 27 release on the image, so an image update does not break the build.
-      # Betas and release candidates are skipped: sort -V puts Xcode_27.1_beta after Xcode_27.1.
-      # Images often install the iOS platform only for their default Xcode; without it the
-      # step falls back to that one.
-      - name: Select Xcode
-        run: |
-          default=$(xcode-select -p)
-          # grep without -q reads all of the output, so pipefail does not see a SIGPIPE.
-          has_ios() { xcodebuild -showsdks 2>/dev/null | grep iphoneos > /dev/null; }
-          xcode=$(ls -d /Applications/Xcode_27*.app 2>/dev/null | grep -viE 'beta|_rc|release_candidate' | sort -V | tail -1 || true)
-          if [ -z "$xcode" ]; then
-            echo "::warning::no Xcode_27 release found in /Applications, using the default $default"
-          else
-            sudo xcode-select -s "$xcode"
-            if ! has_ios; then
-              echo "::warning::$xcode lists no iOS SDK, falling back to the default $default"
-              sudo xcode-select -s "$default"
-            fi
-          fi
-          version=$(xcodebuild -version | awk '/^Xcode/ { print $2 }')
-          major=${version%%.*}
-          minor=$(echo "$version" | cut -d. -f2)
-          [ "$major" -gt 27 ] || { [ "$major" -eq 27 ] && [ "${minor:-0}" -ge 1 ]; } \
-            || { echo "::error::Xcode 27.1 or later is required, found: $version"; exit 1; }
-          has_ios || { echo "::error::the selected Xcode lists no iOS SDK (xcodebuild -showsdks)"; exit 1; }
-          xcodebuild -version
-
-      - name: Fetch IDevice.xcframework
-        run: |
-          curl -fsSL -o idevice.zip \
-            "https://github.com/jkcoxson/idevice/releases/download/$IDEVICE_VERSION/idevice-xcframework-$IDEVICE_VERSION.zip"
-          echo "$IDEVICE_SHA256  idevice.zip" | shasum -a 256 -c -
-          unzip -q idevice.zip -d idevice
-          mkdir -p Frameworks
-          mv idevice/swift/IDevice.xcframework Frameworks/
-
-      - name: Generate project
-        env:
-          XCODEGEN_VERSION: "2.46.0"
-          XCODEGEN_SHA256: 4d9e34b62172d645eed6457cac13fc222569974098ef4ee9c3368bedf0196806
-        run: |
-          curl -fsSL -o xcodegen.zip \
-            "https://github.com/yonaskolb/XcodeGen/releases/download/$XCODEGEN_VERSION/xcodegen.zip"
-          echo "$XCODEGEN_SHA256  xcodegen.zip" | shasum -a 256 -c -
-          unzip -q xcodegen.zip -d "$RUNNER_TEMP"
-          "$RUNNER_TEMP/xcodegen/bin/xcodegen" generate
+      # Xcode, IDevice.xcframework and the project, the same for both workflows.
+      - uses: ./.github/actions/prepare-ios
 
       - name: Build
         run: |
@@ -112,6 +87,15 @@ jobs:
             -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
             build 2>&1 | tee build.log > /dev/null
+
+      # TestFlight builds: the Beta configuration, with the debug screen.
+      - name: Build Beta
+        run: |
+          set -o pipefail
+          xcodebuild -project LocSim.xcodeproj -scheme "LocSim Beta" -configuration Beta \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build 2>&1 | tee -a build.log > /dev/null
 
       - name: Warnings
         run: |
@@ -127,10 +111,13 @@ jobs:
           test "$point" = "com.apple.networkextension.packet-tunnel"
           widgets="$app/PlugIns/LocSimWidgets.appex"
           test "$(plutil -extract NSExtension.NSExtensionPointIdentifier raw "$widgets/Info.plist")" = "com.apple.widgetkit-extension"
-          test -f "$app/PrivacyInfo.xcprivacy" && test -f "$appex/PrivacyInfo.xcprivacy"
-          for lang in de fr es it; do
+          test -f "$app/PrivacyInfo.xcprivacy" && test -f "$appex/PrivacyInfo.xcprivacy" && test -f "$widgets/PrivacyInfo.xcprivacy"
+          for lang in de fr es it nl pt-BR zh-Hans; do
             test -f "$app/$lang.lproj/Localizable.strings" || { echo "missing $lang.lproj/Localizable.strings"; exit 1; }
           done
+          # App Store builds must not contain the debug screen; Beta builds must.
+          if grep -aq "DebugView" "$app/LocSim"; then echo "Release build contains DebugView"; exit 1; fi
+          grep -aq "DebugView" build/Build/Products/Beta-iphoneos/LocSim.app/LocSim || { echo "Beta build lacks DebugView"; exit 1; }
 
       - name: Build log
         if: failure()

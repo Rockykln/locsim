@@ -1,5 +1,6 @@
 import CoreLocation
 import Foundation
+import LocSimCore
 import MapKit
 import SwiftUI
 
@@ -7,7 +8,7 @@ import SwiftUI
 /// Debug builds only, started with the launch argument `-demo map|search|recents|live|favorites`.
 enum Demo {
     enum Screen: String {
-        case map, search, recents, live, favorites
+        case map, search, recents, live, favorites, route, routelive
     }
 
     #if DEBUG
@@ -27,19 +28,26 @@ enum Demo {
     // Typical test locations instead of landmarks; public places only.
     private static let places: [(names: [String: String], latitude: Double, longitude: Double)] = [
         (["en": "Office, Amsterdam", "de": "Büro, Amsterdam", "fr": "Bureau, Amsterdam",
-          "es": "Oficina, Ámsterdam", "it": "Ufficio, Amsterdam"], 52.37020, 4.88620),
+          "es": "Oficina, Ámsterdam", "it": "Ufficio, Amsterdam", "nl": "Kantoor, Amsterdam",
+          "pt-BR": "Escritório, Amsterdã", "zh-Hans": "阿姆斯特丹办公室"], 52.37020, 4.88620),
         (["en": "Client, Munich", "de": "Kunde, München", "fr": "Client, Munich",
-          "es": "Cliente, Múnich", "it": "Cliente, Monaco di Baviera"], 48.13230, 11.60310),
+          "es": "Cliente, Múnich", "it": "Cliente, Monaco di Baviera", "nl": "Klant, München",
+          "pt-BR": "Cliente, Munique", "zh-Hans": "慕尼黑客户"], 48.13230, 11.60310),
         (["en": "Airport, Frankfurt", "de": "Flughafen, Frankfurt", "fr": "Aéroport, Francfort",
-          "es": "Aeropuerto, Fráncfort", "it": "Aeroporto, Francoforte"], 50.05110, 8.57060),
+          "es": "Aeropuerto, Fráncfort", "it": "Aeroporto, Francoforte", "nl": "Luchthaven, Frankfurt",
+          "pt-BR": "Aeroporto, Frankfurt", "zh-Hans": "法兰克福机场"], 50.05110, 8.57060),
         (["en": "Train station, Zurich", "de": "Bahnhof, Zürich", "fr": "Gare, Zurich",
-          "es": "Estación, Zúrich", "it": "Stazione, Zurigo"], 47.37820, 8.54020),
+          "es": "Estación, Zúrich", "it": "Stazione, Zurigo", "nl": "Station, Zürich",
+          "pt-BR": "Estação, Zurique", "zh-Hans": "苏黎世火车站"], 47.37820, 8.54020),
         (["en": "Hotel, Lisbon", "de": "Hotel, Lissabon", "fr": "Hôtel, Lisbonne",
-          "es": "Hotel, Lisboa", "it": "Hotel, Lisbona"], 38.71100, -9.13700),
+          "es": "Hotel, Lisboa", "it": "Hotel, Lisbona", "nl": "Hotel, Lissabon",
+          "pt-BR": "Hotel, Lisboa", "zh-Hans": "里斯本酒店"], 38.71100, -9.13700),
         (["en": "Conference, San Francisco", "de": "Konferenz, San Francisco", "fr": "Conférence, San Francisco",
-          "es": "Congreso, San Francisco", "it": "Conferenza, San Francisco"], 37.78410, -122.40130),
+          "es": "Congreso, San Francisco", "it": "Conferenza, San Francisco", "nl": "Congres, San Francisco",
+          "pt-BR": "Conferência, São Francisco", "zh-Hans": "旧金山会议"], 37.78410, -122.40130),
         (["en": "Test drive, Berlin", "de": "Teststrecke, Berlin", "fr": "Essai routier, Berlin",
-          "es": "Prueba de ruta, Berlín", "it": "Percorso di prova, Berlino"], 52.47330, 13.40150),
+          "es": "Prueba de ruta, Berlín", "it": "Percorso di prova, Berlino", "nl": "Testrit, Berlijn",
+          "pt-BR": "Percurso de teste, Berlim", "zh-Hans": "柏林测试路线"], 52.47330, 13.40150),
     ]
 
     static var favorites: [Favorite] {
@@ -59,6 +67,7 @@ enum Demo {
     static var query: String {
         UserDefaults.standard.string(forKey: "demoQuery") ?? text([
             "en": "Central Station", "de": "Hauptbahnhof", "fr": "Gare", "es": "Estación", "it": "Stazione",
+            "nl": "Centraal", "pt-BR": "Estação", "zh-Hans": "火车站",
         ])
     }
 
@@ -106,6 +115,30 @@ enum Demo {
                 ("Stazione di Firenze Santa Maria Novella", "Piazza della Stazione, Firenze, Italia", 43.77630, 11.24770),
                 ("Stazione di Torino Porta Nuova", "Corso Vittorio Emanuele II, Torino, Italia", 45.06200, 7.67880),
             ]
+        case "nl":
+            rows = [
+                ("Amsterdam Centraal", "Stationsplein, Amsterdam, Nederland", 52.37890, 4.90060),
+                ("Rotterdam Centraal", "Stationsplein, Rotterdam, Nederland", 51.92490, 4.46890),
+                ("Utrecht Centraal", "Stationsplein, Utrecht, Nederland", 52.08940, 5.10960),
+                ("Den Haag Centraal", "Koningin Julianaplein, Den Haag, Nederland", 52.08080, 4.32450),
+                ("Eindhoven Centraal", "Stationsplein, Eindhoven, Nederland", 51.44300, 5.47950),
+            ]
+        case "pt-BR":
+            rows = [
+                ("Estação da Luz", "Praça da Luz, São Paulo, Brasil", -23.53510, -46.63540),
+                ("Estação Júlio Prestes", "Praça Júlio Prestes, São Paulo, Brasil", -23.53320, -46.64060),
+                ("Estação Central do Brasil", "Praça Cristiano Ottoni, Rio de Janeiro, Brasil", -22.90350, -43.19140),
+                ("Estação Palmeiras-Barra Funda", "Rua Jornalista Aloysio Biondi, São Paulo, Brasil", -23.52550, -46.66750),
+                ("Estação Brás", "Rua Doutor Almeida Lima, São Paulo, Brasil", -23.54530, -46.61640),
+            ]
+        case "zh-Hans":
+            rows = [
+                ("北京南站", "中国北京市丰台区", 39.86520, 116.37860),
+                ("上海虹桥站", "中国上海市闵行区", 31.19450, 121.32040),
+                ("广州南站", "中国广州市番禺区", 22.98860, 113.26890),
+                ("深圳北站", "中国深圳市龙华区", 22.60940, 114.02940),
+                ("杭州东站", "中国杭州市上城区", 30.29070, 120.21270),
+            ]
         default:
             rows = [
                 ("Amsterdam Centraal", "Stationsplein, Amsterdam, Netherlands", 52.37890, 4.90060),
@@ -118,11 +151,40 @@ enum Demo {
         return rows.map { Suggestion(title: $0.0, subtitle: $0.1, coordinate: .init(latitude: $0.2, longitude: $0.3)) }
     }
 
-    /// A bit closer than the normal start view, over the canal ring.
+    /// A bit closer than the normal start view, over the canal ring; for a route, over start and end.
     static var camera: MapCameraPosition? {
         guard isOn else { return nil }
-        return .camera(MapCamera(centerCoordinate: place.coordinate, distance: 3000, heading: 0, pitch: 0))
+        if screen == .route {
+            let middle = CLLocationCoordinate2D(
+                latitude: (place.latitude + routeEnd.latitude) / 2, longitude: (place.longitude + routeEnd.longitude) / 2)
+            return .camera(MapCamera(centerCoordinate: middle, distance: 4200, heading: 0, pitch: 0))
+        }
+        return .camera(MapCamera(centerCoordinate: place.coordinate, distance: 3600, heading: 0, pitch: 0))
     }
+
+    /// Where the demo route goes, from `place`; a station name, the same in every language.
+    static let routeEnd = Favorite(name: "Amsterdam Centraal", latitude: 52.37890, longitude: 4.90060)
+
+    /// How far the demo route is when the screenshot is taken.
+    static let routeShare = 0.4
+
+    /// Exists once the demo route runs; Apple Maps can take a while to plan it.
+    static var routeReady: URL { FileManager.default.temporaryDirectory.appendingPathComponent("demo-route-ready") }
+
+    #if DEBUG
+    /// The Lock Screen activity of a route on its way; the arrival follows from the distance left
+    /// and the speed after the 9:41 of the screenshots.
+    static var activityRoute: SimulationActivityAttributes.ContentState.Route {
+        let unit = RouteText.unit
+        let meters = 1200.0
+        let metersPerSecond = RouteSpeed.metersPerSecond(RouteSpeed.presets(unit)[3], unit)
+        let left = RouteText.distance(meters, unit)
+        let speed = RouteText.speed(metersPerSecond: metersPerSecond, unit)
+        let detail = String(localized: "\(left) left · \(speed)",
+                            comment: "Live Activity during a route: distance left and speed, e.g. 12.3 km left · 80 km/h")
+        return .init(start: nil, end: sentTime.addingTimeInterval(meters / metersPerSecond), done: 0.6, detail: detail)
+    }
+    #endif
 
     /// Matches the 9:41 status bar of the screenshots.
     static var sentTime: Date {

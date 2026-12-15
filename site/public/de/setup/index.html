@@ -7,7 +7,7 @@
 <meta name="description" content="LocSim einmalig einrichten: Entwicklermodus, WLAN-Verbindungen und Pairing-Datei, mit einem Mac-, Windows- oder Linux-Computer.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#fbfafd" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0e0d17" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfafd" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://locsim.rockykln.com/de/setup/">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
@@ -17,6 +17,8 @@
 <link rel="alternate" hreflang="fr" href="https://locsim.rockykln.com/fr/setup/">
 <link rel="alternate" hreflang="es" href="https://locsim.rockykln.com/es/setup/">
 <link rel="alternate" hreflang="it" href="https://locsim.rockykln.com/it/setup/">
+<link rel="alternate" hreflang="pt-BR" href="https://locsim.rockykln.com/pt/setup/">
+<link rel="alternate" hreflang="nl" href="https://locsim.rockykln.com/nl/setup/">
 <link rel="alternate" hreflang="x-default" href="https://locsim.rockykln.com/setup/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LocSim">
@@ -28,20 +30,23 @@
 <meta property="og:locale:alternate" content="fr_FR">
 <meta property="og:locale:alternate" content="es_ES">
 <meta property="og:locale:alternate" content="it_IT">
-<meta property="og:image" content="https://locsim.rockykln.com/og-de.jpg">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:image" content="https://locsim.rockykln.com/og-de.jpg?v=5">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="LocSim: Location Simulator">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/style.css">
 <script src="/theme.js"></script>
+<script src="/clipboard.js" defer></script>
 <script src="/copy.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Zum Inhalt springen</a>
 <header class="site-header wrap">
 <a class="brand" href="/de/" aria-label="LocSim"><img src="/brand-light.svg" alt="" width="34" height="32"><span>LocSim</span></a>
-<nav class="site-nav" aria-label="Hauptnavigation"><a href="/de/">Start</a><a href="/de/support/">Support</a><a href="/de/faq/">FAQ</a><a href="/de/privacy/">Datenschutz</a><details class="lang-menu"><summary title="Sprache" aria-label="Sprache: Deutsch"><img src="/flags/de.svg" alt="" width="24" height="16"></summary><ul><li><a href="/setup/" hreflang="en" lang="en"><img src="/flags/gb.svg" alt="" width="24" height="16">English</a></li><li><a href="/de/setup/" hreflang="de" lang="de" aria-current="true"><img src="/flags/de.svg" alt="" width="24" height="16">Deutsch</a></li><li><a href="/fr/setup/" hreflang="fr" lang="fr"><img src="/flags/fr.svg" alt="" width="24" height="16">Français</a></li><li><a href="/es/setup/" hreflang="es" lang="es"><img src="/flags/es.svg" alt="" width="24" height="16">Español</a></li><li><a href="/it/setup/" hreflang="it" lang="it"><img src="/flags/it.svg" alt="" width="24" height="16">Italiano</a></li></ul></details><button class="theme-toggle" type="button" hidden data-labels="{&quot;title&quot;: &quot;Darstellung&quot;, &quot;auto&quot;: &quot;Automatisch&quot;, &quot;light&quot;: &quot;Hell&quot;, &quot;dark&quot;: &quot;Dunkel&quot;}"><svg class="i-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></svg><svg class="i-light" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="i-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" fill="currentColor"/></svg></button></nav>
+<nav class="site-nav" aria-label="Hauptnavigation"><a href="/de/">Start</a><a href="/de/support/">Support</a><a href="/de/faq/">FAQ</a><a href="/de/privacy/">Datenschutz</a><details class="lang-menu"><summary title="Sprache" aria-label="Sprache: Deutsch"><img src="/flags/de.svg" alt="" width="24" height="16"></summary><ul><li><a href="/setup/" hreflang="en" lang="en"><img src="/flags/gb.svg" alt="" width="24" height="16">English</a></li><li><a href="/de/setup/" hreflang="de" lang="de" aria-current="true"><img src="/flags/de.svg" alt="" width="24" height="16">Deutsch</a></li><li><a href="/fr/setup/" hreflang="fr" lang="fr"><img src="/flags/fr.svg" alt="" width="24" height="16">Français</a></li><li><a href="/es/setup/" hreflang="es" lang="es"><img src="/flags/es.svg" alt="" width="24" height="16">Español</a></li><li><a href="/it/setup/" hreflang="it" lang="it"><img src="/flags/it.svg" alt="" width="24" height="16">Italiano</a></li><li><a href="/pt/setup/" hreflang="pt-BR" lang="pt-BR"><img src="/flags/br.svg" alt="" width="24" height="16">Português (Brasil)</a></li><li><a href="/nl/setup/" hreflang="nl" lang="nl"><img src="/flags/nl.svg" alt="" width="24" height="16">Nederlands</a></li></ul></details><button class="theme-toggle" type="button" hidden data-labels="{&quot;title&quot;: &quot;Darstellung&quot;, &quot;auto&quot;: &quot;Automatisch&quot;, &quot;light&quot;: &quot;Hell&quot;, &quot;dark&quot;: &quot;Dunkel&quot;}"><svg class="i-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></svg><svg class="i-light" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="i-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" fill="currentColor"/></svg></button></nav>
 </header>
 <main id="main">
 <div class="doc wrap"><article><h1>Einrichtung</h1>
@@ -59,31 +64,34 @@
 <p>Ohne diese Einstellung bietet das Gerät das Pairing im Netzwerk nicht an.</p>
 <ul>
 <li><strong>Mac:</strong> Gerät im Finder auswählen und <em>Bei verfügbarem WLAN dieses iPhone anzeigen</em> einschalten.</li>
-<li><strong>Windows:</strong> dieselbe Option in der App „Apple-Geräte“ unter „Allgemein“.</li>
+<li><strong>Windows:</strong> dieselbe Option in der App „Apple Geräte“ unter „Allgemein“.</li>
 <li><strong>Linux:</strong> <code>pymobiledevice3 lockdown wifi-connections on</code></li>
 </ul>
 <h2>3. Pairing-Datei erstellen</h2>
-<p>Das Skript lädt <code>idevice-tools</code>, prüft die Prüfsumme und schreibt <code>rppairing.plist</code>. Du kannst <a href="https://github.com/Rockykln/locsim/tree/main/tools">die Skripte</a> vorher lesen.</p>
+<p>Das Skript lädt <code>idevice-tools</code>, prüft die Prüfsumme und schreibt <code>rppairing.plist</code>. Du kannst <a href="https://github.com/Rockykln/locsim/tree/1d1085e2194b1cf218d66d8268153a83d7761140/tools">die Skripte</a> vorher lesen.</p>
 <h3>Mac und Linux</h3>
-<pre><code>curl -fLO https://raw.githubusercontent.com/Rockykln/locsim/1d43bcb78b9992f57e6fec38ca2d48a3e163b3f0/tools/make-pairing.sh
-bash make-pairing.sh</code></pre>
-<p>Linux braucht zusätzlich <code>usbmuxd</code> und glibc 2.38 oder neuer: Debian 13, Ubuntu 24.04, Fedora 39 oder später.</p>
+<pre><code>curl -fLO https://raw.githubusercontent.com/Rockykln/locsim/1d1085e2194b1cf218d66d8268153a83d7761140/tools/make-pairing.sh</code></pre>
+<p class="checksum">Optional vor dem Ausführen prüfen: <code>shasum -a 256 make-pairing.sh</code> (Linux: <code>sha256sum make-pairing.sh</code>) muss zeigen: <code data-sha="make-pairing.sh">edd555376e9df9b78a3576074d343d59d58bbcf304229631ec9a93ed1c2dae62</code></p>
+<pre><code>bash make-pairing.sh</code></pre>
+<p>Linux braucht zusätzlich einen x86_64-Computer, <code>usbmuxd</code> und glibc 2.38 oder neuer: Debian 13, Ubuntu 24.04, Fedora 39 oder später.</p>
 <h3>Windows</h3>
-<p>Braucht die App „Apple-Geräte“ oder iTunes. In der PowerShell:</p>
-<pre><code>Invoke-WebRequest -UseBasicParsing -OutFile make-pairing.ps1 https://raw.githubusercontent.com/Rockykln/locsim/1d43bcb78b9992f57e6fec38ca2d48a3e163b3f0/tools/make-pairing.ps1
-powershell -ExecutionPolicy Bypass -File make-pairing.ps1</code></pre>
+<p>Braucht 64-Bit-Windows (auf ARM Windows 11) und die App „Apple Geräte“ oder iTunes. In der PowerShell:</p>
+<pre><code>curl.exe -fLO https://raw.githubusercontent.com/Rockykln/locsim/1d1085e2194b1cf218d66d8268153a83d7761140/tools/make-pairing.ps1</code></pre>
+<p class="checksum">Optional prüfen: <code>Get-FileHash make-pairing.ps1</code> muss zeigen: <code data-sha="make-pairing.ps1">51A4365E596C21425292D80442C3355DA7936C7EA59DB35051A4058F92D830F5</code></p>
+<pre><code>powershell -NoProfile -ExecutionPolicy Bypass -File make-pairing.ps1</code></pre>
 <h2>4. Datei in LocSim importieren</h2>
 <ol>
-<li>Ist LocSim installiert, kopiert das Skript die Datei direkt in die App und löscht sie vom Computer. Öffne LocSim, dort ist die Datei dann als importiert markiert.</li>
-<li>Sonst kopiere <code>rppairing.plist</code> per AirDrop aufs Gerät oder in den LocSim-Ordner im Tab „Dateien“ von Finder oder „Apple-Geräte“. Vermeide Cloud-Speicher. Importiere sie dann unter LocSim &gt; Einstellungen &gt; Pairing und lösche sie vom Computer, denn sie gewährt Zugriff auf das Gerät.</li>
+<li>Ist LocSim installiert, kopiert das Skript die Datei direkt in die App und löscht sie vom Computer. Öffne LocSim; unter Einstellungen &gt; Pairing ist die Datei als importiert markiert.</li>
+<li>Sonst kopiere <code>rppairing.plist</code> in den LocSim-Ordner im Tab „Dateien“ von Finder oder „Apple Geräte“; LocSim übernimmt sie beim Öffnen von selbst. Oder schicke sie per AirDrop aufs Gerät und importiere sie unter LocSim &gt; Einstellungen &gt; Pairing. Vermeide Cloud-Speicher und lösche die Datei danach vom Computer, denn sie gewährt Zugriff auf das Gerät.</li>
 </ol>
 <h2>5. Ersten Standort setzen</h2>
 <ol>
 <li>Verbinde dich mit einem beliebigen WLAN und öffne LocSim.</li>
-<li>Erlaube die VPN-Konfiguration und den Zugriff aufs lokale Netzwerk, wenn iOS danach fragt. LocSim nutzt die VPN-Konfiguration nur, um dieses iPhone zu erreichen.</li>
 <li>Drücke lange auf die Karte, suche einen Ort oder gib Koordinaten ein und tippe auf „Standort setzen“.</li>
+<li>Erlaube die VPN-Konfiguration, den Zugriff aufs lokale Netzwerk und den Standortzugriff, wenn iOS danach fragt. LocSim nutzt die VPN-Konfiguration nur, um dieses iPhone zu erreichen; ist ein anderes VPN ausgewählt, schaltet iOS es aus.</li>
+<li>Hat iOS das Developer Disk Image nicht bereitgestellt, fragt LocSim einmal, ob es es von GitHub laden darf, etwa 16 MB.</li>
 </ol>
-<p>„Zurücksetzen“ stellt den echten Standort wieder her.</p>
+<p>Lass LocSim im Hintergrund laufen: Beenden stellt den echten Standort wieder her, genau wie „Zurücksetzen“.</p>
 <h2>Was du wiederholen musst</h2>
 <ul>
 <li><strong>Nach einem Neustart:</strong> nichts zu tun, LocSim startet die Verbindung bei Bedarf.</li>

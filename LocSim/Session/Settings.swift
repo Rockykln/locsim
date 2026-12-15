@@ -11,6 +11,12 @@ enum SettingsKey {
     static let mapStyle = "mapStyle"
     static let precision = "coordinatePrecision"
     static let coordinateFormat = "coordinateFormat"
+    /// Which system typed and pasted coordinates are in; see EnteredCoordinates.
+    static let enteredCoordinates = "enteredCoordinates"
+    /// What MapOffsetProbe found out about the map's offset in China.
+    static let mapOffsetState = "mapOffsetState"
+    /// Debug screen: automatic, offset or notOffset.
+    static let mapOffsetOverride = "mapOffsetOverride"
     static let zoom = "zoomDistance"
     static let autoApply = "autoApply"
     static let haptics = "haptics"
@@ -21,6 +27,32 @@ enum SettingsKey {
     static let recents = "recentLocations"
     static let recentsEnabled = "recentsEnabled"
     static let liveActivity = "liveActivity"
+    /// Kilometers or miles for routes; automatic follows the region.
+    static let units = "distanceUnits"
+    /// How long routes moved since the last rest, so the limit holds across launches.
+    static let routeLimit = "routeMovementLimit"
+    /// Route points a second at most, set on the debug screen of test builds.
+    static let routeRate = "routePointsPerSecond"
+    /// The last version of the What's New page that showed by itself.
+    static let whatsNewSeen = "whatsNewSeen"
+    /// The version seen before the last one; the page shows what came after it.
+    static let whatsNewSince = "whatsNewSince"
+    /// Sessions since the version below arrived; What's New stands at the top of Settings at first.
+    static let whatsNewSessions = "whatsNewSessions"
+    /// The version and build the sessions are counted for; a new one starts again from zero.
+    static let whatsNewBuild = "whatsNewBuild"
+    /// When LocSim was last in front, to tell a new session from a quick switch to another app.
+    static let whatsNewLastSeen = "whatsNewLastSeen"
+    /// Off unless turned on: favorites shared through the person's iCloud.
+    static let iCloudFavorites = "iCloudFavorites"
+    /// Whether this device has merged with the list in iCloud since it was turned on.
+    static let iCloudFavoritesJoined = "iCloudFavoritesJoined"
+    /// Joined without having heard from iCloud; what it sends is only added on other devices.
+    static let iCloudFavoritesBlind = "iCloudFavoritesBlind"
+    /// Favorites deleted on this device before it joined, so joining does not bring them back.
+    static let iCloudFavoritesDeleted = "iCloudFavoritesDeletedBeforeJoin"
+    /// Favorites that a change from iCloud removed on this device, to restore them.
+    static let favoritesRemovedByICloud = "favoritesRemovedByICloud"
 }
 
 enum Defaults {
@@ -47,6 +79,13 @@ enum Defaults {
             SettingsKey.liveActivity: true,
         ])
     }
+
+    /// The in-app survey is gone; answers that were never sent and its flags go with it.
+    static func removeSurveyLeftovers() {
+        for key in ["surveyOffered", "surveySent", "surveyClosed", "surveySender", "surveyDraft"] {
+            UserDefaults.standard.removeObject(forKey: key)
+        }
+    }
 }
 
 struct Favorite: Codable, Identifiable, Hashable {
@@ -56,6 +95,21 @@ struct Favorite: Codable, Identifiable, Hashable {
     var longitude: Double
 
     var coordinate: CLLocationCoordinate2D { .init(latitude: latitude, longitude: longitude) }
+}
+
+extension Array where Element == Favorite {
+    /// Two favorites with one id stop the app in the list. The later one gets a new id; none is
+    /// dropped, as both may hold a different place or name.
+    func withUniqueIDs() -> [Favorite] {
+        var seen = Set<UUID>()
+        return map { favorite in
+            guard !seen.insert(favorite.id).inserted else { return favorite }
+            var copy = favorite
+            copy.id = UUID()
+            seen.insert(copy.id)
+            return copy
+        }
+    }
 }
 
 extension Favorite {
@@ -111,18 +165,29 @@ final class FavoriteList: ObservableObject {
 
     // Data that could not be read at all stays as it is until the list is changed on purpose.
     private var unreadable = false
+    // Set while a list from iCloud is applied, so it is not sent straight back.
+    private var fromICloud = false
+
+    /// Favorites that a list from iCloud removed here. Kept until restored, so a sync can never
+    /// lose favorites for good.
+    @Published private(set) var removedByICloud: [Favorite] =
+        StoredList.load(SettingsKey.favoritesRemovedByICloud) ?? []
 
     @Published var items: [Favorite] {
         didSet {
             guard !Demo.isOn else { return }
             if unreadable {
-                UserDefaults.standard.set(UserDefaults.standard.data(forKey: SettingsKey.favorites),
-                                          forKey: SettingsKey.favorites + ".unreadable")
+                // A copy from an earlier incident is kept; this one goes next to it.
+                var backup = SettingsKey.favorites + ".unreadable"
+                if UserDefaults.standard.object(forKey: backup) != nil { backup += ".\(Int(Date().timeIntervalSince1970))" }
+                UserDefaults.standard.set(UserDefaults.standard.data(forKey: SettingsKey.favorites), forKey: backup)
                 unreadable = false
             }
             StoredList.save(items, SettingsKey.favorites)
             // So Siri knows the favorite names in "Set LocSim to …".
             LocSimShortcuts.updateAppShortcutParameters()
+            WidgetSync.setFavorites(items)
+            if !fromICloud { FavoriteSync.localChange(from: oldValue, to: items) }
         }
     }
 
@@ -132,8 +197,47 @@ final class FavoriteList: ObservableObject {
             return
         }
         let loaded: [Favorite]? = StoredList.load(SettingsKey.favorites)
-        items = loaded ?? []
+        items = loaded?.withUniqueIDs() ?? []
+        // Kept, so a repaired id stays the same at the next launch (widgets and Shortcuts use it).
+        if let loaded, loaded != items { StoredList.save(items, SettingsKey.favorites) }
         unreadable = loaded == nil
+        // didSet does not run in init; the widget may still list favorites from an older version.
+        let current = items
+        Task { @MainActor in
+            WidgetSync.setFavorites(current)
+            FavoriteSync.start(self)
+        }
+    }
+
+    /// The list changed on another device. Unreadable data here is replaced too: iCloud has a copy.
+    func applyFromICloud(_ remote: [Favorite]) {
+        guard remote != items else { return }
+        let removed = items.filter { local in !remote.contains { FavoriteSync.same(local, $0) } }
+        if !removed.isEmpty {
+            // Older ones make room, never the favorites this list removes now.
+            let kept = FavoriteSync.merge(removed, removedByICloud)
+            removedByICloud = Array(kept.prefix(max(Self.keptLimit, removed.count)))
+            StoredList.save(removedByICloud, SettingsKey.favoritesRemovedByICloud)
+        }
+        fromICloud = true
+        items = remote.withUniqueIDs()
+        fromICloud = false
+    }
+
+    private static let keptLimit = 1000
+
+    /// A merge with the list from iCloud: nothing is removed, and FavoriteSync sends it itself.
+    func setFromSync(_ merged: [Favorite]) {
+        fromICloud = true
+        items = merged.withUniqueIDs()
+        fromICloud = false
+    }
+
+    /// Adds the favorites that iCloud removed back to the list, which sends them to iCloud again.
+    func restoreRemovedByICloud() {
+        items = FavoriteSync.merge(items, removedByICloud).withUniqueIDs()
+        removedByICloud = []
+        UserDefaults.standard.removeObject(forKey: SettingsKey.favoritesRemovedByICloud)
     }
 
     /// The favorite at this spot, within a meter, so the star shows it is already saved.
@@ -169,14 +273,25 @@ final class RecentList: ObservableObject {
 
     func add(_ c: CLLocationCoordinate2D, name: String?) {
         guard UserDefaults.standard.bool(forKey: SettingsKey.recentsEnabled) else { return }
-        // The same spot moves to the top instead of appearing twice.
+        // The same spot moves to the top instead of appearing twice. Coordinates a few meters off a
+        // named entry keep its name: "Eiffel Tower" is not replaced by an unnamed point next to it.
+        let replacedName = items.first { $0.coordinate.distance(to: c) < 10 && $0.name != nil }?.name
         var list = items.filter { $0.coordinate.distance(to: c) >= 10 }
-        list.insert(RecentLocation(name: name, latitude: c.latitude, longitude: c.longitude), at: 0)
+        list.insert(RecentLocation(name: name ?? replacedName, latitude: c.latitude, longitude: c.longitude), at: 0)
         items = Array(list.prefix(Self.limit))
     }
 
     func remove(_ item: RecentLocation) {
         items.removeAll { $0.id == item.id }
+    }
+
+    /// A favorite was renamed: entries at its place that still carry the old name follow.
+    func rename(at c: CLLocationCoordinate2D, from old: String, to new: String) {
+        var list = items
+        for i in list.indices where list[i].name == old && list[i].coordinate.distance(to: c) < 10 {
+            list[i].name = new
+        }
+        if list != items { items = list }
     }
 
     func clear() {
@@ -223,6 +338,20 @@ enum MapStyleOption: String, CaseIterable, Identifiable {
         case .standard: return String(localized: "Standard")
         case .hybrid: return String(localized: "Hybrid")
         case .imagery: return String(localized: "Satellite")
+        }
+    }
+}
+
+enum UnitsOption: String, CaseIterable, Identifiable {
+    case automatic, metric, imperial
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .automatic: return String(localized: "Automatic")
+        case .metric: return String(localized: "Kilometers")
+        case .imperial: return String(localized: "Miles")
         }
     }
 }

@@ -48,6 +48,34 @@
               "Ferma ${applicationName}"
             ]
           }
+        },
+        "nl" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Herstel de locatie in ${applicationName}",
+              "Stop ${applicationName}"
+            ]
+          }
+        },
+        "pt-BR" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Redefinir a localização no ${applicationName}",
+              "Parar o ${applicationName}"
+            ]
+          }
+        },
+        "zh-Hans" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "清除 ${applicationName} 中的位置",
+              "在 ${applicationName} 中清除位置",
+              "停止 ${applicationName}"
+            ]
+          }
         }
       }
     },
@@ -101,6 +129,38 @@
               "Imposta ${applicationName} su ${favorite}",
               "Simula ${favorite} con ${applicationName}",
               "Imposta un preferito in ${applicationName}"
+            ]
+          }
+        },
+        "nl" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Stel ${applicationName} in op ${favorite}",
+              "Zet ${applicationName} op ${favorite}",
+              "Simuleer ${favorite} met ${applicationName}",
+              "Stel een favoriet in met ${applicationName}"
+            ]
+          }
+        },
+        "pt-BR" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Definir ${applicationName} como ${favorite}",
+              "Simular ${favorite} com o ${applicationName}",
+              "Definir um favorito no ${applicationName}"
+            ]
+          }
+        },
+        "zh-Hans" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "把 ${applicationName} 设为 ${favorite}",
+              "在 ${applicationName} 中设定 ${favorite}",
+              "用 ${applicationName} 模拟 ${favorite}",
+              "在 ${applicationName} 中设定收藏地点"
             ]
           }
         }

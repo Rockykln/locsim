@@ -18,32 +18,66 @@ struct SettingsView: View {
     @AppStorage(SettingsKey.mapStyle) private var mapStyle = MapStyleOption.standard.rawValue
     @AppStorage(SettingsKey.precision) private var precision = 5
     @AppStorage(SettingsKey.coordinateFormat) private var coordinateFormat = CoordinateFormat.decimal.rawValue
+    @AppStorage(SettingsKey.enteredCoordinates) private var enteredCoordinates = EnteredCoordinates.gps.rawValue
     @AppStorage(SettingsKey.zoom) private var zoom = ZoomOption.district.rawValue
+    @AppStorage(SettingsKey.units) private var units = UnitsOption.automatic.rawValue
     @AppStorage(SettingsKey.autoApply) private var autoApply = false
     @AppStorage(SettingsKey.haptics) private var haptics = true
     @AppStorage(SettingsKey.recentsEnabled) private var recentsEnabled = true
     @AppStorage(SettingsKey.liveActivity) private var liveActivity = true
+    @AppStorage(SettingsKey.iCloudFavorites) private var iCloudFavorites = false
+    @ObservedObject private var favorites = FavoriteList.shared
 
     @State private var importing = false
+    @State private var pairOnDevice = false
+    // Seven quick taps on Commit show the debug screen in test builds.
+    @State private var commitTaps: [Date] = []
     // Read in onAppear: an initial value here would touch the disk every time the parent redraws.
-    @State private var hasPairing = false
-    // Copied from PairingStore, which is not observed, so the footer redraws when it changes.
-    @State private var rejectedDrop = false
-    @State private var lockdownDrop = false
+    @State private var notes = PairingNotes()
     @State private var ddiDownloaded = false
+    @State private var ddiFiles = false
     @State private var ddiLoading = false
     @State private var ddiError: String?
-    @State private var pairingMessage: String?
+    @State private var ddiImported: Date?
+    @State private var importingDDI = false
+    @State private var ddiImporting = false
+    @State private var ddiImportError: String?
+    @State private var confirmRemoveImportedDDI = false
     @State private var showWelcome = false
     @State private var confirmRemove = false
+    @State private var confirmRecentsOff = false
+    @State private var confirmDeleteDDI = false
     @State private var webPage: WebPage?
+    // Which sections show is read when Settings opens or LocSim returns, not while the list is
+    // on screen: changed behind SwiftUI's back, a row count could change in the middle of an
+    // update, and the list stops the app.
+    @State private var whatsNewOnTop = WhatsNew.isOnTop
+    @State private var showsChinaSection = Self.chinaSectionDue
+
+    private var hasPairing: Bool { notes.hasPairing }
+
+    /// Coordinates in China: once the map was found offset here, or another system was chosen.
+    private static var chinaSectionDue: Bool {
+        MapOffset.isActive
+            || UserDefaults.standard.string(forKey: SettingsKey.enteredCoordinates) ?? EnteredCoordinates.gps.rawValue
+                != EnteredCoordinates.gps.rawValue
+    }
 
     var body: some View {
         NavigationStack {
             Form {
+                // Easy to find in the first sessions after an update, then under About.
+                if whatsNewOnTop {
+                    Section { whatsNewRow }
+                }
                 statusSection
                 pairingSection
                 mapSection
+                // Only where it matters: on an iPhone whose map is offset, or once chosen.
+                if showsChinaSection {
+                    chinaSection
+                }
+                favoritesSection
                 connectionSection
                 ddiSection
                 Section {
@@ -53,7 +87,9 @@ struct SettingsView: View {
                         LogRow(log: session.log, label: item)
                     }
                 }
+                helpSection
                 aboutSection
+                legalSection
             }
             .onAppear(perform: readFiles)
             .onChange(of: session.state) { _, _ in readFiles() }
@@ -61,21 +97,26 @@ struct SettingsView: View {
             .onChange(of: scenePhase) { _, phase in
                 guard phase == .active else { return }
                 refreshPairing()
+                whatsNewOnTop = WhatsNew.isOnTop
+                showsChinaSection = Self.chinaSectionDue
             }
             .sheet(isPresented: $showWelcome, onDismiss: {
                 refreshPairing()
-                pairingMessage = nil
+                notes.message = nil
             }) {
                 WelcomeView(fromSettings: true).environmentObject(session)
             }
             .webPageSheet($webPage)
-            .confirmationDialog("Remove the pairing file?", isPresented: $confirmRemove, titleVisibility: .visible) {
+            .sheet(isPresented: $pairOnDevice, onDismiss: refreshPairing) {
+                PairOnDeviceView().environmentObject(session)
+            }
+            .alert("Remove the pairing file?", isPresented: $confirmRemove) {
                 Button("Remove Pairing File", role: .destructive) {
                     PairingStore.remove()
-                    hasPairing = false
-                    rejectedDrop = false
+                    refreshPairing()
                     Task { await session.pairingChanged() }
                 }
+                Button("Cancel", role: .cancel) {}
             } message: {
                 Text("A running simulation stops. You need the setup script to create a new one.")
             }
@@ -87,55 +128,66 @@ struct SettingsView: View {
                         .fontWeight(.semibold)
                 }
             }
-            .fileImporter(isPresented: $importing, allowedContentTypes: [.propertyList, .xml, .data]) { result in
-                do {
-                    try PairingStore.importFile(at: result.get())
-                    pairingMessage = nil
-                    pairingReplaced()
-                    announce(String(localized: "Pairing file imported"))
-                } catch {
-                    let deviceError = error as? DeviceError ?? DeviceError(.pairingInvalid, error.localizedDescription)
-                    pairingMessage = AppError(deviceError).summary
-                    announce(pairingMessage)
+            .pairingImporter(isPresented: $importing, notes: $notes)
+            // Turning it off deletes the list; turning it on again would not bring it back.
+            .alert("Turn off Recent Locations?", isPresented: $confirmRecentsOff) {
+                Button("Turn Off and Delete", role: .destructive) {
+                    recentsEnabled = false
+                    recents.clear()
                 }
-                refreshPairing()
+                Button("Cancel", role: .cancel) {}
+            } message: {
+                Text("The recent locations on this iPhone are deleted.")
+            }
+            .alert("Delete the DDI files?", isPresented: $confirmDeleteDDI) {
+                Button("Delete DDI Files", role: .destructive) {
+                    DDIStore.remove()
+                    // Deleting also takes back the consent: the next download asks again.
+                    UserDefaults.standard.removeObject(forKey: SettingsKey.ddiDownloadAllowed)
+                    readFiles()
+                }
+                Button("Cancel", role: .cancel) {}
+            } message: {
+                Text("About 16 MB. LocSim asks again before it downloads them.")
+            }
+            .alert("Remove the imported disk image?", isPresented: $confirmRemoveImportedDDI) {
+                Button("Remove Imported Disk Image", role: .destructive) {
+                    session.removeImportedDDI()
+                    ddiImportError = nil
+                    readFiles()
+                }
+                Button("Cancel", role: .cancel) {}
+            } message: {
+                Text("LocSim then uses the download from GitHub again.")
             }
         }
     }
 
-    /// Adopts a file the setup script dropped into Documents. While the setup steps are open
-    /// they do this themselves, so a replaced file is handled once.
+    /// Takes in a file the setup script dropped into Documents and shows the current state.
     private func refreshPairing() {
-        guard !showWelcome else { return }
-        if PairingStore.adoptNow() { pairingReplaced() }
-        hasPairing = PairingStore.exists
-        rejectedDrop = PairingStore.rejectedDrop
-        lockdownDrop = PairingStore.lockdownDrop
-    }
-
-    private func pairingReplaced() {
-        Task {
-            if session.isPreview { session.endPreview() }
-            await session.pairingChanged()
-            await session.checkPairing()
-        }
+        let adopted = session.adoptDroppedPairing()
+        notes.refresh()
+        // A file taken in replaces whatever an earlier import failed with.
+        if adopted { notes.message = nil }
     }
 
     private var statusSection: some View {
         Section {
             HStack(spacing: 12) {
                 Circle()
-                    .fill(stateColor)
+                    .fill(session.statusColor)
                     .frame(width: 10, height: 10)
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(stateTitle)
+                    Text(session.statusTitle)
                         .font(.headline)
-                    if let detail = stateDetail {
+                    if let detail = stateDetail() {
+                        // An error is shown in full: the advice and the code come last.
                         Text(detail)
+                            .accessibilityLabel(stateDetail(spoken: true) ?? detail)
                             .font(.caption)
                             .foregroundStyle(.secondary)
-                            .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 3)
+                            .lineLimit(dynamicTypeSize.isAccessibilitySize || session.state.isFailure ? nil : 3)
                     }
                 }
                 .accessibilityElement(children: .combine)
@@ -160,6 +212,14 @@ struct SettingsView: View {
         Section {
             item("Pairing File", "key.fill", .orange,
                  value: hasPairing ? String(localized: "Imported") : String(localized: "Missing"))
+            if OnDevicePairing.isSupported {
+                Button {
+                    pairOnDevice = true
+                } label: {
+                    item("Pair on This iPhone", "iphone.radiowaves.left.and.right", .blue)
+                }
+                .foregroundStyle(.primary)
+            }
             Button {
                 importing = true
             } label: {
@@ -169,7 +229,9 @@ struct SettingsView: View {
             if hasPairing {
                 // The setup steps on top have their own row; one announcement is enough.
                 PairingCheckRow(announces: !showWelcome) {
-                    item("Check Pairing File", "checkmark.shield.fill", .green)
+                    item("Check Pairing File", "checkmark.shield.fill", .green) {
+                        PairingCheckResult()
+                    }
                 }
                 .foregroundStyle(.primary)
                 Button(role: .destructive) {
@@ -188,16 +250,9 @@ struct SettingsView: View {
         } header: {
             Text("Pairing")
         } footer: {
-            if let pairingMessage {
-                ErrorFooter(pairingMessage)
-            } else if rejectedDrop {
-                ErrorFooter(String(localized: "The pairing file was not valid and has been removed. Run the setup script again."))
-            } else if lockdownDrop, !hasPairing {
-                // Kept: it may be the user's own file for another tool.
-                ErrorFooter(String(localized: "This is a lockdown pairing file. LocSim needs the RPPairing file from the setup script."))
-            } else {
-                Text("Created once with the setup script on a computer.")
-            }
+            PairingFooter(notes: notes, fallback: OnDevicePairing.isSupported
+                ? "Created once on this iPhone or with the setup script on a computer." as LocalizedStringKey
+                : "Created once with the setup script on a computer.")
         }
     }
 
@@ -218,29 +273,80 @@ struct SettingsView: View {
             } label: {
                 item("Coordinate Format", "globe.europe.africa", .teal)
             }
+            .onChange(of: coordinateFormat) { _, _ in session.coordinateFormatChanged() }
             if coordinateFormat == CoordinateFormat.decimal.rawValue {
                 Stepper(value: $precision, in: 3...7) {
                     item("Decimal Places", "number", .teal, value: "\(precision)")
                 }
+                .onChange(of: precision) { _, _ in session.coordinateFormatChanged() }
             }
+            Picker(selection: $units) {
+                ForEach(UnitsOption.allCases) { Text($0.title).tag($0.rawValue) }
+            } label: {
+                item("Units", "ruler", .teal)
+            }
+            // The Live Activity of a route shows distance and speed; a standing route sends it nothing new.
+            .onChange(of: units) { _, _ in session.liveActivityChanged() }
             Toggle(isOn: $autoApply) {
                 item("Set on Selection", "location.fill", .red)
             }
             Toggle(isOn: $haptics) {
                 item("Haptics", "iphone.radiowaves.left.and.right", .pink)
             }
-            Toggle(isOn: $recentsEnabled) {
+            // Off asks first when there is something to delete.
+            Toggle(isOn: Binding(get: { recentsEnabled }, set: { on in
+                if !on, !recents.items.isEmpty {
+                    confirmRecentsOff = true
+                } else {
+                    recentsEnabled = on
+                    if !on { recents.clear() }
+                }
+            })) {
                 item("Recent Locations", "clock.fill", .gray, value: recentsEnabled ? "\(recents.items.count)" : nil)
             }
-            .onChange(of: recentsEnabled) { _, on in if !on { recents.clear() } }
             Toggle(isOn: $liveActivity) {
                 item("Live Activity", "platter.filled.bottom.iphone", .blue)
             }
-            .onChange(of: liveActivity) { _, _ in session.liveActivityChanged() }
+            .onChange(of: liveActivity) { _, on in session.liveActivityChanged(reshow: on) }
         } header: {
             Text("Map")
         } footer: {
-            Text("Set on Selection sends a choice right away. Recent Locations keeps the last five.")
+            Text("Recent Locations keeps the last five; turning it off deletes them.")
+        }
+    }
+
+    private var chinaSection: some View {
+        Section {
+            Picker(selection: $enteredCoordinates) {
+                ForEach(EnteredCoordinates.allCases) { Text($0.title).tag($0.rawValue) }
+            } label: {
+                item("Coordinates in China", "globe.asia.australia.fill", .teal)
+            }
+            .onChange(of: enteredCoordinates) { _, _ in session.coordinateFormatChanged() }
+        } footer: {
+            Text("Maps in mainland China show places 100 to 700 m from their GPS position. This sets which of the two typed, pasted and shown coordinates use. Places picked on the map or found in search are converted automatically.")
+        }
+    }
+
+    private var favoritesSection: some View {
+        Section {
+            Toggle(isOn: $iCloudFavorites) {
+                item("iCloud Sync", "icloud.fill", .blue)
+            }
+            .onChange(of: iCloudFavorites) { _, on in
+                if on { FavoriteSync.turnedOn(FavoriteList.shared) } else { FavoriteSync.turnedOff() }
+            }
+            if !favorites.removedByICloud.isEmpty {
+                Button {
+                    favorites.restoreRemovedByICloud()
+                } label: {
+                    item("Restore Removed Favorites", "arrow.uturn.backward", .orange,
+                         value: "\(favorites.removedByICloud.count)")
+                }
+                .foregroundStyle(.primary)
+            }
+        } header: {
+            Text("Favorites")
         }
     }
 
@@ -249,6 +355,9 @@ struct SettingsView: View {
             field("Port", "number", .blue, text: $port, placeholder: String(localized: "Auto"))
             field("Hostname", "desktopcomputer", .blue, text: $hostname,
                   placeholder: Defaults.hostname, keyboard: .asciiCapable)
+                // A check result was for the old values.
+                .onChange(of: hostname) { _, _ in session.resetPairingCheck() }
+                .onChange(of: port) { _, _ in session.resetPairingCheck() }
             Stepper(value: $resend, in: 3...60) {
                 item("Resend Interval", "arrow.clockwise", .green,
                      value: Duration.seconds(resend).formatted(.units(allowed: [.seconds], width: .abbreviated)))
@@ -256,7 +365,7 @@ struct SettingsView: View {
             // Applies now, not only after the current wait.
             .onChange(of: resend) { _, _ in session.resendIntervalChanged() }
             Toggle(isOn: $keepAlive) {
-                item("Keep Alive in Background", "moon.fill", .indigo)
+                item("Keep Location in Background", "moon.fill", .indigo)
             }
             .onChange(of: keepAlive) { _, on in session.keepAliveChanged(on) }
         } header: {
@@ -266,44 +375,110 @@ struct SettingsView: View {
             if !port.trimmingCharacters(in: .whitespaces).isEmpty, PairingPorts.manual(port) == nil {
                 ErrorFooter(String(localized: "Port must be a number from 1 to 65535. Leave it empty to find it automatically."))
             } else {
-                Text("Connecting needs Wi-Fi, then cellular works too. “Keep Alive in Background” keeps the simulation running in the background.")
+                Text("Connecting needs Wi-Fi, then cellular works too.")
             }
         }
     }
 
     private var ddiSection: some View {
         Section {
-            item("Files", "externaldrive.fill", .purple,
-                 value: ddiDownloaded ? String(localized: "Downloaded") : String(localized: "Not downloaded"))
+            item("Files", "externaldrive.fill", .purple, value: ddiState)
             Toggle(isOn: $autoMount) {
                 item("Mount Automatically", "arrow.down.circle.fill", .purple)
             }
-            if ddiDownloaded {
+            if ddiImported != nil {
                 Button(role: .destructive) {
-                    DDIStore.remove()
-                    ddiDownloaded = false
+                    confirmRemoveImportedDDI = true
                 } label: {
-                    item("Delete DDI Files", "trash.fill", .red)
+                    item("Remove Imported Disk Image", "trash.fill", .red)
                 }
                 .foregroundStyle(.red)
+                .disabled(ddiBusy)
             } else {
+                // Also images for another iOS version, which the current one does not use.
+                if ddiFiles {
+                    Button(role: .destructive) {
+                        confirmDeleteDDI = true
+                    } label: {
+                        item("Delete DDI Files", "trash.fill", .red)
+                    }
+                    .foregroundStyle(.red)
+                    .disabled(ddiBusy)
+                }
+                if !ddiDownloaded {
+                    Button {
+                        downloadDDI()
+                    } label: {
+                        HStack {
+                            item("Download DDI Files", "arrow.down.to.line", .purple)
+                            if ddiLoading || session.ddiDownloading { ProgressView() }
+                        }
+                    }
+                    .disabled(ddiLoading || session.ddiDownloading)
+                }
+            }
+            // Only while there is none for this iOS version: once downloaded or imported, it is not needed.
+            if ddiImported == nil, !ddiDownloaded {
                 Button {
-                    downloadDDI()
+                    importingDDI = true
                 } label: {
                     HStack {
-                        item("Download DDI Files", "arrow.down.to.line", .purple)
-                        if ddiLoading { ProgressView() }
+                        item("Import Disk Image…", "square.and.arrow.down.fill", .purple)
+                        if ddiImporting { ProgressView() }
                     }
                 }
-                .disabled(ddiLoading)
+                .disabled(ddiBusy)
+                // Kept off the form, which already has the pairing file importer.
+                .fileImporter(isPresented: $importingDDI, allowedContentTypes: [.folder, .data],
+                              allowsMultipleSelection: true) { result in
+                    if case .success(let urls) = result, !urls.isEmpty { importDDI(urls) }
+                }
             }
         } header: {
             Text("Developer Disk Image")
         } footer: {
             VStack(alignment: .leading, spacing: 6) {
                 if let ddiError { ErrorFooter(ddiError) }
-                Text("Needed if iOS does not provide it. About 16 MB from GitHub, can be downloaded here in advance.")
+                if let ddiImportError { ErrorFooter(ddiImportError) }
+                if ddiImported != nil {
+                    Text("LocSim uses the imported image instead of downloading it. iOS checks its signature when installing it.")
+                } else {
+                    Text("Needed if iOS does not provide it. About 16 MB from GitHub, can be downloaded here in advance.")
+                    if !ddiDownloaded {
+                        Text("Or import the Restore folder from /Library/Developer/DeveloperDiskImages/iOS_DDI on a Mac with Xcode.")
+                    }
+                }
             }
+        }
+    }
+
+    private var ddiState: String {
+        if let ddiImported {
+            return String(localized: "Imported \(ddiImported.formatted(date: .abbreviated, time: .omitted))",
+                          comment: "Developer Disk Image files; %@ is the date they were imported")
+        }
+        return ddiDownloaded ? String(localized: "Downloaded") : String(localized: "Not downloaded")
+    }
+
+    // A connection may be about to mount the files, or they are being downloaded or imported.
+    private var ddiBusy: Bool {
+        ddiLoading || ddiImporting || session.ddiDownloading || session.state == .connecting
+            || session.state.isReconnecting
+    }
+
+    private func importDDI(_ urls: [URL]) {
+        ddiImporting = true
+        ddiImportError = nil
+        Task {
+            defer { ddiImporting = false }
+            do {
+                try await session.importDDI(urls)
+                announce(String(localized: "Developer Disk Image imported"))
+            } catch {
+                ddiImportError = (error as? DDIStore.ImportFailure ?? .unreadable).message
+                announce(ddiImportError)
+            }
+            readFiles()
         }
     }
 
@@ -319,7 +494,7 @@ struct SettingsView: View {
                 ddiError = AppError(error).summary
                 announce(ddiError)
             }
-            ddiDownloaded = DDIStore.isDownloaded(DDIMethod.current)
+            readFiles()
         }
     }
 
@@ -333,6 +508,23 @@ struct SettingsView: View {
         Section {
             item("Version", "info.circle.fill", .gray, value: AppLinks.version)
             item("Commit", "number.circle.fill", .gray, value: AppLinks.commit)
+                .contentShape(Rectangle())
+                .onTapGesture { commitTapped() }
+                .sensoryFeedback(trigger: session.debugUnlocked) { _, unlocked in unlocked && haptics ? .success : nil }
+            #if DEBUG || LOCSIM_BETA
+            if session.debugUnlocked {
+                NavigationLink {
+                    DebugView()
+                        .environmentObject(session)
+                } label: {
+                    item("Debug Info", "ladybug.fill", .gray)
+                }
+            }
+            #endif
+            if !whatsNewOnTop {
+                whatsNewRow
+            }
+            // iOS shows the language choice there only when more than one language is set up.
             Button {
                 if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
             } label: {
@@ -345,18 +537,45 @@ struct SettingsView: View {
                 }
             }
             .foregroundStyle(.primary)
-            NavigationLink {
-                AcknowledgementsView()
-            } label: {
-                item("Acknowledgements", "doc.text.fill", .gray)
-            }
-            externalLink("Privacy Policy", "hand.raised.fill", .blue, AppLinks.privacy)
-            externalLink("Support", "questionmark.circle.fill", .blue, AppLinks.support)
             externalLink("Website", "safari.fill", .blue, AppLinks.website)
             externalLink("Repository", "chevron.left.forwardslash.chevron.right", .indigo, AppLinks.repository)
         } header: {
             // The support page and the problem report point here for version and commit.
             Text("About")
+        } footer: {
+            Text("If Settings shows no Language option for LocSim, add another language under General > Language & Region first.")
+        }
+    }
+
+    private var helpSection: some View {
+        Section {
+            externalLink("Support", "questionmark.circle.fill", .blue, AppLinks.support)
+            externalLink("Questions & Ideas", "bubble.left.and.bubble.right.fill", .green, AppLinks.discussions)
+        } header: {
+            Text("Help")
+        } footer: {
+            Text("“Questions & Ideas” opens GitHub Discussions.")
+        }
+    }
+
+    private var legalSection: some View {
+        Section {
+            externalLink("Privacy Policy", "hand.raised.fill", .blue, AppLinks.privacy)
+            NavigationLink {
+                AcknowledgementsView()
+            } label: {
+                item("Acknowledgements", "doc.text.fill", .gray)
+            }
+        } header: {
+            Text("Legal")
+        }
+    }
+
+    private var whatsNewRow: some View {
+        NavigationLink {
+            WhatsNewView(fromSettings: true)
+        } label: {
+            item("What's New", "star.fill", .orange)
         }
     }
 
@@ -378,10 +597,33 @@ struct SettingsView: View {
     private func readFiles() {
         refreshPairing()
         ddiDownloaded = DDIStore.isDownloaded(DDIMethod.current)
+        ddiFiles = DDIStore.hasFiles
+        ddiImported = DDIStore.importedDate(DDIMethod.current)
+        // A download that failed here may have worked since, e.g. while connecting.
+        if ddiDownloaded { ddiError = nil }
+    }
+
+    /// Test builds only, and only until LocSim ends: App Store builds have no hidden features.
+    private func commitTapped() {
+        guard ProcessStats.isTestBuild, !session.debugUnlocked else { return }
+        let now = Date()
+        commitTaps = commitTaps.filter { now.timeIntervalSince($0) < 3 } + [now]
+        if commitTaps.count >= 7 {
+            commitTaps = []
+            session.debugUnlocked = true
+        }
     }
 
     private func item(
         _ title: LocalizedStringKey, _ symbol: String, _ color: Color, value: String? = nil
+    ) -> some View {
+        item(title, symbol, color, value: value) { EmptyView() }
+    }
+
+    /// `detail` stands under the title, in line with it.
+    private func item<Detail: View>(
+        _ title: LocalizedStringKey, _ symbol: String, _ color: Color, value: String? = nil,
+        @ViewBuilder detail: () -> Detail
     ) -> some View {
         // At large text sizes the value goes below the title, which then has the full width.
         let stacked = dynamicTypeSize.isAccessibilitySize
@@ -393,9 +635,12 @@ struct SettingsView: View {
                     .frame(width: 28, height: 28)
                     .background(color.gradient, in: RoundedRectangle(cornerRadius: 7, style: .continuous))
                     .accessibilityHidden(true)
-                Text(title)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .layoutPriority(1)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(title)
+                        .fixedSize(horizontal: false, vertical: true)
+                    detail()
+                }
+                .layoutPriority(1)
                 Spacer(minLength: 8)
                 if let value, !stacked { valueText(value) }
             }
@@ -429,39 +674,25 @@ struct SettingsView: View {
         }
     }
 
-    // Until the device answers, the state still says active although the location is going.
-    private var stateTitle: String {
-        if session.isClearing { return String(localized: "Clearing") }
-        switch session.state {
-        case .idle: return String(localized: "Not active")
-        case .connecting: return String(localized: "Connecting")
-        case .active: return session.isPreview ? String(localized: "Preview") : String(localized: "Active")
-        case .reconnecting: return String(localized: "Reconnecting")
-        case .failed(let error): return error.title
-        }
-    }
-
-    private var stateDetail: String? {
+    /// `spoken` reads the coordinate in words for VoiceOver.
+    private func stateDetail(spoken: Bool = false) -> String? {
         if session.isClearing { return nil }
         switch session.state {
         case .active:
             var parts: [String] = []
-            if let active = session.active { parts.append(CoordinateParser.format(active)) }
+            if let active = session.active {
+                parts.append(spoken ? CoordinateParser.spoken(active) : CoordinateParser.format(active))
+            }
             if let port = session.port { parts.append(String(localized: "Port \(Int(port))")) }
             if session.isPreview { parts.append(String(localized: "The location of this iPhone does not change.")) }
             return parts.joined(separator: " · ")
-        case .reconnecting(let error), .failed(let error): return error.messageWithCode
+        // Reconnecting shows no title elsewhere in this row; the question texts need it.
+        case .reconnecting(let error): return error.summary
+        case .failed(let error):
+            let message = session.message(for: error).replacingOccurrences(of: "\n\n", with: " ")
+            return String(localized: "\(message) (\(error.code))")
+        case .connecting: return session.connectStep
         default: return nil
-        }
-    }
-
-    private var stateColor: Color {
-        if session.isClearing { return .orange }
-        switch session.state {
-        case .active: return .green
-        case .failed: return .red
-        case .connecting, .reconnecting: return .orange
-        case .idle: return .gray
         }
     }
 }

@@ -27,37 +27,102 @@
       },
       "shouldTranslate" : false
     },
+    "GPX File" : {
+      "comment" : "Kind of document LocSim opens, as the system shows it",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPX-Datei"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archivo GPX"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fichier GPX"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "File GPX"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPX-bestand"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arquivo GPX"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPX文件"
+          }
+        }
+      }
+    },
     "NSLocalNetworkUsageDescription" : {
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sucht den Remote-Pairing-Dienst dieses Geräts."
+            "value" : "Sucht den Remote-Pairing-Dienst dieses Geräts und zeigt LocSim in den Einstellungen an, um das Gerät damit zu koppeln."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Finds the Remote Pairing service of this device."
+            "value" : "Finds the Remote Pairing service of this device and lists LocSim in Settings to pair this device with it."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Busca el servicio Remote Pairing de este dispositivo."
+            "value" : "Busca el servicio Remote Pairing de este dispositivo y muestra LocSim en Ajustes para emparejar el dispositivo con LocSim."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Trouve le service Remote Pairing de cet appareil."
+            "value" : "Trouve le service Remote Pairing de cet appareil et affiche LocSim dans Réglages pour jumeler l’appareil avec LocSim."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Trova il servizio Remote Pairing di questo dispositivo."
+            "value" : "Trova il servizio Remote Pairing di questo dispositivo e mostra LocSim in Impostazioni per abbinare il dispositivo a LocSim."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoekt de Remote Pairing-dienst van dit apparaat en toont LocSim in Instellingen om het apparaat ermee te koppelen."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encontra o serviço Remote Pairing deste dispositivo e mostra o LocSim em Ajustes para emparelhar o dispositivo com ele."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用于查找此设备的Remote Pairing服务，并在“设置”中显示LocSim，以便将此设备与LocSim配对。"
           }
         }
       }
@@ -68,31 +133,49 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zeigt deinen Standort auf der Karte. Während ein Standort simuliert wird, nutzt LocSim die Ortung im Hintergrund, um die Verbindung zu diesem iPhone offen zu halten."
+            "value" : "Zeigt deinen Standort auf der Karte. Während ein Standort simuliert wird, prüft LocSim im Hintergrund, ob iOS ihn auf deinen echten Standort zurückgesetzt hat, und setzt den simulierten erneut."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shows your position on the map. While a location is simulated, LocSim uses location in the background to keep its connection to this iPhone open."
+            "value" : "Shows your position on the map. While a location is simulated, LocSim checks in the background whether iOS has reset it to your real location, and sets the simulated one again."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Muestra tu ubicación en el mapa. Mientras se simula una ubicación, LocSim usa la ubicación en segundo plano para mantener abierta su conexión con este iPhone."
+            "value" : "Muestra tu ubicación en el mapa. Mientras se simula una ubicación, LocSim comprueba en segundo plano si iOS la ha restablecido a tu ubicación real y vuelve a establecer la simulada."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Affiche votre position sur la carte. Pendant la simulation d’une position, LocSim utilise la localisation en arrière-plan pour garder ouverte sa connexion à cet iPhone."
+            "value" : "Affiche votre position sur la carte. Pendant la simulation d’une position, LocSim vérifie en arrière-plan si iOS l’a remise à votre position réelle et rétablit la position simulée."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mostra la tua posizione sulla mappa. Mentre simula una posizione, LocSim usa la localizzazione in background per mantenere aperta la connessione a questo iPhone."
+            "value" : "Mostra la tua posizione sulla mappa. Mentre simula una posizione, LocSim controlla in background se iOS l’ha riportata alla tua posizione reale e reimposta quella simulata."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toont je positie op de kaart. Terwijl een locatie wordt gesimuleerd, controleert LocSim op de achtergrond of iOS die heeft teruggezet naar je echte locatie, en stelt de gesimuleerde opnieuw in."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra a sua posição no mapa. Enquanto uma localização é simulada, o LocSim verifica em segundo plano se o iOS a redefiniu para a sua localização real e define a simulada novamente."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在地图上显示你的位置。模拟位置期间，LocSim会在后台检查iOS是否已将其恢复为你的真实位置，如果是，则重新设定模拟位置。"
           }
         }
       }

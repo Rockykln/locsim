@@ -13,9 +13,23 @@ struct SimulationActivityAttributes: ActivityAttributes {
         var startedAt: Date
         /// The Set is still connecting; nothing is simulated yet.
         var connecting = false
+        /// For VoiceOver, which reads degree symbols poorly.
+        var spokenCoordinate: String?
+        /// The location moves along a route; name and coordinate are its destination.
+        var route: Route?
 
         enum CodingKeys: String, CodingKey {
-            case name, coordinate, reconnecting, startedAt, connecting
+            case name, coordinate, reconnecting, startedAt, connecting, spokenCoordinate, route
+        }
+
+        struct Route: Codable, Hashable {
+            /// While moving, the bar fills from `start` to `end` on its own; nil while paused.
+            var start: Date?
+            var end: Date?
+            /// Part of the way done, for a route that stands.
+            var done: Double
+            /// Distance left and speed when the app last updated it, e.g. "12.3 km left · 80 km/h".
+            var detail: String?
         }
     }
 }
@@ -31,6 +45,8 @@ extension SimulationActivityAttributes.ContentState {
         reconnecting = try c.decodeIfPresent(Bool.self, forKey: .reconnecting) ?? false
         startedAt = try c.decodeIfPresent(Date.self, forKey: .startedAt) ?? Date()
         connecting = try c.decodeIfPresent(Bool.self, forKey: .connecting) ?? false
+        spokenCoordinate = try c.decodeIfPresent(String.self, forKey: .spokenCoordinate)
+        route = try? c.decodeIfPresent(Route.self, forKey: .route)
     }
 }
 
@@ -45,12 +61,27 @@ struct StopSimulationIntent: LiveActivityIntent {
     @MainActor
     func perform() async throws -> some IntentResult {
         #if LOCSIM_APP
-        await SimulationSession.shared.clear()
-        // iOS may suspend LocSim as soon as this returns; the activity must be gone by then.
-        for activity in Activity<SimulationActivityAttributes>.activities {
-            await activity.end(nil, dismissalPolicy: .immediate)
-        }
+        try await Self.clear()
         #endif
         return .result()
     }
+
+    #if LOCSIM_APP
+    /// Also behind the Control Center switch.
+    @MainActor
+    static func clear() async throws {
+        let session = SimulationSession.shared
+        await session.clear()
+        // iOS may suspend LocSim as soon as this returns; the activity must be gone by then.
+        // Kept when the Clear failed, is still waiting for the device, or a new Set started
+        // meanwhile: the location may still be simulated.
+        // A failed Clear is reported, so the Control Center button does not look like it worked.
+        if let error = session.state.error { throw LocationIntentError(error.summary) }
+        guard session.active == nil, session.state != .connecting, !session.isClearing,
+              session.unclearedPlace == nil else { return }
+        for activity in Activity<SimulationActivityAttributes>.activities {
+            await activity.end(nil, dismissalPolicy: .immediate)
+        }
+    }
+    #endif
 }

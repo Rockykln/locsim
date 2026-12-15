@@ -1,6 +1,7 @@
 import AppIntents
 import CoreLocation
 import Foundation
+import LocSimCore
 
 /// Setting a location needs the app in the foreground: the first connection may ask for the
 /// VPN configuration, and the background keep-alive can only start from there.
@@ -46,11 +47,17 @@ struct SetCoordinatesIntent: AppIntent {
 
     @MainActor
     func perform() async throws -> some IntentResult & ProvidesDialog {
-        guard let c = CoordinateParser.parse(coordinates) else {
+        // Whole numbers count here: "0, 0" is meant as coordinates, not typed halfway.
+        guard let c = CoordinateParser.parse(coordinates, allowWholeNumbers: true) else {
             throw LocationIntentError(String(localized: "No coordinates found in “\(coordinates)”."))
         }
-        try await LocationIntentRunner.set(c, name: nil)
-        return .result(dialog: "LocSim simulates \(CoordinateParser.format(c)).")
+        // The same names as in the app: from a map link, else a favorite or recent place at this spot.
+        let name = CoordinateParser.linkName(in: coordinates) ?? SimulationSession.shared.knownName(for: c)
+        try await LocationIntentRunner.set(c, name: name)
+        // Siri reads degree symbols poorly; the coordinate is spoken in words and shown as usual.
+        return .result(dialog: IntentDialog(
+            full: "LocSim simulates \(CoordinateParser.spoken(c)).",
+            supporting: "LocSim simulates \(CoordinateParser.format(c))."))
     }
 }
 
@@ -72,12 +79,15 @@ struct ClearLocationIntent: AppIntent {
         let session = SimulationSession.shared
         // A location only lasts as long as this process, so a fresh launch has nothing to clear.
         // After a Clear that did not finish, the device may still simulate it: try again.
-        let unfinished = session.state.error?.code == AppError.clearFailedCode
+        let unfinished = session.state.error?.code == AppError.clearFailedCode || session.unclearedPlace != nil
         guard session.canClear || unfinished else {
             return .result(dialog: "No location is simulated.")
         }
+        // The preview only moved the pin; the device never had a location to give back.
+        let wasPreview = session.isPreview
         // Also waits for the Live Activity to end: iOS may suspend LocSim as soon as this returns.
         await session.clear()
+        if wasPreview { return .result(dialog: "No location is simulated.") }
         if let error = session.state.error { throw LocationIntentError(error.summary) }
         return .result(dialog: "The real location is back.")
     }
@@ -88,15 +98,22 @@ enum LocationIntentRunner {
     static func set(_ c: CLLocationCoordinate2D, name: String?) async throws {
         let session = SimulationSession.shared
         // Without the one-time setup there is nothing to connect to; say so instead of failing later.
-        guard session.hasPairing else {
+        // The preview only moves the pin; a Shortcut must not report a location as simulated.
+        // A file the setup script copied in is taken in when the connection starts.
+        guard PairingStore.exists || PairingStore.hasDroppedFile || Demo.isOn else {
             throw LocationIntentError(String(localized: "LocSim is not set up yet. Open LocSim and follow the setup steps."))
         }
+        if session.isPreview { session.endPreview() }
         // Waits also while this Set is queued behind another one, so Shortcuts hear how it ended.
         switch await session.setAndWait(c, name: name) {
         case .set:
             return
+        case .failed(let error) where AppError.questionCodes.contains(error.code):
+            // The question waits in LocSim, and the answer there sets this place. Running the
+            // Shortcut again would only ask again.
+            throw LocationIntentError(String(localized: "LocSim needs an answer first. Open LocSim and answer the question there; then it sets the location. (\(error.code))"))
         case .failed(let error):
-            throw LocationIntentError(error.summary)
+            throw LocationIntentError(session.summary(for: error))
         case .notSet:
             throw LocationIntentError(String(localized: "The location was not set."))
         }
@@ -133,7 +150,9 @@ struct SetPlaceIntent: AppIntent {
     func perform() async throws -> some IntentResult & ProvidesDialog {
         let found: PlaceSearch.Place
         if let c = CoordinateParser.parse(place) {
-            found = .init(name: CoordinateParser.format(c), coordinate: c)
+            // A map link keeps the place name it carries, as when pasted into the search field.
+            let name = CoordinateParser.linkName(in: place) ?? SimulationSession.shared.knownName(for: c)
+            found = .init(name: name, coordinate: c)
         } else {
             let search = PlaceSearch()
             do {
@@ -148,7 +167,8 @@ struct SetPlaceIntent: AppIntent {
             }
         }
         try await LocationIntentRunner.set(found.coordinate, name: found.name)
-        return .result(dialog: "LocSim simulates \(found.name).")
+        let shown = found.name ?? CoordinateParser.format(found.coordinate)
+        return .result(dialog: "LocSim simulates \(shown).")
     }
 }
 

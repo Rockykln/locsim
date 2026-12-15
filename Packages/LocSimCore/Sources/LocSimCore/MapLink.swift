@@ -4,7 +4,7 @@ import Foundation
 public enum MapLink {
     public static func url(in text: String) -> URL? {
         let found = links(in: text).map(\.url)
-        let maps = found.filter { $0.scheme?.lowercased() == "geo" || isMap($0) }
+        let maps = found.filter(isPlaceLink)
         // A Maps link wins over other links in the same text, one with coordinates over one without.
         return maps.first(where: hasCoordinates) ?? maps.first ?? found.first
     }
@@ -36,12 +36,17 @@ public enum MapLink {
         let isGeo = link.lowercased().hasPrefix("geo:")
         // Chats put links in sentences or brackets: "see https://…)." should not keep ")."
         // A closing bracket stays only if it closes one in the link, e.g. a geo: label.
+        // Counted once: counting again for every dropped bracket made a long run of ")" slow.
         let opening: [Character: Character] = [")": "(", "]": "[", "}": "{"]
+        var count: [Character: Int] = [:]
+        for c in link where "()[]{}".contains(c) { count[c, default: 0] += 1 }
         while let last = link.last {
-            if ".,;:!?'\"".contains(last) {
+            // Typographic quotes and CJK punctuation too: „https://…“, «https://…», 「https://…」.
+            if ".,;:!?'\"”“’‘»«›‹」』。，、".contains(last) {
                 link.removeLast()
-            } else if let open = opening[last], link.filter({ $0 == last }).count > link.filter({ $0 == open }).count {
+            } else if let open = opening[last], count[last, default: 0] > count[open, default: 0] {
                 link.removeLast()
+                count[last, default: 0] -= 1
             } else {
                 break
             }
@@ -54,13 +59,19 @@ public enum MapLink {
         return (url, dropped)
     }
 
+    /// A Maps link or a geo: URI: both can carry coordinates or a place name to search for.
+    public static func isPlaceLink(_ url: URL) -> Bool {
+        url.scheme?.lowercased() == "geo" || isMap(url)
+    }
+
     public static func isMap(_ url: URL) -> Bool {
         guard let host = url.host?.lowercased() else { return false }
         if host == "maps.apple" || host.hasSuffix(".maps.apple") { return true }
         if host == "maps.apple.com" || host.hasSuffix(".maps.apple.com") { return true }
         if host == "maps.app.goo.gl" || isGoogleShortLink(url) { return true }
         let bare = host.hasPrefix("www.") ? String(host.dropFirst(4)) : host
-        if ["openstreetmap.org", "osm.org", "waze.com"].contains(bare) { return true }
+        // Not every subdomain: wiki.openstreetmap.org or support.waze.com are no maps.
+        if ["openstreetmap.org", "osm.org", "waze.com", "ul.waze.com"].contains(bare) { return true }
         if bare == "bing.com", url.path.hasPrefix("/maps") { return true }
         // google.com/maps, google.de/maps, maps.google.com, but not docs.google.com.
         return host.hasPrefix("maps.google.") || (bare.hasPrefix("google.") && url.path.hasPrefix("/maps"))
@@ -70,7 +81,15 @@ public enum MapLink {
     /// redirects to. Only Apple's links are resolved, since Apple already serves the map.
     public static func isAppleShortLink(_ url: URL) -> Bool {
         let host = url.host?.lowercased() ?? ""
-        return (host == "maps.apple" || host.hasSuffix(".maps.apple")) && url.path.hasPrefix("/p/")
+        return ["http", "https"].contains(url.scheme?.lowercased() ?? "")
+            && (host == "maps.apple" || host.hasSuffix(".maps.apple")) && url.path.hasPrefix("/p/")
+    }
+
+    /// Where a short link may lead: only Apple's own hosts over https. Other hosts are not asked.
+    public static func isAppleRedirect(_ url: URL) -> Bool {
+        let host = url.host?.lowercased() ?? ""
+        return url.scheme?.lowercased() == "https"
+            && (host == "apple" || host.hasSuffix(".apple") || host == "apple.com" || host.hasSuffix(".apple.com"))
     }
 
     /// The last redirect of a short link can be a page without the place (maps.apple.com/unsupported),
@@ -90,15 +109,32 @@ public enum MapLink {
         return host == "maps.app.goo.gl" || (host == "goo.gl" && url.path.hasPrefix("/maps"))
     }
 
-    /// Query values with "+" for spaces, as Google writes them.
+    /// Query values with "+" for spaces, as Google writes them. Read encoded, so an encoded plus
+    /// ("A%2BB") stays a plus.
     static func value(_ name: String, in url: URL) -> String? {
-        let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
-        return items.first(where: { $0.name.lowercased() == name })?.value?.replacingOccurrences(of: "+", with: " ")
+        let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.percentEncodedQueryItems ?? []
+        guard let raw = items.first(where: { ($0.name.removingPercentEncoding ?? $0.name).lowercased() == name })?.value
+        else { return nil }
+        return decoded(raw)
+    }
+
+    private static func decoded(_ raw: String) -> String {
+        let spaced = raw.replacingOccurrences(of: "+", with: " ")
+        return spaced.removingPercentEncoding ?? spaced
+    }
+
+    /// The path split before decoding, so "Karlova 186/25" in one segment stays one part.
+    /// Empty segments are kept.
+    static func pathParts(_ url: URL) -> [String] {
+        url.path(percentEncoded: true).split(separator: "/", omittingEmptySubsequences: false).map { decoded(String($0)) }
     }
 
     /// The place name in a link, to label the pin or to search for when there are no coordinates.
     public static func placeName(_ url: URL) -> String? {
-        for key in ["name", "q", "query", "address"] {
+        // A search or event link next to coordinates names nothing on the map.
+        guard isPlaceLink(url) else { return nil }
+        // daddr and destination: the target of a route.
+        for key in ["name", "q", "query", "address", "daddr", "destination"] {
             guard var value = value(key, in: url)?.trimmingCharacters(in: .whitespacesAndNewlines),
                   !value.isEmpty else { continue }
             // geo: labels: "geo:0,0?q=Cafe(Label)" or "q=48.85,2.35(Cafe)"
@@ -106,17 +142,46 @@ public enum MapLink {
                 let label = String(value[value.index(after: open)..<value.index(before: value.endIndex)])
                 let base = String(value[..<open]).trimmingCharacters(in: .whitespaces)
                 value = CoordinateText.parse(base) != nil || base.isEmpty ? label : base
+                value = value.trimmingCharacters(in: .whitespaces)
             }
-            if CoordinateText.parse(value) != nil { continue }
+            // An empty label, "geo:48.85,2.35?q=48.85,2.35()", names nothing.
+            if value.isEmpty || CoordinateText.parse(value) != nil { continue }
             return value
         }
         // Google Maps: /maps/place/<name>/… and /maps/search/<name>/…
-        let parts = url.pathComponents
+        let parts = pathParts(url).filter { !$0.isEmpty }
         if let maps = parts.firstIndex(of: "maps"), parts.indices.contains(maps + 2),
            ["place", "search"].contains(parts[maps + 1]) {
-            let name = parts[maps + 2].replacingOccurrences(of: "+", with: " ")
+            let name = parts[maps + 2]
             if !name.hasPrefix("@"), CoordinateText.parse(name) == nil { return name }
         }
+        // Directions, /maps/dir/<start>/<destination>/@…: the last stop, as for coordinates.
+        if let stop = routeDestination(url), CoordinateText.parse(stop) == nil { return stop }
         return nil
+    }
+
+    /// What to search for when a link has no coordinates: the name with the address when the link
+    /// has both, so a place of the same name near the current map view is not taken instead.
+    /// The name alone stays the label of the pin.
+    public static func searchTerm(_ url: URL) -> String? {
+        guard let name = placeName(url) else { return nil }
+        guard let address = value("address", in: url)?.trimmingCharacters(in: .whitespacesAndNewlines),
+              !address.isEmpty, CoordinateText.parse(address) == nil, !name.contains(address)
+        else { return name }
+        return "\(name), \(address)"
+    }
+
+    /// The destination of a Google Maps route, /maps/dir/<start>/<destination>/@…, without the map
+    /// view (@…) and options such as data=… and am=t. nil when there is no route or no destination:
+    /// Google writes a missing stop as an empty segment, /maps/dir/Louvre//@…, and the start alone
+    /// is no destination.
+    static func routeDestination(_ url: URL) -> String? {
+        // Split by hand: pathComponents drops empty segments, which would make the start the last stop.
+        var parts = pathParts(url)
+        if parts.last == "" { parts.removeLast() }
+        guard let maps = parts.firstIndex(of: "maps"), parts.indices.contains(maps + 1), parts[maps + 1] == "dir",
+              let stop = parts.dropFirst(maps + 2).filter({ !$0.hasPrefix("@") && !$0.contains("=") }).last,
+              !stop.isEmpty else { return nil }
+        return stop
     }
 }

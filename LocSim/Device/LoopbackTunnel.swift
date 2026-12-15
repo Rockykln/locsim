@@ -3,6 +3,7 @@ import LocSimCore
 @preconcurrency import NetworkExtension
 
 /// Starts and stops LocSim's own tunnel extension. It only runs while a connection needs it.
+/// A loopback VPN of another app that is already connected is used instead and left as it is.
 @MainActor
 final class LoopbackTunnel {
     private static var providerID: String { (Bundle.main.bundleIdentifier ?? "") + ".tunnel" }
@@ -15,11 +16,19 @@ final class LoopbackTunnel {
     private var loading: Task<NETunnelProviderManager, Error>?
     /// Set once the user agreed to replace another selected VPN; cleared after the next start.
     var allowTakeover = false
-    /// Called when the tunnel stops while it is still wanted, e.g. another VPN took over.
-    var onDrop: (() -> Void)?
+    /// Set once the user saw the notice before the VPN configuration is added (LS-209); cleared
+    /// after the next start, so declining the iOS prompt brings the notice back.
+    var allowCreate = false
+    /// Called when the tunnel stops while it is still wanted, e.g. another VPN took over. `removed`:
+    /// the configuration is gone (deleted in Settings, or the network settings were reset).
+    var onDrop: ((_ removed: Bool) -> Void)?
+    /// Lines for LocSim's log; never addresses.
+    var log: ((String) -> Void)?
 
     /// Counts starts, so a stop requested before one of them can step aside.
     private(set) var startCount = 0
+    /// The last start found another app's loopback VPN and uses it; LocSim does not stop it.
+    private(set) var usingOtherVPN = false
 
     func start() async throws {
         wanted = true
@@ -28,10 +37,22 @@ final class LoopbackTunnel {
         let previous = session
         // A late status change from the previous run must not count as a drop of this one.
         stopWatching()
+        if await otherVPNCarriesPeer() {
+            // No configuration and no question: nothing of LocSim's starts.
+            allowTakeover = false
+            allowCreate = false
+            if !usingOtherVPN { log?("using the loopback VPN of another app") }
+            usingOtherVPN = true
+            return
+        }
+        usingOtherVPN = false
         let connection: NEVPNConnection
         do {
-            // Agreement to replace another VPN is for this attempt only.
-            defer { allowTakeover = false }
+            // Agreement to replace another VPN or to add the configuration is for this attempt only.
+            defer {
+                allowTakeover = false
+                allowCreate = false
+            }
             do {
                 connection = try await enabledManager().connection
             } catch {
@@ -82,6 +103,11 @@ final class LoopbackTunnel {
     func stop() async {
         wanted = false
         stopWatching()
+        // The other app's VPN stays as that app left it.
+        if usingOtherVPN {
+            usingOtherVPN = false
+            return
+        }
         guard let manager = await existingManager(), !wanted else { return }
         switch manager.connection.status {
         case .connected, .connecting, .reasserting: manager.connection.stopVPNTunnel()
@@ -102,16 +128,17 @@ final class LoopbackTunnel {
             MainActor.assumeIsolated {
                 guard let self, self.wanted, let status, [.disconnected, .invalid].contains(status) else { return }
                 self.stopWatching()
-                self.onDrop?()
+                self.onDrop?(status == .invalid)
             }
         }
     }
 
     /// Tells the extension LocSim still needs it. Called with every resend, so one wakeup does both.
-    func beat() {
+    /// `force`: also right after another beat, so the extension's timeout starts now.
+    func beat(force: Bool = false) {
         // A recent beat is enough. The pending timer is anchored to that beat, so the gap the
         // extension sees stays at most heartbeatInterval + tolerance (90 s of the 120 s timeout).
-        if let lastBeat, heartbeat != nil, ContinuousClock.now - lastBeat < Self.beatSkipWindow { return }
+        if !force, let lastBeat, heartbeat != nil, ContinuousClock.now - lastBeat < Self.beatSkipWindow { return }
         sendBeat()
     }
 
@@ -149,6 +176,30 @@ final class LoopbackTunnel {
         observer = nil
     }
 
+    /// Whether starting asks nothing of iOS: LocSim's VPN configuration exists, or another app's
+    /// loopback VPN is used instead.
+    func startsWithoutPrompt() async -> Bool {
+        if await existingManager() != nil { return true }
+        return await otherVPNCarriesPeer()
+    }
+
+    /// Whether a connected VPN of another app routes the peer back
+    /// to this device while LocSim's own tunnel is not running.
+    private func otherVPNCarriesPeer() async -> Bool {
+        let ownRunning = await ownTunnelRunning()
+        let route = LoopbackRoute.resolve(
+            localAddress: RouteProbe.localAddress(toward: TunnelAddress.peer),
+            interfaces: RouteProbe.interfaceAddresses(),
+            ownRunning: ownRunning)
+        return route == .otherVPN
+    }
+
+    // Unreadable configurations count as running, so LocSim's own tunnel is never taken for another app's.
+    private func ownTunnelRunning() async -> Bool {
+        guard let managers = try? await NETunnelProviderManager.loadAllFromPreferences() else { return true }
+        return managers.filter(Self.isOwn).contains { ![.disconnected, .invalid].contains($0.connection.status) }
+    }
+
     private func existingManager() async -> NETunnelProviderManager? {
         let managers = try? await NETunnelProviderManager.loadAllFromPreferences()
         return managers?.first(where: Self.isOwn)
@@ -174,6 +225,10 @@ final class LoopbackTunnel {
         for extra in own.dropFirst() { try? await extra.removeFromPreferences() }
         let existing = own.first
         if let existing, existing.isEnabled { return existing }
+        // Adding the configuration turns off another selected VPN; the user is told first.
+        if existing == nil, !allowCreate {
+            throw DeviceError(.vpnNotice, "VPN configuration not added yet")
+        }
         // iOS disables LocSim's configuration when the user selects another VPN. Enabling it
         // again would switch that VPN off, so only do it once the user agreed.
         if existing != nil, !allowTakeover {
@@ -192,6 +247,7 @@ final class LoopbackTunnel {
         manager.isOnDemandEnabled = false
         manager.isEnabled = true
         try await manager.saveToPreferences()
+        log?(existing == nil ? "VPN configuration added" : "VPN configuration selected again")
         // A manager cannot start until it has been reloaded after saving.
         try await manager.loadFromPreferences()
         return manager

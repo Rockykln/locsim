@@ -113,6 +113,9 @@ final class CoordinateTextTests: XCTestCase {
         // A name in geo: is a search, not 0,0.
         XCTAssertNil(CoordinateText.parse("geo:0,0?q=Eiffel+Tower"))
         XCTAssertEqual(MapLink.placeName(try XCTUnwrap(MapLink.url(in: "geo:0,0?q=Eiffel+Tower"))), "Eiffel Tower")
+        // A geo: URI with a name is searched by that name, like a Maps link.
+        XCTAssertTrue(MapLink.isPlaceLink(try XCTUnwrap(MapLink.url(in: "geo:0,0?q=Eiffel+Tower"))))
+        XCTAssertFalse(MapLink.isPlaceLink(try XCTUnwrap(URL(string: "https://example.com/?q=Cafe"))))
         assertParses("geo:0,0?q=48.85,2.35(Cafe)", 48.85, 2.35)
         assertParses("Pin: geo:48.85,2.35.", 48.85, 2.35)
         // Google place links: the place, not the map center.
@@ -213,6 +216,18 @@ final class CoordinateTextTests: XCTestCase {
         assertParses("40.7 N 74.0 Oeste", language: "de", 40.7, -74.0)
         assertParses("45.4 N 9.2 Est", language: "it", 45.4, 9.2)
         assertParses("40.7 N 74.0 West", language: "de", 40.7, -74.0)
+        // Catalan and Romanian, the other languages where O means west.
+        assertParses("41.38 N 2.17 Oest", language: "de", 41.38, -2.17)
+        assertParses("44.43 N 26.1 Vest", language: "de", 44.43, -26.1)
+    }
+
+    func testPortugueseAndDutchWords() {
+        assertParses("23.5505 Sul, 46.6333 Oeste", language: "pt-BR", -23.5505, -46.6333)
+        assertParses("8.05 Sul 34.9 Leste", language: "pt-BR", -8.05, 34.9)
+        assertParses("52.37 Noord 4.89 Oost", language: "nl", 52.37, 4.89)
+        assertParses("33.9 Zuid 18.4 Oost", language: "nl", -33.9, 18.4)
+        assertParses("52,37° N, 4,89° O", language: "nl", 52.37, 4.89)
+        assertParses("23,55° S, 46,63° O", language: "pt-BR", -23.55, -46.63)
     }
 
     func testGoogleDirectionsOptions() {
@@ -306,5 +321,20 @@ final class CoordinateTextTests: XCTestCase {
         XCTAssertNil(CoordinateText.parse(#"48°51.5'23"N 2°21'07"E"#))
         XCTAssertNil(CoordinateText.parse("-48.8566 N, 2.3522 E"))
         XCTAssertNil(CoordinateText.parse("N -48.8566 E 2.3522"))
+    }
+
+    func testNumbersJoinedByDashAreNoCoordinates() {
+        for text in ["7-11", "24-7", "2.5-40.5", "10.11-16.11", "7\u{2013}11"] {
+            XCTAssertNil(CoordinateText.parse(text), text)
+        }
+        XCTAssertNil(CoordinateText.parse("https://maps.apple.com/?q=7-11"))
+        XCTAssertEqual(CoordinateText.parse("48.85 -2.35"), Coordinate(latitude: 48.85, longitude: -2.35))
+        XCTAssertEqual(CoordinateText.parse("48.85,-2.35"), Coordinate(latitude: 48.85, longitude: -2.35))
+    }
+
+    func testOpenStreetMapLayer() {
+        XCTAssertEqual(
+            CoordinateText.parse("https://www.openstreetmap.org/#map=15/48.8566/2.3522&layers=C"),
+            Coordinate(latitude: 48.8566, longitude: 2.3522))
     }
 }

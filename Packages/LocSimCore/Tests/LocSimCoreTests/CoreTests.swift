@@ -3,9 +3,10 @@ import XCTest
 @testable import LocSimCore
 
 final class LoopbackPacketTests: XCTestCase {
-    private func packet(from source: [UInt8], to destination: [UInt8]) -> Data {
+    private func packet(from source: [UInt8], to destination: [UInt8], protocol number: UInt8 = 6) -> Data {
         var bytes = [UInt8](repeating: 0, count: 28)
         bytes[0] = 0x45
+        bytes[9] = number
         bytes.replaceSubrange(12..<16, with: source)
         bytes.replaceSubrange(16..<20, with: destination)
         for i in 20..<28 { bytes[i] = UInt8(i) }
@@ -24,6 +25,9 @@ final class LoopbackPacketTests: XCTestCase {
         var v6 = packet(from: [10, 7, 0, 0], to: [10, 7, 0, 1])
         v6[0] = 0x60
         XCTAssertNil(LoopbackPacket.reflected(v6))
+        // Only TCP reaches the developer services; UDP and ICMP are dropped.
+        XCTAssertNil(LoopbackPacket.reflected(packet(from: [10, 7, 0, 0], to: [10, 7, 0, 1], protocol: 17)))
+        XCTAssertNil(LoopbackPacket.reflected(packet(from: [10, 7, 0, 0], to: [10, 7, 0, 1], protocol: 1)))
     }
 
     func testSliceWithOffset() throws {
@@ -74,10 +78,26 @@ final class TunnelFailureTests: XCTestCase {
     func testMessages() {
         XCTAssertEqual(TunnelFailure.classify(code: 16, subCode: 0, message: "InternalError(\"connect: Connection refused\")"), .unavailable)
         XCTAssertEqual(TunnelFailure.classify(code: nil, subCode: nil, message: "operation timed out"), .timeout)
+        // LocSim's own deadline for a tunnel that never came up.
+        XCTAssertEqual(TunnelFailure.classify(code: nil, subCode: nil, message: "Tunnel timed out: no response within 30 s"),
+                       .timeout)
         XCTAssertEqual(TunnelFailure.classify(code: nil, subCode: nil, message: "RemotePairing(PairVerifyFailed)"), .rejected)
         XCTAssertEqual(TunnelFailure.classify(code: nil, subCode: nil, message: "connection reset by peer"), .other)
         XCTAssertEqual(TunnelFailure.classify(code: nil, subCode: nil, message: "Xpc(disconnect: peer closed)"), .other)
         XCTAssertEqual(TunnelFailure.classify(code: 103, subCode: nil, message: "RemotePairing"), .other)
+    }
+
+    func testSilentRefusal() {
+        let reset = "Socket(Os { code: 54, kind: ConnectionReset, message: \"Connection reset by peer\" })"
+        XCTAssertTrue(TunnelFailure.isReset(reset))
+        XCTAssertTrue(TunnelFailure.isReset("connection reset by peer"))
+        XCTAssertFalse(TunnelFailure.isReset("connect: Connection refused"))
+        XCTAssertTrue(TunnelFailure.refusedSilently(localPorts: [49152], resetPorts: [49152]))
+        XCTAssertTrue(TunnelFailure.refusedSilently(localPorts: [49152], resetPorts: [49152, 50000]))
+        // No service of its own found, or one of its ports failed differently: not a refusal.
+        XCTAssertFalse(TunnelFailure.refusedSilently(localPorts: [], resetPorts: [49152]))
+        XCTAssertFalse(TunnelFailure.refusedSilently(localPorts: [49152, 50000], resetPorts: [49152]))
+        XCTAssertFalse(TunnelFailure.refusedSilently(localPorts: [50000], resetPorts: [49152]))
     }
 }
 

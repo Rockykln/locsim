@@ -1,0 +1,7 @@
+O build 18 é a versão 1.1. A versão 1.0 vai para a App Store; o TestFlight continua e recebe os recursos novos antes da App Store. O build 18 tem os mesmos recursos do build 16. Seus favoritos e ajustes são mantidos.
+
+A pesquisa terminou. Obrigado a todos que responderam! Respostas que nunca foram enviadas são apagadas do iPhone.
+
+Teste como antes: definir e limpar uma localização, rotas, favoritos, os widgets e a Atividade ao Vivo.
+
+Se algo falhar, toque na linha de status, escolha “Copiar Detalhes” e envie com o seu feedback. Na China, envie também as informações de depuração (toque em Commit sete vezes nos Ajustes); elas mostram o que o LocSim descobriu sobre o mapa.

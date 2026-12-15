@@ -16,10 +16,14 @@ enum DDIStore {
     private static let baseURL = URL(
         string: "https://raw.githubusercontent.com/doronz88/DeveloperDiskImage/\(commit)/PersonalizedImages")!
 
-    static func directory(for method: DDIMethod) -> URL {
+    /// Downloaded and imported images.
+    static var root: URL {
         FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
             .appendingPathComponent("DDI", isDirectory: true)
-            .appendingPathComponent("\(commit.prefix(10))-\(method.rawValue)", isDirectory: true)
+    }
+
+    static func directory(for method: DDIMethod) -> URL {
+        root.appendingPathComponent("\(commit.prefix(10))-\(method.rawValue)", isDirectory: true)
     }
 
     static func isDownloaded(_ method: DDIMethod) -> Bool {
@@ -52,8 +56,13 @@ enum DDIStore {
             values.isExcludedFromBackup = true
             try? root.setResourceValues(values)
         } catch {
-            throw DeviceError(.ddiDownload, "Cannot create DDI folder: \(error.localizedDescription)")
+            throw DeviceError(DeviceError.isOutOfSpace(error) ? .storage : .ddiDownload,
+                              "Cannot create DDI folder: \(error.localizedDescription)")
         }
+
+        // Images for another method (an iOS update switched it) or an older commit are not used
+        // again. Removed first, so a download that fails for lack of space does not keep them too.
+        removeOthers(than: [dir, importedDirectory(method)])
 
         for file in method.files {
             let target = dir.appendingPathComponent(file.name)
@@ -61,8 +70,15 @@ enum DDIStore {
             try? fm.removeItem(at: target)
 
             log("downloading \(file.name)")
-            let (temp, response) = try await session.download(
-                from: baseURL.appendingPathComponent("\(method.folder)/\(file.name)"))
+            let temp: URL
+            let response: URLResponse
+            do {
+                (temp, response) = try await session.download(
+                    from: baseURL.appendingPathComponent("\(method.folder)/\(file.name)"))
+            } catch let error where DeviceError.isOutOfSpace(error) {
+                // A full device is no network problem.
+                throw DeviceError(.storage, "Cannot download \(file.name): \(error.localizedDescription)")
+            }
             let status = (response as? HTTPURLResponse)?.statusCode ?? 0
             guard status == 200, await verify(temp, file.sha256) else {
                 try? fm.removeItem(at: temp)
@@ -73,10 +89,20 @@ enum DDIStore {
             } catch {
                 try? fm.removeItem(at: temp)
                 if await verify(target, file.sha256) { continue }
-                throw DeviceError(.ddiDownload, "Cannot store \(file.name): \(error.localizedDescription)")
+                throw DeviceError(DeviceError.isOutOfSpace(error) ? .storage : .ddiDownload,
+                                  "Cannot store \(file.name): \(error.localizedDescription)")
             }
         }
         return dir
+    }
+
+    private static func removeOthers(than kept: [URL]) {
+        let fm = FileManager.default
+        let names = Set(kept.map(\.lastPathComponent))
+        for other in (try? fm.contentsOfDirectory(at: root, includingPropertiesForKeys: nil)) ?? []
+        where !names.contains(other.lastPathComponent) {
+            try? fm.removeItem(at: other)
+        }
     }
 
     private static let session: URLSession = {
@@ -86,8 +112,19 @@ enum DDIStore {
         return URLSession(configuration: config)
     }()
 
+    /// Any images on the device, also for another method than the current one.
+    static var hasFiles: Bool {
+        // An empty folder left by a failed first download does not count.
+        guard let items = FileManager.default.enumerator(at: root, includingPropertiesForKeys: [.isRegularFileKey]) else {
+            return false
+        }
+        return items.contains { item in
+            ((item as? URL).flatMap { try? $0.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile }) == true
+        }
+    }
+
     static func remove() {
-        try? FileManager.default.removeItem(at: directory(for: .cryptex).deletingLastPathComponent())
+        try? FileManager.default.removeItem(at: root)
     }
 
     // Hashing the image (about 16 MB) off the main actor keeps the UI responsive.
@@ -101,7 +138,7 @@ enum DDIStore {
         return digest == sha256
     }
 
-    private static func size(of url: URL) -> Int {
+    static func size(of url: URL) -> Int {
         (try? url.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0
     }
 }

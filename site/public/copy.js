@@ -7,35 +7,16 @@ document.addEventListener("DOMContentLoaded", function () {
   var ICON_COPY = svg + '<rect x="8.5" y="8.5" width="11" height="11" rx="2.2"/><path d="M15.5 8.5V6.7a2.2 2.2 0 0 0-2.2-2.2H6.7a2.2 2.2 0 0 0-2.2 2.2v6.6a2.2 2.2 0 0 0 2.2 2.2h1.8"/></svg>';
   var ICON_DONE = svg + '<path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
 
-  // The Clipboard API needs HTTPS; the selection fallback also works without it and is
-  // also tried when the browser denies the API.
-  function copy(text) {
-    if (navigator.clipboard && window.isSecureContext) {
-      return navigator.clipboard.writeText(text).catch(function () { return copyBySelection(text); });
-    }
-    return copyBySelection(text);
-  }
+  function copy(text) { return window.copyText(text); }
 
-  function copyBySelection(text) {
-    return new Promise(function (resolve, reject) {
-      var area = document.createElement("textarea");
-      area.value = text;
-      area.setAttribute("readonly", "");
-      area.style.position = "fixed";
-      area.style.opacity = "0";
-      document.body.appendChild(area);
-      var ok = false;
-      try {
-        area.select();
-        area.setSelectionRange(0, text.length);
-        ok = document.execCommand("copy");
-      } catch (e) {
-        ok = false;
-      } finally {
-        document.body.removeChild(area);
-      }
-      if (ok) resolve(); else reject();
-    });
+  // Screen readers do not notice a changed button label; a status line is read out.
+  var status = document.createElement("p");
+  status.className = "sr-only";
+  status.setAttribute("role", "status");
+  document.body.appendChild(status);
+  function announce(text) {
+    status.textContent = "";
+    setTimeout(function () { status.textContent = text; }, 50);
   }
 
   document.querySelectorAll("pre > code").forEach(function (code) {
@@ -47,7 +28,9 @@ document.addEventListener("DOMContentLoaded", function () {
     button.title = idle;
     button.innerHTML = ICON_COPY;
     button.addEventListener("click", function () {
-      copy(code.textContent.trim() + "\n").then(function () {
+      // No line break at the end: pasted into a terminal, the command waits for Return.
+      copy(code.textContent.trim()).then(function () {
+        announce(done);
         button.innerHTML = ICON_DONE;
         button.setAttribute("aria-label", done);
         button.title = done;
@@ -61,7 +44,12 @@ document.addEventListener("DOMContentLoaded", function () {
         }, 2000);
       }, function () {});
     });
+    // The button sits on a wrapper, not in the pre, so it stays in place whatever the pre does.
+    var wrap = document.createElement("div");
+    wrap.className = "copy-wrap";
+    pre.parentNode.insertBefore(wrap, pre);
+    wrap.appendChild(pre);
     pre.classList.add("has-copy");
-    pre.appendChild(button);
+    wrap.appendChild(button);
   });
 });

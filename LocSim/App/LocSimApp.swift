@@ -7,9 +7,13 @@ struct LocSimApp: App {
     @StateObject private var session = SimulationSession.shared
     @StateObject private var favorites = FavoriteList.shared
     @Environment(\.scenePhase) private var scenePhase
+    // Receives the Home Screen quick actions, which SwiftUI has no hook for.
+    @UIApplicationDelegateAdaptor(QuickActionAppDelegate.self) private var appDelegate
 
     init() {
         LocSimShortcuts.updateAppShortcutParameters()
+        FavoriteExport.removeOldFiles()
+        Defaults.removeSurveyLeftovers()
     }
 
     var body: some Scene {
@@ -18,11 +22,19 @@ struct LocSimApp: App {
                 .environmentObject(session)
                 .environmentObject(favorites)
                 .environmentObject(session.recents)
+                // GPX files from Files, AirDrop and the share sheet; favorites tapped in the widget.
+                .onOpenURL { url in
+                    if url.isFileURL { GPXImport.shared.open(url) } else { WidgetSync.open(url) }
+                }
         }
         .onChange(of: scenePhase, initial: true) { _, phase in
             switch phase {
-            case .active: Task { await session.becameActive() }
-            case .background: Task { await session.enteredBackground() }
+            case .active:
+                WhatsNew.noteForeground()
+                Task { await session.becameActive() }
+            case .background:
+                WhatsNew.noteBackground()
+                Task { await session.enteredBackground() }
             default: break
             }
         }
