@@ -179,7 +179,8 @@ struct WhatsNewView: View {
              text: "Help translate LocSim into your language. All you need is your native language and English, no technical knowledge.",
              link: (title: "Help Translate", url: AppLinks.translationDiscussion), always: true),
         Item(version: 3, title: "Questions & Ideas", symbol: "bubble.left.and.bubble.right.fill", color: .green,
-             text: "Ask a question or share an idea in GitHub Discussions, in any language, from Settings.", always: true),
+             text: "Ask a question or share an idea in GitHub Discussions, in any language, from Settings.",
+             link: (title: "Ask a Question", url: AppLinks.discussions), always: true),
     ]
 
     private func row(_ item: Item) -> some View {
