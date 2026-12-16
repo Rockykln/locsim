@@ -62,6 +62,13 @@ struct MapScreen: View {
     @State private var question: AppError?
     // A question that came while a sheet was open; an alert under a sheet would not show.
     @State private var deferredQuestion: AppError?
+    /// What a tap without setup wanted to do. Runs after Try Without a Device, else it is dropped.
+    @State private var pendingAction: PendingAction?
+
+    private enum PendingAction {
+        case setLocation
+        case play(TrackStart)
+    }
     @State private var vpnNotice = false
     @State private var webPage: WebPage?
     @State private var suggestionsHeight: CGFloat = 0
@@ -483,12 +490,15 @@ struct MapScreen: View {
                 askForNotificationsIfFree()
             }
             runDeferredRequest()
+            // After What's New, if that opens now: a Set under it would not be seen.
+            if !showWhatsNew { runPendingAction() }
         }) {
             WelcomeView().environmentObject(session)
         }
         .sheet(isPresented: $showWhatsNew, onDismiss: {
             askForNotificationsIfFree()
             runDeferredRequest()
+            runPendingAction()
         }) {
             WhatsNewView()
         }
@@ -1930,6 +1940,7 @@ struct MapScreen: View {
     private func play(_ track: TrackStart) {
         guard let start = track.path.start?.coordinate else { return }
         guard session.hasPairing else {
+            pendingAction = .play(track)
             showWelcome = true
             return
         }
@@ -1943,6 +1954,18 @@ struct MapScreen: View {
             }
             await session.playTrack(track)
             if route.isActive { focusRouteTitle() }
+        }
+    }
+
+    /// Only in the preview: after a real setup the person may not be done yet (VPN, Developer
+    /// Mode), and a Set would start a connection they did not ask for at that moment.
+    private func runPendingAction() {
+        guard let action = pendingAction else { return }
+        pendingAction = nil
+        guard session.isPreview else { return }
+        switch action {
+        case .setLocation: setLocation()
+        case .play(let track): play(track)
         }
     }
 
@@ -1966,6 +1989,7 @@ struct MapScreen: View {
     private func setLocation() {
         searchFocused = false
         guard session.hasPairing else {
+            pendingAction = .setLocation
             showWelcome = true
             return
         }
