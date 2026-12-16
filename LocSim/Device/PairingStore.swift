@@ -254,8 +254,9 @@ enum PairingStore {
                 lockdownFound = true
                 lockdown[name] = stamp
             case .invalid:
-                // The setup script may still be writing it over USB.
-                if let modified, Date().timeIntervalSince(modified) < 5 { continue }
+                // The setup script may still be writing it over USB. A date in the future (a copy
+                // that kept the computer's time) is not a sign of that and would never pass.
+                if let modified, (0..<5).contains(Date().timeIntervalSince(modified)) { continue }
                 if ours, (try? FileManager.default.removeItem(at: url)) != nil {
                     rejectedDrop = true
                 } else {

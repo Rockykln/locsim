@@ -142,6 +142,9 @@ struct MapScreen: View {
                 if session.targetName == nil { session.targetName = session.knownName(for: session.target) }
                 showRealPositionIfAllowed()
                 MapOffsetProbe.shared.start()
+                // Checked first: a dropped file that is not valid or only a lockdown file made LocSim
+                // look set up, and the setup with its note only came on the first Set Location.
+                session.adoptDroppedPairing()
                 if !session.hasPairing { showWelcome = true } else { showWhatsNewIfDue() }
                 askForNotificationsIfFree()
                 showDemo()
