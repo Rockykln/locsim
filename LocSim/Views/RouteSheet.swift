@@ -494,15 +494,22 @@ struct RouteBar: View {
                         Image(systemName: "bookmark.fill")
                             .font(.subheadline)
                             .foregroundStyle(.tint)
+                            .frame(minWidth: 44, alignment: .trailing)
                             .accessibilityLabel(Text("Route Saved"))
                     } else {
                         Button {
                             saving = true
                         } label: {
+                            // Larger to tap than it looks (it was 15 × 19 pt). Wider rather than
+                            // taller: End Preview sits right above the bar.
                             Image(systemName: "bookmark")
                                 .font(.subheadline)
+                                .frame(minWidth: 44, minHeight: 34, alignment: .trailing)
+                                .contentShape(Rectangle())
                         }
                         .buttonStyle(.borderless)
+                        // The row keeps its height.
+                        .padding(.vertical, -7)
                         .accessibilityLabel(Text("Save Route"))
                     }
                 }
