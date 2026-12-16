@@ -149,7 +149,7 @@ py -m pipx run pymobiledevice3 amfi reveal-developer-mode</code></pre></li>
 <li>接入任意无线局域网并打开 LocSim。</li>
 <li>长按地图、搜索地点或输入坐标，然后轻点“设定位置”。</li>
 <li>iOS 询问时，请允许添加 VPN 配置、访问本地网络和访问位置。LocSim 只用 VPN 配置来访问这台 iPhone；如果选择了其他 VPN，iOS 会将其关闭。</li>
-<li><span>如果 iOS 未提供开发者磁盘映像，LocSim 会询问一次是否从 GitHub 下载（约 16 MB）。</span>
+<li><span>如果 iOS 未提供开发者磁盘映像，LocSim 会询问一次是否从 GitHub 下载（如果 GitHub 被屏蔽，则从其镜像 jsDelivr 下载；约 16 MB）。</span>
 <details><summary>不下载时</summary><p>LocSim 也可以使用装有 Xcode 的 Mac 上 <code>/Library/Developer/DeveloperDiskImages/iOS_DDI</code> 中的“Restore”文件夹：将该文件夹拷贝到 iPhone，然后在 LocSim 设置中通过“导入磁盘映像…”选取它。</p></details></li>
 </ol>
 <p>请让 LocSim 在后台保持运行：关闭 LocSim 会恢复真实位置，与“清除”的效果相同。</p>

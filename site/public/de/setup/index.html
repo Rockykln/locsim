@@ -149,7 +149,7 @@ py -m pipx run pymobiledevice3 amfi reveal-developer-mode</code></pre></li>
 <li>Verbinde dich mit einem beliebigen WLAN und öffne LocSim.</li>
 <li>Drücke lange auf die Karte, suche einen Ort oder gib Koordinaten ein und tippe auf „Standort setzen“.</li>
 <li>Erlaube die VPN-Konfiguration, den Zugriff aufs lokale Netzwerk und den Standortzugriff, wenn iOS danach fragt. LocSim nutzt die VPN-Konfiguration nur, um dieses iPhone zu erreichen; ist ein anderes VPN ausgewählt, schaltet iOS es aus.</li>
-<li><span>Hat iOS das Developer Disk Image nicht bereitgestellt, fragt LocSim einmal, ob es es von GitHub laden darf, etwa 16 MB.</span>
+<li><span>Hat iOS das Developer Disk Image nicht bereitgestellt, fragt LocSim einmal, ob es es von GitHub (oder, wo GitHub gesperrt ist, vom Spiegel jsDelivr) laden darf, etwa 16 MB.</span>
 <details><summary>Ohne den Download</summary><p>LocSim kann den Restore-Ordner aus <code>/Library/Developer/DeveloperDiskImages/iOS_DDI</code> auf einem Mac mit Xcode nutzen: Kopiere den Ordner aufs iPhone und wähle ihn in den Einstellungen von LocSim mit „Disk Image importieren …“ aus.</p></details></li>
 </ol>
 <p>Lass LocSim im Hintergrund laufen: Beenden stellt den echten Standort wieder her, genau wie „Zurücksetzen“.</p>
