@@ -72,6 +72,27 @@ struct SetCoordinatesTool: AppIntent {
 
 @available(iOS 27.3, *)
 @AppIntent(.tool)
+struct StartSavedRouteTool: AppIntent {
+    static let title: LocalizedStringResource = "Start Saved Route"
+    static let description = IntentDescription(
+        "Opens LocSim, sets the first point of a saved route and moves along it at the speed it was saved with.")
+    static let openAppWhenRun = true
+    static let isDiscoverable = false
+    static var supportedModes: IntentModes { .foreground }
+
+    @Parameter(title: "Route", description: "A route the person saved in LocSim")
+    var route: SavedRouteEntity
+
+    @MainActor
+    func perform() async throws -> some IntentResult & ProvidesDialog {
+        let intent = StartSavedRouteIntent()
+        intent.route = route
+        return try await intent.perform()
+    }
+}
+
+@available(iOS 27.3, *)
+@AppIntent(.tool)
 struct ClearLocationTool: AppIntent {
     static let title: LocalizedStringResource = "Clear Location"
     static let description = IntentDescription("Ends the simulated location and restores the real one.")
