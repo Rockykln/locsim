@@ -118,7 +118,7 @@ struct AppError: Error, Equatable {
                     String(localized: "Turn it on under Settings > Privacy & Security > Developer Mode and let the device restart, then try again."))
         case .ddiConsent:
             return (ddiConsentCode, String(localized: "Developer Disk Image needed"),
-                    String(localized: "iOS has not provided it. LocSim can download it from GitHub, about 16 MB."))
+                    String(localized: "iOS has not provided it. LocSim can download it from GitHub or its mirror jsDelivr, about 16 MB."))
         case .ddiDownload:
             return ("LS-301", String(localized: "Download failed"),
                     String(localized: "The Developer Disk Image could not be downloaded. Check the internet connection."))
