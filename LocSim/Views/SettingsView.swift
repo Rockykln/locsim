@@ -165,6 +165,12 @@ struct SettingsView: View {
                 Text("LocSim then uses the downloaded image again.")
             }
         }
+        // On the navigation stack, not the form, which has the pairing file importer, and not the
+        // button: on iOS 17 an importer on a button in a form row did not open.
+        .fileImporter(isPresented: $importingDDI, allowedContentTypes: [.folder, .data],
+                      allowsMultipleSelection: true) { result in
+            if case .success(let urls) = result, !urls.isEmpty { importDDI(urls) }
+        }
     }
 
     /// Takes in a file the setup script dropped into Documents and shows the current state.
@@ -466,11 +472,6 @@ struct SettingsView: View {
                     }
                 }
                 .disabled(ddiBusy)
-                // Kept off the form, which already has the pairing file importer.
-                .fileImporter(isPresented: $importingDDI, allowedContentTypes: [.folder, .data],
-                              allowsMultipleSelection: true) { result in
-                    if case .success(let urls) = result, !urls.isEmpty { importDDI(urls) }
-                }
             }
         } header: {
             Text("Developer Disk Image")
