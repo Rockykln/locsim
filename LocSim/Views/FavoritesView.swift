@@ -281,7 +281,11 @@ private struct TopBar<Bar: View>: ViewModifier {
 
     func body(content: Content) -> some View {
         if #available(iOS 26.0, *) {
-            content.safeAreaBar(edge: .top, spacing: 0) { bar() }
+            // Soft: the automatic style drew a hard grey band with a sharp lower edge on the
+            // half open sheet in dark mode.
+            content
+                .safeAreaBar(edge: .top, spacing: 0) { bar() }
+                .scrollEdgeEffectStyle(.soft, for: .top)
         } else {
             content.safeAreaInset(edge: .top, spacing: 0) { bar().background(.bar) }
         }
