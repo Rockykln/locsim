@@ -131,6 +131,8 @@ extension Favorite {
 /// Decodes a stored list entry by entry: one unreadable entry must not cost all the others.
 private struct Lossy<Element: Decodable>: Decodable {
     let elements: [Element]
+    /// Entries that could not be read and are left out.
+    let skipped: Int
 
     // Accepts any value, so the container always moves on past a bad entry.
     private struct Skip: Decodable {
@@ -140,22 +142,31 @@ private struct Lossy<Element: Decodable>: Decodable {
     init(from decoder: Decoder) throws {
         var container = try decoder.unkeyedContainer()
         var result: [Element] = []
+        var skipped = 0
         while !container.isAtEnd {
             if let element = try? container.decode(Element.self) {
                 result.append(element)
             } else {
                 _ = try? container.decode(Skip.self)
+                skipped += 1
             }
         }
         elements = result
+        self.skipped = skipped
     }
 }
 
 enum StoredList {
     /// nil when there is data that cannot be read at all; the caller then keeps it untouched.
     static func load<Element: Decodable>(_ key: String) -> [Element]? {
-        guard let data = UserDefaults.standard.data(forKey: key) else { return [] }
-        return (try? JSONDecoder().decode(Lossy<Element>.self, from: data))?.elements
+        loadCounting(key)?.elements
+    }
+
+    /// The same, with the number of entries that could not be read and are left out.
+    static func loadCounting<Element: Decodable>(_ key: String) -> (elements: [Element], skipped: Int)? {
+        guard let data = UserDefaults.standard.data(forKey: key) else { return ([], 0) }
+        guard let list = try? JSONDecoder().decode(Lossy<Element>.self, from: data) else { return nil }
+        return (list.elements, list.skipped)
     }
 
     static func save<Element: Encodable>(_ items: [Element], _ key: String) {
@@ -168,7 +179,8 @@ enum StoredList {
 final class FavoriteList: ObservableObject {
     static let shared = FavoriteList()
 
-    // Data that could not be read at all stays as it is until the list is changed on purpose.
+    // Data that could not be read, all of it or some entries (e.g. from a newer version), is
+    // copied aside before the list is saved over it.
     private var unreadable = false
     // Set while a list from iCloud is applied, so it is not sent straight back.
     private var fromICloud = false
@@ -181,13 +193,7 @@ final class FavoriteList: ObservableObject {
     @Published var items: [Favorite] {
         didSet {
             guard !Demo.isOn else { return }
-            if unreadable {
-                // A copy from an earlier incident is kept; this one goes next to it.
-                var backup = SettingsKey.favorites + ".unreadable"
-                if UserDefaults.standard.object(forKey: backup) != nil { backup += ".\(Int(Date().timeIntervalSince1970))" }
-                UserDefaults.standard.set(UserDefaults.standard.data(forKey: SettingsKey.favorites), forKey: backup)
-                unreadable = false
-            }
+            backUpUnreadable()
             StoredList.save(items, SettingsKey.favorites)
             // So Siri knows the favorite names in "Set LocSim to …".
             LocSimShortcuts.updateAppShortcutParameters()
@@ -201,17 +207,29 @@ final class FavoriteList: ObservableObject {
             items = Demo.favorites
             return
         }
-        let loaded: [Favorite]? = StoredList.load(SettingsKey.favorites)
-        items = loaded?.withUniqueIDs() ?? []
+        let loaded: (elements: [Favorite], skipped: Int)? = StoredList.loadCounting(SettingsKey.favorites)
+        items = loaded?.elements.withUniqueIDs() ?? []
+        unreadable = loaded == nil || (loaded?.skipped ?? 0) > 0
         // Kept, so a repaired id stays the same at the next launch (widgets and Shortcuts use it).
-        if let loaded, loaded != items { StoredList.save(items, SettingsKey.favorites) }
-        unreadable = loaded == nil
+        if let loaded, loaded.elements != items {
+            backUpUnreadable()
+            StoredList.save(items, SettingsKey.favorites)
+        }
         // didSet does not run in init; the widget may still list favorites from an older version.
         let current = items
         Task { @MainActor in
             WidgetSync.setFavorites(current)
             FavoriteSync.start(self)
         }
+    }
+
+    private func backUpUnreadable() {
+        guard unreadable else { return }
+        // A copy from an earlier incident is kept; this one goes next to it.
+        var backup = SettingsKey.favorites + ".unreadable"
+        if UserDefaults.standard.object(forKey: backup) != nil { backup += ".\(Int(Date().timeIntervalSince1970))" }
+        UserDefaults.standard.set(UserDefaults.standard.data(forKey: SettingsKey.favorites), forKey: backup)
+        unreadable = false
     }
 
     /// The list changed on another device. Unreadable data here is replaced too: iCloud has a copy.
