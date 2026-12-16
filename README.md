@@ -2,7 +2,7 @@
 
 [![Build](https://github.com/Rockykln/locsim/actions/workflows/build.yml/badge.svg)](https://github.com/Rockykln/locsim/actions/workflows/build.yml)
 ![iOS](https://img.shields.io/badge/iOS-17.4%2B-lightgrey)
-[![TestFlight](https://img.shields.io/badge/TestFlight-public%20beta-0a84ff)](#testflight)
+[![TestFlight](https://img.shields.io/badge/TestFlight-public%20beta%20full-ff9f0a)](#testflight)
 ![Languages](https://img.shields.io/badge/languages-en%20%7C%20de%20%7C%20fr%20%7C%20es%20%7C%20it%20%7C%20pt--BR%20%7C%20nl%20%7C%20zh--Hans-lightgrey)
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-buy%20me%20a%20coffee-ff5e5b?logo=kofi&logoColor=white)](https://ko-fi.com/rockykln)
@@ -28,8 +28,9 @@ A developer tool for testing location-based apps.
 
 ## Status
 
-**December 2026:** LocSim is in beta on TestFlight. What changed in each build is in the
-[changelog](CHANGELOG.md).
+**December 2026:** LocSim is in beta on TestFlight. The public beta is full at the moment: all
+10,000 places are taken, and places open up again when testers leave. What changed in each
+build is in the [changelog](CHANGELOG.md).
 
 LocSim uses the same location simulation service as Xcode. It reaches the iPhone's own
 developer services through a small local tunnel, after a one-time pairing with a
@@ -128,7 +129,8 @@ computer.
 
 ## TestFlight
 
-- **Public Beta**: stable test builds. [Join on TestFlight](https://testflight.apple.com/join/vyrbctky).
+- **Public Beta**: stable test builds. Full at the moment; the
+  [TestFlight link](https://testflight.apple.com/join/vyrbctky) works again once places open up.
 - **Early Access**: new features land here first. Request a personal invite on the
   [website](https://locsim.rockykln.com/#beta); it prepares the email for you.
 
