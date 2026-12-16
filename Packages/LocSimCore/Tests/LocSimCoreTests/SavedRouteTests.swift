@@ -70,6 +70,26 @@ final class SavedRouteTests: XCTestCase {
         XCTAssertEqual(saved.duration, 20, accuracy: 0.5)
     }
 
+    func testNewerFormatIsNotRead() throws {
+        let json = #"{"format":2,"id":"8C1E3F52-2B1C-4E43-9A4C-5A4F3B8E2D10","points":[50,7,50.1,7.1]}"#
+        XCTAssertThrowsError(try JSONDecoder().decode(SavedRoute.self, from: Data(json.utf8))) { error in
+            XCTAssertEqual(error as? SavedRoute.NewerFormat, SavedRoute.NewerFormat(format: 2))
+        }
+        XCTAssertThrowsError(try SavedRoute.renamed(Data(json.utf8), to: "New", at: Date()))
+    }
+
+    func testRenameKeepsFieldsOfALaterVersion() throws {
+        let json = #"{"format":1,"id":"8C1E3F52-2B1C-4E43-9A4C-5A4F3B8E2D10","name":"Old","created":0,"modified":0,"mode":"walking","points":[50,7,50.1,7.1],"factor":1,"later":{"kept":true}}"#
+        let date = Date(timeIntervalSinceReferenceDate: 1000)
+        let renamed = try SavedRoute.renamed(Data(json.utf8), to: "New", at: date)
+        let route = try JSONDecoder().decode(SavedRoute.self, from: renamed)
+        XCTAssertEqual(route.name, "New")
+        XCTAssertEqual(route.modified, date)
+        XCTAssertEqual(route.mode, .walking)
+        let object = try XCTUnwrap(JSONSerialization.jsonObject(with: renamed) as? [String: Any])
+        XCTAssertEqual((object["later"] as? [String: Any])?["kept"] as? Bool, true)
+    }
+
     func testOlderFileWithOnlyPointsStillLoads() throws {
         let json = #"{"points":[52.37,4.88,52.38,4.88]}"#
         let read = try JSONDecoder().decode(SavedRoute.self, from: Data(json.utf8))

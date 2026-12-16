@@ -203,7 +203,7 @@ private extension View {
             presenting: deleting.wrappedValue
         ) { target in
             Button("Delete Route", role: .destructive) {
-                RouteStore.shared.delete(target.id)
+                Task { await RouteStore.shared.delete(target.id) }
                 deleting.wrappedValue = nil
                 onDeleted()
             }

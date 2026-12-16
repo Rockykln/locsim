@@ -99,11 +99,21 @@ public struct SavedRoute: Codable, Equatable, Identifiable, Sendable {
         case format, id, name, created, modified, mode, origin, destination, points, automatic, speed, factor
     }
 
-    /// Raised when a later version changes how routes are stored.
-    static let format = 1
+    /// Raise it for any change an older version would misread, such as a new mode or another way
+    /// to store the points: older versions then keep such a file aside and never write it.
+    /// A field they can do without needs no new format: files are copied and renamed as they
+    /// are, so an older version keeps fields it does not know.
+    public static let format = 1
+
+    /// Stored by a later version in a way this one cannot read.
+    public struct NewerFormat: Error, Equatable {
+        public let format: Int
+    }
 
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
+        let format = (try? c.decode(Int.self, forKey: .format)) ?? 1
+        guard format <= Self.format else { throw NewerFormat(format: format) }
         // Fields added later get defaults, so older and newer files both still load.
         id = (try? c.decode(UUID.self, forKey: .id)) ?? UUID()
         name = (try? c.decode(String.self, forKey: .name)) ?? ""
@@ -157,6 +167,20 @@ public struct SavedRoute: Codable, Equatable, Identifiable, Sendable {
         }
         try c.encodeIfPresent(speed.map { Self.round($0, 3) }, forKey: .speed)
         try c.encode(factor, forKey: .factor)
+    }
+
+    /// A stored route with a new name, changed in place so that fields from a later version stay.
+    /// Throws when the result would not load, e.g. for a file of a newer format.
+    public static func renamed(_ data: Data, to name: String, at date: Date) throws -> Data {
+        guard var object = try JSONSerialization.jsonObject(with: data) as? [String: Any] else {
+            throw DecodingError.dataCorrupted(.init(codingPath: [], debugDescription: "not a route"))
+        }
+        // JSONEncoder's default for dates, as the rest of the file uses.
+        object[CodingKeys.name.rawValue] = name
+        object[CodingKeys.modified.rawValue] = date.timeIntervalSinceReferenceDate
+        let result = try JSONSerialization.data(withJSONObject: object)
+        _ = try JSONDecoder().decode(SavedRoute.self, from: result)
+        return result
     }
 
     static func round(_ value: Double, _ decimals: Int) -> Double {

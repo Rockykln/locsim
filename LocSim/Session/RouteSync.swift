@@ -29,6 +29,19 @@ final class RouteSync: CKSyncEngineDelegate {
         var zoneSaved = false
         /// The system fields of each record, so a change replaces it instead of conflicting.
         var records: [String: Data] = [:]
+        /// Not sent for a reason the engine does not retry, such as a full iCloud: sent again when
+        /// LocSim comes to the front.
+        var retry: Set<String> = []
+
+        init() {}
+
+        // Fields added later are missing in older files.
+        init(from decoder: Decoder) throws {
+            let c = try decoder.container(keyedBy: CodingKeys.self)
+            zoneSaved = try c.decodeIfPresent(Bool.self, forKey: .zoneSaved) ?? false
+            records = try c.decodeIfPresent([String: Data].self, forKey: .records) ?? [:]
+            retry = try c.decodeIfPresent(Set<String>.self, forKey: .retry) ?? []
+        }
     }
 
     private let folder = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
@@ -65,6 +78,13 @@ final class RouteSync: CKSyncEngineDelegate {
     /// LocSim came to the front. Without push notifications this is when changes from other devices arrive.
     func becameActive() {
         guard let engine else { return }
+        if !known.retry.isEmpty {
+            engine.state.add(pendingRecordZoneChanges: known.retry.map {
+                CKSyncEngine.PendingRecordZoneChange.saveRecord(CKRecord.ID(recordName: $0, zoneID: Self.zoneID))
+            })
+            known.retry = []
+            saveKnown()
+        }
         Task {
             do {
                 try await engine.fetchChanges()
@@ -210,6 +230,11 @@ final class RouteSync: CKSyncEngineDelegate {
         case .serverRecordChanged:
             // Changed on another device too: the newer one wins.
             guard let server = error.serverRecord else { break }
+            if let format = server["format"] as? Int, format > SavedRoute.format {
+                // Stored by a later version: kept aside here, never written over from here.
+                await apply(server)
+                break
+            }
             remember(server)
             let serverModified: Date? = server.encryptedValues["modified"]
             let localModified = UUID(uuidString: recordID.recordName)
@@ -232,6 +257,9 @@ final class RouteSync: CKSyncEngineDelegate {
              .notAuthenticated, .accountTemporarilyUnavailable, .operationCancelled:
             // The engine tries these again itself.
             break
+        case .quotaExceeded, .assetFileNotFound, .assetFileModified:
+            known.retry.insert(recordID.recordName)
+            Self.log.error("route not saved in iCloud, tried again later: \(error.localizedDescription, privacy: .public)")
         default:
             Self.log.error("route not saved in iCloud: \(error.localizedDescription, privacy: .public)")
         }
@@ -240,8 +268,14 @@ final class RouteSync: CKSyncEngineDelegate {
     // MARK: - Records
 
     private func record(for recordID: CKRecord.ID) async -> CKRecord? {
-        guard let id = UUID(uuidString: recordID.recordName), let route = await RouteStore.shared.route(id),
-              let data = try? JSONEncoder().encode(route) else { return nil }
+        guard let id = UUID(uuidString: recordID.recordName) else { return nil }
+        // A later version stored it in a format this one cannot read: this one must not write over it.
+        if await RouteStore.shared.isFromNewerVersion(id) { return nil }
+        // The file as stored, so fields of a later version stay.
+        guard let stored = await RouteStore.shared.stored(id) else { return nil }
+        let route = stored.route
+        let data = stored.data
+        let format = ((try? JSONSerialization.jsonObject(with: data)) as? [String: Any])?["format"] as? Int ?? 1
         let copy = uploads.appendingPathComponent("\(recordID.recordName).json")
         do {
             try FileManager.default.createDirectory(at: uploads, withIntermediateDirectories: true)
@@ -253,6 +287,8 @@ final class RouteSync: CKSyncEngineDelegate {
         let record = knownRecord(recordID) ?? CKRecord(recordType: Self.recordType, recordID: recordID)
         record.encryptedValues["name"] = route.name
         record.encryptedValues["modified"] = route.modified
+        // Plain, so a version that cannot read the file still knows not to write over it.
+        record["format"] = format
         record["file"] = CKAsset(fileURL: copy)
         return record
     }
@@ -260,16 +296,34 @@ final class RouteSync: CKSyncEngineDelegate {
     private func apply(_ record: CKRecord) async {
         guard record.recordType == Self.recordType, record.recordID.zoneID == Self.zoneID,
               let id = UUID(uuidString: record.recordID.recordName) else { return }
-        remember(record)
-        guard let url = (record["file"] as? CKAsset)?.fileURL, let data = try? Data(contentsOf: url),
-              let route = try? JSONDecoder().decode(SavedRoute.self, from: data), route.id == id else {
-            // From a newer version, or damaged: the route here, if any, stays as it is.
+        guard let url = (record["file"] as? CKAsset)?.fileURL, let data = try? Data(contentsOf: url) else {
+            Self.log.error("route from iCloud without a readable file")
+            return
+        }
+        // Not remembered unless it was read: a change from here then meets a conflict instead of
+        // replacing a version this one did not take in.
+        let route: SavedRoute
+        do {
+            route = try JSONDecoder().decode(SavedRoute.self, from: data)
+        } catch let newer as SavedRoute.NewerFormat {
+            await RouteStore.shared.keepFromNewerVersion(id, data: data)
+            Self.log.notice("route from a later version (format \(newer.format, privacy: .public)) kept aside")
+            return
+        } catch {
+            // Damaged: the route here, if any, stays as it is.
             Self.log.error("route from iCloud could not be read")
             return
         }
-        if !(await RouteStore.shared.applyFromICloud(route)) {
+        guard route.id == id else { return }
+        switch await RouteStore.shared.applyFromICloud(route, data: data) {
+        case .written:
+            remember(record)
+        case .keptLocal:
             // The one here is newer: it goes up instead.
+            remember(record)
             engine?.state.add(pendingRecordZoneChanges: [.saveRecord(record.recordID)])
+        case .failed:
+            break
         }
     }
 
