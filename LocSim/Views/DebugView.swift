@@ -1,3 +1,4 @@
+import StoreKit
 import SwiftUI
 
 // Not in App Store builds (Release configuration).
@@ -13,6 +14,7 @@ struct DebugView: View {
     @StateObject private var sampler = ProcessSampler()
     @State private var copied = 0
     @State private var copiedAt: Date?
+    @Environment(\.requestReview) private var requestReview
 
     var body: some View {
         List {
@@ -50,6 +52,15 @@ struct DebugView: View {
             }
             Section {
                 Button {
+                    requestReview()
+                } label: {
+                    Text(verbatim: "Show Rating Prompt")
+                }
+            } footer: {
+                Text(verbatim: "The App Store prompt as App Store builds show it after a few uses.")
+            }
+            Section {
+                Button {
                     Clipboard.copy(lines.joined(separator: "\n"))
                     copied += 1
                     copiedAt = Date()
@@ -76,7 +87,8 @@ struct DebugView: View {
     }
 
     private var lines: [String] {
-        [ProcessStats.appLine, ProcessStats.buildLine, sampler.line] + session.debugLines() + [MapOffset.debugLine]
+        [ProcessStats.appLine, ProcessStats.buildLine, sampler.line] + session.debugLines()
+            + [MapOffset.debugLine, RatingPrompt.shared.debugLine]
     }
 }
 #endif

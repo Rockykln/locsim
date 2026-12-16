@@ -15,11 +15,11 @@ struct RowTile: View {
         self.color = color
     }
 
-    /// A step; once done it turns green with a checkmark.
-    init(step number: Int, done: Bool = false) {
-        self.symbol = done ? "checkmark" : nil
+    /// A step; once done it turns green with a checkmark, found undone it turns red.
+    init(step number: Int, done: Bool = false, failed: Bool = false) {
+        self.symbol = done ? "checkmark" : failed ? "exclamationmark" : nil
         self.number = number
-        self.color = done ? .green : .blue
+        self.color = done ? .green : failed ? .red : .blue
     }
 
     var body: some View {
@@ -45,19 +45,23 @@ struct StepRow<Action: View>: View {
     let title: LocalizedStringKey
     let text: LocalizedStringKey
     var done = false
+    /// Checked and found not done, e.g. Developer Mode is off.
+    var failed = false
     @ViewBuilder let action: () -> Action
 
     var body: some View {
         TileRowLayout(title: title, text: text, action: action) {
-            RowTile(step: number, done: done)
-                .accessibilityLabel(done ? String(localized: "Step \(number), done") : String(localized: "Step \(number)"))
+            RowTile(step: number, done: done, failed: failed)
+                .accessibilityLabel(done ? String(localized: "Step \(number), done")
+                                    : failed ? String(localized: "Step \(number), not done")
+                                    : String(localized: "Step \(number)"))
         }
     }
 }
 
 extension StepRow where Action == EmptyView {
-    init(number: Int, title: LocalizedStringKey, text: LocalizedStringKey, done: Bool = false) {
-        self.init(number: number, title: title, text: text, done: done) { EmptyView() }
+    init(number: Int, title: LocalizedStringKey, text: LocalizedStringKey, done: Bool = false, failed: Bool = false) {
+        self.init(number: number, title: title, text: text, done: done, failed: failed) { EmptyView() }
     }
 }
 

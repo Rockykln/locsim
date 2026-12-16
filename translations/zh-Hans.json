@@ -2165,6 +2165,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Step %lld, not done",
+      "comment": "VoiceOver: a setup step that was checked and is not done, e.g. Developer Mode is off",
+      "translation": "第%lld步，未完成"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Stop Following",
       "comment": "Map button during a route: the map stops following the moving point",
       "translation": "停止跟随"
