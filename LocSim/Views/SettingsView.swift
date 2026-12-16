@@ -681,7 +681,8 @@ struct SettingsView: View {
                 }
                 .layoutPriority(1)
                 Spacer(minLength: 8)
-                if let value, !stacked { valueText(value) }
+                // Values are short ("60 s", a count, a state): the title wraps, not they.
+                if let value, !stacked { valueText(value).fixedSize() }
             }
             if let value, stacked { valueText(value) }
         }
