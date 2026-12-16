@@ -13,8 +13,22 @@ extension DDIMethod {
 /// verified against known hashes.
 enum DDIStore {
     private static let commit = "d2d3e18b695e0e0bec3051f13e7ca6e0a50241e9"
-    private static let baseURL = URL(
-        string: "https://raw.githubusercontent.com/doronz88/DeveloperDiskImage/\(commit)/PersonalizedImages")!
+    /// GitHub first. Where it is blocked, as often in China, jsDelivr serves the same commit.
+    /// Every file is checked against its hash, whichever source it came from.
+    private static let allSources: [URL] = [
+        "https://raw.githubusercontent.com/doronz88/DeveloperDiskImage/\(commit)/PersonalizedImages",
+        "https://cdn.jsdelivr.net/gh/doronz88/DeveloperDiskImage@\(commit)/PersonalizedImages",
+        "https://fastly.jsdelivr.net/gh/doronz88/DeveloperDiskImage@\(commit)/PersonalizedImages",
+        "https://gcore.jsdelivr.net/gh/doronz88/DeveloperDiskImage@\(commit)/PersonalizedImages",
+    ].map { URL(string: $0)! }
+
+    private static var sources: [URL] {
+        #if DEBUG
+        // Launch with -ddiWithoutGitHub YES to try the mirrors as where GitHub is blocked.
+        if UserDefaults.standard.bool(forKey: "ddiWithoutGitHub") { return Array(allSources.dropFirst()) }
+        #endif
+        return allSources
+    }
 
     /// Downloaded and imported images.
     static var root: URL {
@@ -64,25 +78,41 @@ enum DDIStore {
         // again. Removed first, so a download that fails for lack of space does not keep them too.
         removeOthers(than: [dir, importedDirectory(method)])
 
+        // The source that worked last is tried first for the next file.
+        var order = sources
         for file in method.files {
             let target = dir.appendingPathComponent(file.name)
             if await verify(target, file.sha256) { continue }
             try? fm.removeItem(at: target)
 
-            log("downloading \(file.name)")
-            let temp: URL
-            let response: URLResponse
-            do {
-                (temp, response) = try await session.download(
-                    from: baseURL.appendingPathComponent("\(method.folder)/\(file.name)"))
-            } catch let error where DeviceError.isOutOfSpace(error) {
-                // A full device is no network problem.
-                throw DeviceError(.storage, "Cannot download \(file.name): \(error.localizedDescription)")
+            var fetched: URL?
+            var failures: [String] = []
+            for source in order {
+                let host = source.host ?? "?"
+                log("downloading \(file.name) from \(host)")
+                do {
+                    let (downloaded, response) = try await session.download(
+                        from: source.appendingPathComponent("\(method.folder)/\(file.name)"))
+                    let status = (response as? HTTPURLResponse)?.statusCode ?? 0
+                    if status == 200, await verify(downloaded, file.sha256) {
+                        fetched = downloaded
+                        order.removeAll { $0 == source }
+                        order.insert(source, at: 0)
+                        break
+                    }
+                    try? fm.removeItem(at: downloaded)
+                    failures.append(status == 200 ? "\(host) does not match" : "\(host) HTTP \(status)")
+                } catch let error where DeviceError.isOutOfSpace(error) {
+                    // A full device is no network problem, and another source does not help.
+                    throw DeviceError(.storage, "Cannot download \(file.name): \(error.localizedDescription)")
+                } catch {
+                    if Task.isCancelled { throw error }
+                    failures.append("\(host) \(error.localizedDescription)")
+                }
             }
-            let status = (response as? HTTPURLResponse)?.statusCode ?? 0
-            guard status == 200, await verify(temp, file.sha256) else {
-                try? fm.removeItem(at: temp)
-                throw DeviceError(.ddiDownload, "DDI download failed or does not match: \(file.name) HTTP \(status)")
+            guard let temp = fetched else {
+                throw DeviceError(.ddiDownload, "DDI download failed or does not match: \(file.name), "
+                                  + failures.joined(separator: "; "))
             }
             do {
                 try fm.moveItem(at: temp, to: target)

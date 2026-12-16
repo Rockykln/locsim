@@ -220,11 +220,11 @@ used ones or the ones chosen for it. How often each favorite was used is counted
 device only. Only with iCloud Sync turned on are the favorites also kept in the user's
 iCloud, for their other devices; LocSim runs no server for them. Notifications are made on the
 device. LocSim only talks to Apple Maps for map tiles, search and routes on roads, to
-GitHub when the Developer Disk Image has to be downloaded, and to Apple's signing server
-when it is installed.
+GitHub when the Developer Disk Image has to be downloaded (to its mirror jsDelivr if GitHub
+cannot be reached), and to Apple's signing server when it is installed.
 Only if the iPhone's pairing service does not answer on its usual port does it look for it
 in the local network with Bonjour. A Developer Disk Image imported in Settings is used
-instead of the download, so GitHub is not contacted. Details:
+instead of the download, so neither GitHub nor jsDelivr is contacted. Details:
 [privacy policy](https://locsim.rockykln.com/privacy/).
 
 ## Building
