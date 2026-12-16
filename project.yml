@@ -45,6 +45,9 @@ targets:
       # are not used for the app icon; make.py still writes them.
       - path: design/icon/AppIcon.icon
         buildPhase: resources
+      # Siri AI skills; only built with the iOS 27.3 SDK or later, see SIRI_AI_SDK below.
+      - path: Skills.skillsbundle
+        buildPhase: resources
     dependencies:
       - framework: Frameworks/IDevice.xcframework
         embed: false
@@ -55,8 +58,34 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.rockykln.locsim
         PRODUCT_NAME: LocSim
-        # Code shared with the widget extension that only runs in the app.
-        SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) LOCSIM_APP
+        # Code shared with the widget extension that only runs in the app, and Siri AI.
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) LOCSIM_APP $(SIRI_AI_CONDITION_$(SIRI_AI_SDK))
+        # Siri AI (tool intents and skills) needs the iOS 27.3 SDK or later. With an older SDK, as on
+        # a CI image without Xcode 27.3, the app builds without it: no SIRI_AI code and no skills.
+        SIRI_AI_SDK: NO
+        "SIRI_AI_SDK[sdk=iphoneos27.3*]": YES
+        "SIRI_AI_SDK[sdk=iphoneos27.4*]": YES
+        "SIRI_AI_SDK[sdk=iphoneos27.5*]": YES
+        "SIRI_AI_SDK[sdk=iphoneos27.6*]": YES
+        "SIRI_AI_SDK[sdk=iphoneos27.7*]": YES
+        "SIRI_AI_SDK[sdk=iphoneos27.8*]": YES
+        "SIRI_AI_SDK[sdk=iphoneos27.9*]": YES
+        "SIRI_AI_SDK[sdk=iphoneos28*]": YES
+        "SIRI_AI_SDK[sdk=iphoneos29*]": YES
+        "SIRI_AI_SDK[sdk=iphonesimulator27.3*]": YES
+        "SIRI_AI_SDK[sdk=iphonesimulator27.4*]": YES
+        "SIRI_AI_SDK[sdk=iphonesimulator27.5*]": YES
+        "SIRI_AI_SDK[sdk=iphonesimulator27.6*]": YES
+        "SIRI_AI_SDK[sdk=iphonesimulator27.7*]": YES
+        "SIRI_AI_SDK[sdk=iphonesimulator27.8*]": YES
+        "SIRI_AI_SDK[sdk=iphonesimulator27.9*]": YES
+        "SIRI_AI_SDK[sdk=iphonesimulator28*]": YES
+        "SIRI_AI_SDK[sdk=iphonesimulator29*]": YES
+        SIRI_AI_CONDITION_YES: SIRI_AI
+        SIRI_AI_CONDITION_NO: ""
+        EXCLUDED_SOURCE_FILE_NAMES: $(SIRI_AI_EXCLUDED_$(SIRI_AI_SDK))
+        SIRI_AI_EXCLUDED_YES: ""
+        SIRI_AI_EXCLUDED_NO: Skills.skillsbundle
         # Mirrors Info.plist so Xcode's Identity section shows the values.
         INFOPLIST_KEY_CFBundleDisplayName: LocSim
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.developer-tools
