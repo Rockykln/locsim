@@ -77,9 +77,75 @@ public enum GPXReader {
     /// time zone they are UTC, as GPX specifies.
     static func date(_ text: String) -> Date? {
         let value = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        return quickDate(value) ?? formatterDate(value)
+    }
+
+    static func formatterDate(_ value: String) -> Date? {
         // Fractions first: a lenient formatter could read "10:00:00.5" as "10:00:00".
-        return fractional.date(from: value) ?? plain.date(from: value)
+        fractional.date(from: value) ?? plain.date(from: value)
             ?? fractionalUTC.date(from: value) ?? plainUTC.date(from: value)
+    }
+
+    /// The usual form, YYYY-MM-DDTHH:MM:SS with optional fractions and Z or ±HH:MM, read by hand:
+    /// the formatters take about 50 µs a try, which made a track with 49,000 points take seconds
+    /// to open. Anything else is left to the formatters.
+    static func quickDate(_ value: String) -> Date? {
+        let b = Array(value.utf8)
+        guard b.count >= 19 else { return nil }
+        func number(_ from: Int, _ count: Int) -> Int? {
+            var n = 0
+            for i in from..<from + count {
+                guard b[i] >= 48, b[i] <= 57 else { return nil }
+                n = n * 10 + Int(b[i] - 48)
+            }
+            return n
+        }
+        guard b[4] == UInt8(ascii: "-"), b[7] == UInt8(ascii: "-"), b[10] == UInt8(ascii: "T"),
+              b[13] == UInt8(ascii: ":"), b[16] == UInt8(ascii: ":"),
+              let year = number(0, 4), let month = number(5, 2), let day = number(8, 2),
+              let hour = number(11, 2), let minute = number(14, 2), let second = number(17, 2),
+              (1...12).contains(month), hour < 24, minute < 60, second < 60
+        else { return nil }
+        let leap = year % 4 == 0 && (year % 100 != 0 || year % 400 == 0)
+        let lengths = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+        guard day >= 1, day <= lengths[month - 1] else { return nil }
+
+        var i = 19
+        var fraction = 0.0
+        if i < b.count, b[i] == UInt8(ascii: ".") {
+            i += 1
+            let start = i
+            var scale = 0.1
+            while i < b.count, b[i] >= 48, b[i] <= 57 {
+                fraction += Double(b[i] - 48) * scale
+                scale /= 10
+                i += 1
+            }
+            guard i > start else { return nil }
+        }
+        // Without a zone: UTC, as GPX specifies.
+        var offset = 0
+        if i < b.count {
+            let sign = b[i]
+            if sign == UInt8(ascii: "Z"), i + 1 == b.count {
+                offset = 0
+            } else if sign == UInt8(ascii: "+") || sign == UInt8(ascii: "-"), i + 6 == b.count,
+                      b[i + 3] == UInt8(ascii: ":"), let h = number(i + 1, 2), let m = number(i + 4, 2),
+                      h < 24, m < 60 {
+                offset = (h * 3_600 + m * 60) * (sign == UInt8(ascii: "-") ? -1 : 1)
+            } else {
+                return nil
+            }
+        }
+        // Days since 1970-01-01 in the Gregorian calendar (days_from_civil by Howard Hinnant).
+        let y = month <= 2 ? year - 1 : year
+        let era = (y >= 0 ? y : y - 399) / 400
+        let yearOfEra = y - era * 400
+        let dayOfYear = (153 * ((month + 9) % 12) + 2) / 5 + day - 1
+        let dayOfEra = yearOfEra * 365 + yearOfEra / 4 - yearOfEra / 100 + dayOfYear
+        let days = era * 146_097 + dayOfEra - 719_468
+        let seconds = days * 86_400 + hour * 3_600 + minute * 60 + second - offset
+        return Date(timeIntervalSince1970: Double(seconds) + fraction)
     }
 
     private static let plainUTC: ISO8601DateFormatter = {

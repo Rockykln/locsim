@@ -181,4 +181,38 @@ final class GPXReaderTests: XCTestCase {
         XCTAssertNil(TrackPlan(track([(1, 1, 0), (1, 1, 5)])))
         XCTAssertNil(TrackPlan(track([(1, 1, nil)])))
     }
+
+    func testQuickDateMatchesTheFormatters() throws {
+        let forms = [
+            "2026-12-04T10:00:00Z", "2026-12-04T10:00:00.5Z", "2026-12-04T10:00:00.123Z",
+            "2026-12-04T10:00:00", "2026-12-04T10:00:00.250", "2026-12-04T12:00:00+02:00",
+            "2026-12-04T05:30:00-04:30", "2024-02-29T23:59:59Z", "1999-12-31T23:59:59.999+00:00",
+            "1970-01-01T00:00:00Z", "2100-03-01T00:00:00Z",
+        ]
+        for form in forms {
+            let quick = try XCTUnwrap(GPXReader.quickDate(form), form)
+            let slow = try XCTUnwrap(GPXReader.formatterDate(form), form)
+            XCTAssertEqual(quick.timeIntervalSince1970, slow.timeIntervalSince1970, accuracy: 0.001, form)
+        }
+    }
+
+    func testQuickDateLeavesOtherFormsToTheFormatters() {
+        for form in ["2026-12-04 10:00:00Z", "2026-12-04T10:00:00+0200", "2026-02-30T10:00:00Z",
+                     "2026-12-04T24:00:00Z", "2026-12-04T10:00:60Z", "2026-12-04T10:00:00.Z",
+                     "2026-12-04T10:00:00ZZ", "2026-12-04t10:00:00z", "yesterday", ""] {
+            XCTAssertNil(GPXReader.quickDate(form), form)
+        }
+        // Still read through the formatters where they can.
+        XCTAssertEqual(GPXReader.date("2026-12-04T10:00:00Z"), GPXReader.formatterDate("2026-12-04T10:00:00Z"))
+    }
+
+    func testManyTimeStampsAreQuick() {
+        let stamps = (0..<49_000).map { i in
+            "2026-12-04T10:" + String(format: "%02d:%02d", (i / 60) % 60, i % 60) + ".500"
+        }
+        let start = Date()
+        for stamp in stamps { _ = GPXReader.date(stamp) }
+        // The formatters needed about 12 s for this on a Mac.
+        XCTAssertLessThan(Date().timeIntervalSince(start), 2)
+    }
 }
