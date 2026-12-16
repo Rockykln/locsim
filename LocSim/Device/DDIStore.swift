@@ -15,12 +15,20 @@ enum DDIStore {
     private static let commit = "d2d3e18b695e0e0bec3051f13e7ca6e0a50241e9"
     /// GitHub first. Where it is blocked, as often in China, jsDelivr serves the same commit.
     /// Every file is checked against its hash, whichever source it came from.
-    private static let sources: [URL] = [
+    private static let allSources: [URL] = [
         "https://raw.githubusercontent.com/doronz88/DeveloperDiskImage/\(commit)/PersonalizedImages",
         "https://cdn.jsdelivr.net/gh/doronz88/DeveloperDiskImage@\(commit)/PersonalizedImages",
         "https://fastly.jsdelivr.net/gh/doronz88/DeveloperDiskImage@\(commit)/PersonalizedImages",
         "https://gcore.jsdelivr.net/gh/doronz88/DeveloperDiskImage@\(commit)/PersonalizedImages",
     ].map { URL(string: $0)! }
+
+    private static var sources: [URL] {
+        #if DEBUG
+        // Launch with -ddiWithoutGitHub YES to try the mirrors as where GitHub is blocked.
+        if UserDefaults.standard.bool(forKey: "ddiWithoutGitHub") { return Array(allSources.dropFirst()) }
+        #endif
+        return allSources
+    }
 
     /// Downloaded and imported images.
     static var root: URL {
