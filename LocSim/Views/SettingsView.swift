@@ -162,7 +162,7 @@ struct SettingsView: View {
                 }
                 Button("Cancel", role: .cancel) {}
             } message: {
-                Text("LocSim then uses the download from GitHub again.")
+                Text("LocSim then uses the downloaded image again.")
             }
         }
     }
@@ -481,7 +481,7 @@ struct SettingsView: View {
                 if ddiImported != nil {
                     Text("LocSim uses the imported image instead of downloading it. iOS checks its signature when installing it.")
                 } else {
-                    Text("Needed if iOS does not provide it. About 16 MB from GitHub, can be downloaded here in advance.")
+                    Text("Needed if iOS does not provide it. About 16 MB from GitHub or its mirror jsDelivr, can be downloaded here in advance.")
                     if !ddiDownloaded {
                         Text("Or import the Restore folder from /Library/Developer/DeveloperDiskImages/iOS_DDI on a Mac with Xcode.")
                     }

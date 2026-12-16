@@ -1108,8 +1108,8 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "iOS has not provided it. LocSim can download it from GitHub, about 16 MB.",
-      "translation": "iOS heeft deze niet geleverd. LocSim kan hem downloaden van GitHub, ongeveer 16 MB."
+      "english": "iOS has not provided it. LocSim can download it from GitHub or its mirror jsDelivr, about 16 MB.",
+      "translation": "iOS heeft deze niet geleverd. LocSim kan hem downloaden van GitHub of de mirror jsDelivr, ongeveer 16 MB."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1303,9 +1303,9 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "LocSim then uses the download from GitHub again.",
+      "english": "LocSim then uses the downloaded image again.",
       "comment": "Message of the question before removing the imported disk image",
-      "translation": "LocSim gebruikt dan weer de download van GitHub."
+      "translation": "LocSim gebruikt dan weer de gedownloade image."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1432,8 +1432,8 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Needed if iOS does not provide it. About 16 MB from GitHub, can be downloaded here in advance.",
-      "translation": "Nodig als iOS deze niet levert. Ongeveer 16 MB van GitHub, kan hier vooraf worden gedownload."
+      "english": "Needed if iOS does not provide it. About 16 MB from GitHub or its mirror jsDelivr, can be downloaded here in advance.",
+      "translation": "Nodig als iOS deze niet levert. Ongeveer 16 MB van GitHub of de mirror jsDelivr, kan hier vooraf worden gedownload."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",

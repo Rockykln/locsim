@@ -9225,48 +9225,48 @@
         }
       }
     },
-    "iOS has not provided it. LocSim can download it from GitHub, about 16 MB." : {
+    "iOS has not provided it. LocSim can download it from GitHub or its mirror jsDelivr, about 16 MB." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS hat es nicht bereitgestellt. LocSim kann es von GitHub laden, etwa 16 MB."
+            "value" : "iOS hat es nicht bereitgestellt. LocSim kann es von GitHub oder dessen Spiegel jsDelivr laden, etwa 16 MB."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS no lo ha proporcionado. LocSim puede descargarlo de GitHub, unos 16 MB."
+            "value" : "iOS no lo ha proporcionado. LocSim puede descargarlo de GitHub o de su réplica jsDelivr, unos 16 MB."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS ne l’a pas fourni. LocSim peut le télécharger depuis GitHub, environ 16 Mo."
+            "value" : "iOS ne l’a pas fourni. LocSim peut le télécharger depuis GitHub ou son miroir jsDelivr, environ 16 Mo."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS non l’ha fornita. LocSim può scaricarla da GitHub, circa 16 MB."
+            "value" : "iOS non l’ha fornita. LocSim può scaricarla da GitHub o dal suo mirror jsDelivr, circa 16 MB."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS heeft deze niet geleverd. LocSim kan hem downloaden van GitHub, ongeveer 16 MB."
+            "value" : "iOS heeft deze niet geleverd. LocSim kan hem downloaden van GitHub of de mirror jsDelivr, ongeveer 16 MB."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O iOS não a forneceu. O LocSim pode baixá-la do GitHub, cerca de 16 MB."
+            "value" : "O iOS não a forneceu. O LocSim pode baixá-la do GitHub ou do espelho jsDelivr, cerca de 16 MB."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS未提供该磁盘映像。LocSim可以从GitHub下载它（约16 MB）。"
+            "value" : "iOS未提供该磁盘映像。LocSim可以从GitHub或其镜像jsDelivr下载它（约16 MB）。"
           }
         }
       }
@@ -10896,49 +10896,49 @@
         }
       }
     },
-    "LocSim then uses the download from GitHub again." : {
+    "LocSim then uses the downloaded image again." : {
       "comment" : "Message of the question before removing the imported disk image",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "LocSim nutzt dann wieder den Download von GitHub."
+            "value" : "LocSim nutzt dann wieder das heruntergeladene Image."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "LocSim volverá a usar la descarga de GitHub."
+            "value" : "LocSim volverá a usar la imagen descargada."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "LocSim utilisera de nouveau le téléchargement depuis GitHub."
+            "value" : "LocSim utilisera de nouveau l’image téléchargée."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "LocSim userà di nuovo il download da GitHub."
+            "value" : "LocSim userà di nuovo l’immagine scaricata."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "LocSim gebruikt dan weer de download van GitHub."
+            "value" : "LocSim gebruikt dan weer de gedownloade image."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O LocSim volta a usar o download do GitHub."
+            "value" : "O LocSim volta a usar a imagem baixada."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "之后LocSim将重新使用从GitHub下载的磁盘映像。"
+            "value" : "之后LocSim将重新使用下载的磁盘映像。"
           }
         }
       }
@@ -11968,48 +11968,48 @@
         }
       }
     },
-    "Needed if iOS does not provide it. About 16 MB from GitHub, can be downloaded here in advance." : {
+    "Needed if iOS does not provide it. About 16 MB from GitHub or its mirror jsDelivr, can be downloaded here in advance." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nötig, wenn iOS es nicht bereitstellt. Etwa 16 MB von GitHub, lässt sich hier vorab laden."
+            "value" : "Nötig, wenn iOS es nicht bereitstellt. Etwa 16 MB von GitHub oder dessen Spiegel jsDelivr, lässt sich hier vorab laden."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Necesario si iOS no lo proporciona. Unos 16 MB de GitHub; se puede descargar aquí por adelantado."
+            "value" : "Necesario si iOS no lo proporciona. Unos 16 MB de GitHub o de su réplica jsDelivr; se puede descargar aquí por adelantado."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nécessaire si iOS ne le fournit pas. Environ 16 Mo depuis GitHub, téléchargeable ici à l’avance."
+            "value" : "Nécessaire si iOS ne le fournit pas. Environ 16 Mo depuis GitHub ou son miroir jsDelivr, téléchargeable ici à l’avance."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Necessaria se iOS non la fornisce. Circa 16 MB da GitHub, scaricabile qui in anticipo."
+            "value" : "Necessaria se iOS non la fornisce. Circa 16 MB da GitHub o dal suo mirror jsDelivr, scaricabile qui in anticipo."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nodig als iOS deze niet levert. Ongeveer 16 MB van GitHub, kan hier vooraf worden gedownload."
+            "value" : "Nodig als iOS deze niet levert. Ongeveer 16 MB van GitHub of de mirror jsDelivr, kan hier vooraf worden gedownload."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Necessária se o iOS não a fornecer. Cerca de 16 MB do GitHub, pode ser baixada aqui com antecedência."
+            "value" : "Necessária se o iOS não a fornecer. Cerca de 16 MB do GitHub ou do espelho jsDelivr, pode ser baixada aqui com antecedência."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在iOS未提供时需要。约16 MB，来自GitHub，可以提前在此下载。"
+            "value" : "在iOS未提供时需要。约16 MB，来自GitHub或其镜像jsDelivr，可以提前在此下载。"
           }
         }
       }
