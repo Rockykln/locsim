@@ -51,7 +51,7 @@ extension View {
     /// Asks for a name, then saves what `make` returns. Used by Move Here, the route bar and GPX tracks.
     func saveRoutePrompt(
         isPresented: Binding<Bool>, suggestion: String, make: @escaping (String) -> SavedRoute?,
-        onSaved: @escaping () -> Void = {}
+        onSaved: @escaping (UUID) -> Void = { _ in }
     ) -> some View {
         modifier(SaveRoutePrompt(isPresented: isPresented, suggestion: suggestion, make: make, onSaved: onSaved))
     }
@@ -61,7 +61,8 @@ private struct SaveRoutePrompt: ViewModifier {
     @Binding var isPresented: Bool
     let suggestion: String
     let make: (String) -> SavedRoute?
-    let onSaved: () -> Void
+    /// Gets the id of the saved route.
+    let onSaved: (UUID) -> Void
     @State private var name = ""
     @State private var problem: RouteStore.AddResult?
 
@@ -104,7 +105,7 @@ private struct SaveRoutePrompt: ViewModifier {
         Task { @MainActor in
             let result = await RouteStore.shared.add(route)
             if result == .added {
-                onSaved()
+                onSaved(route.id)
                 RouteSpeech.announce(String(localized: "Route saved", comment: "VoiceOver after a route was saved"))
             } else {
                 problem = result

@@ -28,8 +28,8 @@ final class RoutePlayer: ObservableObject {
         let automatic: SpeedProfile?
         /// For a track: how many times faster than recorded `automatic` plays.
         let factor: Int
-        /// Played from Favorites > Routes.
-        let savedID: UUID?
+        /// Played from Favorites > Routes, or saved while it ran.
+        fileprivate(set) var savedID: UUID?
         /// The path with only the points needed to draw it.
         let line: [CLLocationCoordinate2D]
 
@@ -389,6 +389,13 @@ final class RoutePlayer: ObservableObject {
         phase = .moving
         follow = false
         arrived?(end.coordinate, route.destination)
+    }
+
+    /// The running route was saved under Favorites > Routes.
+    func markSaved(_ savedID: UUID, route id: UUID) {
+        guard var current = route, current.id == id else { return }
+        current.savedID = savedID
+        route = current
     }
 
     private func reportMoving() {

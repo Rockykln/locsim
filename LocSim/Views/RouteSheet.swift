@@ -207,7 +207,7 @@ struct RouteSheet: View {
             .saveRoutePrompt(
                 isPresented: $saving,
                 suggestion: RouteName.suggestion(origin: session.announcedPlace?.name, destination: name),
-                make: savedRoute(named:), onSaved: { savedPlan = planKey })
+                make: savedRoute(named:), onSaved: { _ in savedPlan = planKey })
             // Here, not on the switch: turned on, its section disappears in the same update.
             .onChange(of: keepAlive) { _, on in session.keepAliveChanged(on) }
             .toolbar {
@@ -438,8 +438,6 @@ struct RouteBar: View {
     /// Counts the breaks that ended while the bar was shown.
     @State private var breaksOver = 0
     @State private var saving = false
-    /// The route that was saved from this bar, so its button shows it.
-    @State private var savedRoute: UUID?
     @ObservedObject private var routes = RouteStore.shared
     private let unit = RouteText.unit
 
@@ -562,7 +560,9 @@ struct RouteBar: View {
                            path: current.path, automatic: current.automatic,
                            speed: route.isAutomatic ? nil : route.currentSpeed, factor: current.factor)
             },
-            onSaved: { savedRoute = current.id })
+            // Kept with the running route, not in the bar: the bar is built anew when it turns
+            // sideways or the text size changes, and the route could then be saved again.
+            onSaved: { id in route.markSaved(id, route: current.id) })
         .alert("Speed", isPresented: $askingSpeed) {
             TextField(RouteText.unitSpeed(unit).symbol, text: $speedText)
                 .keyboardType(.decimalPad)
@@ -587,9 +587,9 @@ struct RouteBar: View {
         }
     }
 
-    /// Saved from this bar, or played from Favorites > Routes and still there.
+    /// Played from Favorites > Routes or saved from this bar, and still there.
     private func isSaved(_ current: RoutePlayer.Route) -> Bool {
-        savedRoute == current.id || current.savedID.map { id in routes.items.contains { $0.id == id } } == true
+        current.savedID.map { id in routes.items.contains { $0.id == id } } == true
     }
 
     private func buttons(

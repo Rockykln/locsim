@@ -68,7 +68,7 @@ struct GPXImportView: View {
                 // Here, not on the switch: turned on, its section disappears in the same update.
                 .onChange(of: keepAlive) { _, on in session.keepAliveChanged(on) }
                 .saveRoutePrompt(isPresented: $saving, suggestion: opened.tracks.isEmpty ? "" : track.name,
-                                 make: savedTrack(named:), onSaved: { savedPlan = planKey })
+                                 make: savedTrack(named:), onSaved: { _ in savedPlan = planKey })
         }
         .onAppear { pickTrack(0) }
     }
