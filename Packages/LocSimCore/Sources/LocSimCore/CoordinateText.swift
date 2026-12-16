@@ -244,6 +244,33 @@ public enum CoordinateText {
 
     // MARK: - Parsing
 
+    /// Decodes the code of an OpenStreetMap short link as openstreetmap.org does: each character
+    /// holds three bits of longitude and latitude in turn; trailing "-" only refine the zoom.
+    static func osmShortLink(_ code: Substring) -> Coordinate? {
+        let alphabet = Array("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_~")
+        var x: UInt64 = 0
+        var y: UInt64 = 0
+        var bits = 0
+        for character in code where character != "-" {
+            // Older links used "@" for "~".
+            guard let digit = alphabet.firstIndex(of: character == "@" ? "~" : character), bits < 30 else { return nil }
+            var t = UInt64(digit)
+            for _ in 0..<3 {
+                x = x << 1 | (t >> 5 & 1)
+                t <<= 1
+                y = y << 1 | (t >> 5 & 1)
+                t <<= 1
+            }
+            bits += 3
+        }
+        guard bits > 0 else { return nil }
+        x <<= UInt64(32 - bits)
+        y <<= UInt64(32 - bits)
+        let c = Coordinate(latitude: Double(y) * 180 / 4_294_967_296 - 90,
+                           longitude: Double(x) * 360 / 4_294_967_296 - 180)
+        return c.isValid ? c : nil
+    }
+
     private static func mapLink(_ url: URL, oIsWest: Bool) -> Coordinate? {
         if url.scheme?.lowercased() == "geo" {
             let decoded = url.absoluteString.removingPercentEncoding ?? url.absoluteString
@@ -257,6 +284,12 @@ public enum CoordinateText {
             return base
         }
         guard MapLink.isMap(url) else { return nil }
+        // OpenStreetMap short link: osm.org/go/0BOdUs9e--?m= (the marker or the map view).
+        let shortHost = url.host?.lowercased() ?? ""
+        if ["osm.org", "www.osm.org", "openstreetmap.org", "www.openstreetmap.org"].contains(shortHost),
+           url.path.hasPrefix("/go/") {
+            return osmShortLink(url.path.dropFirst(4))
+        }
         // OpenStreetMap: the marker, else the map view in the fragment, #map=15/48.85/2.35.
         if let lat = MapLink.value("mlat", in: url).flatMap(Double.init),
            let lon = MapLink.value("mlon", in: url).flatMap(Double.init) {
@@ -318,6 +351,11 @@ public enum CoordinateText {
         // Google's map URL API: /maps/@?api=1&map_action=map&center=48.85,2.35
         if MapLink.value("map_action", in: url) == "map", let center = MapLink.value("center", in: url),
            let c = pair(center) {
+            return c
+        }
+        // Google's Street View links: map_action=pano&viewpoint=48.85,2.35
+        if MapLink.value("map_action", in: url) == "pano", let viewpoint = MapLink.value("viewpoint", in: url),
+           let c = pair(viewpoint) {
             return c
         }
         // Google Maps: the place itself is in the data part, !3d<lat>!4d<lon>.

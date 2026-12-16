@@ -252,4 +252,29 @@ final class PastedFormatsTests: XCTestCase {
         XCTAssertEqual(ResendPolicy.delay(base: 10, failures: 1), 20)
         XCTAssertGreaterThan(ResendPolicy.delay(base: Int.max / 2 + 1, failures: 1), 0)
     }
+
+    // References: where openstreetmap.org sends each short link (?mlat=…&mlon=…).
+    func testOSMShortLinks() throws {
+        let cases: [(String, Double, Double)] = [
+            ("https://osm.org/go/0BOdUs9e--?m=", 48.85823965072632, 2.294490337371826),
+            ("https://www.openstreetmap.org/go/uN~Ra6l7?m=", -33.85680556297302, 151.21528387069702),
+            ("https://osm.org/go/Zctz1Jf--", 40.68915367126465, -74.04458999633789),
+            ("https://osm.org/go/Mnx6y65xH--?m=", -34.60370019078255, -58.381602466106415),
+        ]
+        for (link, lat, lon) in cases {
+            let c = try XCTUnwrap(parse(link), link)
+            XCTAssertEqual(c.latitude, lat, accuracy: 1e-9, link)
+            XCTAssertEqual(c.longitude, lon, accuracy: 1e-9, link)
+        }
+        // The old "@" for "~".
+        XCTAssertEqual(parse("https://osm.org/go/uN@Ra6l7"), parse("https://osm.org/go/uN~Ra6l7"))
+        XCTAssertNil(CoordinateText.osmShortLink(""))
+        XCTAssertNil(CoordinateText.osmShortLink("0BO!Us9e"))
+        XCTAssertNil(CoordinateText.osmShortLink("AAAAAAAAAAA"))
+    }
+
+    func testGoogleStreetViewLink() {
+        let link = "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=48.858370,2.294481"
+        XCTAssertEqual(parse(link), Coordinate(latitude: 48.858370, longitude: 2.294481))
+    }
 }
