@@ -73,9 +73,15 @@ final class GPXImport: ObservableObject {
         let title = String((document.name ?? single ?? fileName).prefix(nameLimit))
         let encoder = JSONEncoder()
         // Unnamed places get the name of the file when they are its only place, else their coordinates.
-        let places = document.waypoints.map { point in
+        // The same place twice in the file (same name, within a meter, the rule Favorites use) is
+        // offered once, so it is not added twice.
+        var seen: [String: [GeoPoint]] = [:]
+        let places = document.waypoints.compactMap { point -> Opened.Place? in
             let name = point.name.map { String($0.prefix(nameLimit)) }
                 ?? (document.waypoints.count == 1 ? title : String(format: "%.5f, %.5f", point.latitude, point.longitude))
+            let here = GeoPoint(latitude: point.latitude, longitude: point.longitude)
+            if seen[name, default: []].contains(where: { RouteMath.distance($0, here) < 1 }) { return nil }
+            seen[name, default: []].append(here)
             let size = (try? encoder.encode(Favorite(name: name, latitude: point.latitude, longitude: point.longitude)).count) ?? 200
             return Opened.Place(name: name, latitude: point.latitude, longitude: point.longitude, size: size)
         }
