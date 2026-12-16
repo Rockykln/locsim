@@ -16,6 +16,15 @@ final class RouteSync: CKSyncEngineDelegate {
     static let shared = RouteSync()
 
     private static let containerID = "iCloud.com.rockykln.locsim"
+
+    /// Whether iCloud can be used: signed in, and iCloud on for LocSim. nil while unknown.
+    static func accountAvailable() async -> Bool? {
+        switch try? await CKContainer(identifier: containerID).accountStatus() {
+        case .available: return true
+        case .noAccount, .restricted: return false
+        default: return nil
+        }
+    }
     private static let zoneID = CKRecordZone.ID(zoneName: "Routes")
     private static let recordType = "Route"
     private static let log = Logger(subsystem: "com.rockykln.locsim", category: "iCloud")

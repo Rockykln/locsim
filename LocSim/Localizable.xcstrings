@@ -12570,6 +12570,53 @@
         }
       }
     },
+    "Not signed in to iCloud, or iCloud is off for LocSim. Until then, nothing is synced." : {
+      "comment" : "Settings, below iCloud Sync while it is on but cannot work",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht bei iCloud angemeldet, oder iCloud ist für LocSim aus. Bis dahin wird nichts synchronisiert."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No has iniciado sesión en iCloud o iCloud está desactivado para LocSim. Hasta entonces, no se sincroniza nada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous n’êtes pas connecté à iCloud, ou iCloud est désactivé pour LocSim. D’ici là, rien n’est synchronisé."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non hai effettuato l’accesso a iCloud, oppure iCloud è disattivato per LocSim. Fino ad allora non viene sincronizzato nulla."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niet ingelogd bij iCloud, of iCloud staat uit voor LocSim. Tot die tijd wordt er niets gesynchroniseerd."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você não iniciou sessão no iCloud, ou o iCloud está desativado para o LocSim. Até lá, nada é sincronizado."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未登录iCloud，或已为LocSim关闭iCloud。在此之前不会同步任何内容。"
+          }
+        }
+      }
+    },
     "Nothing to Import" : {
       "comment" : "GPX import: title when the file holds nothing LocSim can use",
       "localizations" : {

@@ -1,3 +1,4 @@
+import CloudKit
 import LocSimCore
 import SwiftUI
 import UniformTypeIdentifiers
@@ -29,6 +30,8 @@ struct SettingsView: View {
     @ObservedObject private var routes = RouteStore.shared
     @ObservedObject private var favorites = FavoriteList.shared
 
+    // iCloud Sync is on, but there is no account or iCloud is off for LocSim.
+    @State private var iCloudUnavailable = false
     @State private var importing = false
     @State private var pairOnDevice = false
     // Seven quick taps on Commit show the debug screen in test builds.
@@ -334,6 +337,10 @@ struct SettingsView: View {
             Toggle(isOn: $iCloudFavorites) {
                 item("iCloud Sync", "icloud.fill", .blue)
             }
+            .task(id: iCloudFavorites) { await checkICloud() }
+            .onReceive(NotificationCenter.default.publisher(for: .CKAccountChanged)) { _ in
+                Task { await checkICloud() }
+            }
             .onChange(of: iCloudFavorites) { _, on in
                 if on {
                     FavoriteSync.turnedOn(FavoriteList.shared)
@@ -364,8 +371,21 @@ struct SettingsView: View {
         } header: {
             Text("Favorites")
         } footer: {
-            Text("Keeps places and saved routes the same on all devices with your Apple Account. They stay in your iCloud.")
+            VStack(alignment: .leading, spacing: 6) {
+                if iCloudFavorites, iCloudUnavailable {
+                    ErrorFooter(String(localized: "Not signed in to iCloud, or iCloud is off for LocSim. Until then, nothing is synced."))
+                }
+                Text("Keeps places and saved routes the same on all devices with your Apple Account. They stay in your iCloud.")
+            }
         }
+    }
+
+    private func checkICloud() async {
+        guard iCloudFavorites, !Demo.isOn else {
+            iCloudUnavailable = false
+            return
+        }
+        iCloudUnavailable = await RouteSync.accountAvailable() == false
     }
 
     private var connectionSection: some View {
