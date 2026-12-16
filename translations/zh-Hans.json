@@ -1269,6 +1269,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "LocSim keeps up to %lld routes, and there are %lld. Delete %lld under Favorites > Routes to save this one.",
+      "comment": "Save Route: more routes than the limit came from iCloud, e.g. up to 100 routes, there are 140, delete 41",
+      "translation": "LocSim最多保存%lld条路线，现在有%lld条。请在“个人收藏 > 路线”中删除%lld条，再保存这条。"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "LocSim keeps up to %lld routes. Delete one under Favorites > Routes to save this one.",
       "comment": "Save Route: the limit of saved routes is reached, e.g. 100",
       "translation": "LocSim最多保存%lld条路线。请在“个人收藏 > 路线”中删除一条，再保存这条。"

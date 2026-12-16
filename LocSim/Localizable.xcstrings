@@ -10616,6 +10616,53 @@
         }
       }
     },
+    "LocSim keeps up to %lld routes, and there are %lld. Delete %lld under Favorites > Routes to save this one." : {
+      "comment" : "Save Route: more routes than the limit came from iCloud, e.g. up to 100 routes, there are 140, delete 41",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim sichert bis zu %lld Routen, gerade sind es %lld. Lösche %lld unter Favoriten > Routen, um diese zu sichern."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim guarda hasta %lld rutas y ahora hay %lld. Elimina %lld en Favoritos > Rutas para guardar esta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim conserve jusqu’à %lld itinéraires, et il y en a %lld. Supprimez-en %lld dans Favoris > Itinéraires pour enregistrer celui-ci."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim conserva fino a %lld percorsi e ora ce ne sono %lld. Eliminane %lld in Preferiti > Percorsi per salvare questo."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim bewaart tot %lld routes en er zijn er nu %lld. Verwijder er %lld onder Favorieten > Routes om deze te bewaren."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O LocSim guarda até %lld rotas e agora há %lld. Apague %lld em Favoritos > Rotas para salvar esta."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim最多保存%lld条路线，现在有%lld条。请在“个人收藏 > 路线”中删除%lld条，再保存这条。"
+          }
+        }
+      }
+    },
     "LocSim keeps up to %lld routes. Delete one under Favorites > Routes to save this one." : {
       "comment" : "Save Route: the limit of saved routes is reached, e.g. 100",
       "localizations" : {

@@ -135,7 +135,17 @@ final class RouteSync: CKSyncEngineDelegate {
     private func sendAll() {
         guard let engine else { return }
         engine.state.add(pendingDatabaseChanges: [.saveZone(CKRecordZone(zoneID: Self.zoneID))])
-        engine.state.add(pendingRecordZoneChanges: RouteStore.shared.items.map { .saveRecord(Self.recordID($0.id)) })
+        let store = RouteStore.shared
+        if store.isLoaded {
+            engine.state.add(pendingRecordZoneChanges: store.items.map { .saveRecord(Self.recordID($0.id)) })
+            return
+        }
+        // Turned on right after launch: the list is not read yet and would send nothing.
+        Task {
+            await store.waitUntilLoaded()
+            guard engine === self.engine else { return }
+            engine.state.add(pendingRecordZoneChanges: store.items.map { .saveRecord(Self.recordID($0.id)) })
+        }
     }
 
     private static func recordID(_ id: UUID) -> CKRecord.ID {
@@ -217,10 +227,12 @@ final class RouteSync: CKSyncEngineDelegate {
             }
             for recordID in changes.deletedRecordIDs {
                 known.records[recordID.recordName] = nil
+                if let id = UUID(uuidString: recordID.recordName) { RouteStore.shared.deletionSent(id) }
             }
             for (recordID, error) in changes.failedRecordDeletes {
                 if error.code == .unknownItem {
                     known.records[recordID.recordName] = nil
+                    if let id = UUID(uuidString: recordID.recordName) { RouteStore.shared.deletionSent(id) }
                 } else {
                     Self.log.error("route not deleted in iCloud: \(error.localizedDescription, privacy: .public)")
                 }
@@ -305,6 +317,8 @@ final class RouteSync: CKSyncEngineDelegate {
     private func apply(_ record: CKRecord) async {
         guard record.recordType == Self.recordType, record.recordID.zoneID == Self.zoneID,
               let id = UUID(uuidString: record.recordID.recordName) else { return }
+        // Deleted here and not yet in iCloud, also after a restart: it stays deleted, the deletion goes up.
+        if engine?.state.pendingRecordZoneChanges.contains(.deleteRecord(record.recordID)) == true { return }
         guard let url = (record["file"] as? CKAsset)?.fileURL, let data = try? Data(contentsOf: url) else {
             Self.log.error("route from iCloud without a readable file")
             return
@@ -331,6 +345,9 @@ final class RouteSync: CKSyncEngineDelegate {
             // The one here is newer: it goes up instead.
             remember(record)
             engine?.state.add(pendingRecordZoneChanges: [.saveRecord(record.recordID)])
+        case .deletedHere:
+            // A save here would replace the pending deletion, and the route would stay in iCloud.
+            break
         case .failed:
             break
         }

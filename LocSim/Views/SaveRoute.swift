@@ -90,9 +90,16 @@ private struct SaveRoutePrompt: ViewModifier {
     }
 
     private var problemMessage: String {
-        problem == .full
-            ? String(localized: "LocSim keeps up to \(RouteStore.limit) routes. Delete one under Favorites > Routes to save this one.")
-            : String(localized: "LocSim could not save the route. Check that there is free storage, then try again.")
+        guard problem == .full else {
+            return String(localized: "LocSim could not save the route. Check that there is free storage, then try again.")
+        }
+        let count = RouteStore.shared.items.count
+        // Routes from other devices through iCloud are all kept, so there can be more than the limit.
+        guard count > RouteStore.limit else {
+            return String(localized: "LocSim keeps up to \(RouteStore.limit) routes. Delete one under Favorites > Routes to save this one.")
+        }
+        return String(localized: "LocSim keeps up to \(RouteStore.limit) routes, and there are \(count). Delete \(count - RouteStore.limit + 1) under Favorites > Routes to save this one.",
+                      comment: "Save Route: more routes than the limit came from iCloud, e.g. up to 100 routes, there are 140, delete 41")
     }
 
     private func save() {

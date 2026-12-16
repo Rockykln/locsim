@@ -54,7 +54,8 @@ final class RouteStore: ObservableObject {
     /// Routes that iCloud removed here because they were deleted on another device.
     @Published private(set) var removedByICloud = 0
     @Published private(set) var isLoaded = false
-    /// Deleted here while the app runs: a change from iCloud must not bring it back.
+    /// Deleted here, until iCloud has the deletion: a change from iCloud meanwhile must not bring
+    /// it back. After a restart RouteSync knows them from its pending deletions.
     private var deleted: Set<UUID> = []
 
     private let folder: URL
@@ -197,35 +198,45 @@ final class RouteStore: ObservableObject {
 
     enum Applied {
         case written
-        /// The route here is newer, or was deleted here: it goes up instead.
+        /// The route here is newer: it goes up instead.
         case keptLocal
+        /// Deleted here: the deletion goes up, nothing else.
+        case deletedHere
         case failed
+    }
+
+    /// iCloud has the deletion: should the route be restored on another device, it comes back here too.
+    func deletionSent(_ id: UUID) {
+        deleted.remove(id)
     }
 
     /// A route from iCloud, written as it came, without sending it back.
     func applyFromICloud(_ route: SavedRoute, data: Data) async -> Applied {
         await loading?.value
-        guard !deleted.contains(route.id) else { return .keptLocal }
+        guard !deleted.contains(route.id) else { return .deletedHere }
         let url = file(route.id)
         let folder = self.folder
         let incoming = route.modified
-        let result = await Self.onIO { () -> Applied in
+        let (result, movedAside) = await Self.onIO { () -> (Applied, Bool) in
             // Compared with the file as it is now, after any rename that came first.
             if FileManager.default.fileExists(atPath: url.path) {
-                guard let local = Self.read(url) else {
-                    // Not readable here: kept aside rather than written over.
-                    Self.moveAside(url, in: folder)
-                    return Self.write(data, to: url, in: folder) ? .written : .failed
+                // Not openable yet, e.g. before the first unlock: left as it is, as when the list is read.
+                guard let stored = try? Data(contentsOf: url) else { return (.failed, false) }
+                guard let local = try? JSONDecoder().decode(SavedRoute.self, from: stored) else {
+                    // Damaged: kept aside rather than written over; if that fails, left as it is.
+                    guard Self.moveAside(url, in: folder) else { return (.failed, false) }
+                    return (Self.write(data, to: url, in: folder) ? .written : .failed, true)
                 }
-                if local.modified > incoming { return .keptLocal }
+                if local.modified > incoming { return (.keptLocal, false) }
             }
-            return Self.write(data, to: url, in: folder) ? .written : .failed
+            return (Self.write(data, to: url, in: folder) ? .written : .failed, false)
         }
+        if movedAside { unreadable += 1 }
         guard result == .written else { return result }
         if deleted.contains(route.id) {
             // Deleted here while it was written.
             _ = await Self.onIO { try? FileManager.default.removeItem(at: url) }
-            return .keptLocal
+            return .deletedHere
         }
         items.removeAll { $0.id == route.id }
         let index = items.firstIndex { $0.created < route.created } ?? items.endIndex
@@ -375,15 +386,18 @@ final class RouteStore: ObservableObject {
     }
 
     /// Keeps the file under a new name that no later write can take.
-    nonisolated private static func moveAside(_ url: URL, in folder: URL) {
+    @discardableResult
+    nonisolated private static func moveAside(_ url: URL, in folder: URL) -> Bool {
         let aside = folder.appendingPathComponent("Unreadable", isDirectory: true)
         let stamp = Int(Date().timeIntervalSince1970)
         let target = aside.appendingPathComponent("\(stamp)-\(url.lastPathComponent)")
         do {
             try FileManager.default.createDirectory(at: aside, withIntermediateDirectories: true)
             try FileManager.default.moveItem(at: url, to: target)
+            return true
         } catch {
             log.error("could not move an unreadable route aside: \(error.localizedDescription, privacy: .public)")
+            return false
         }
     }
 }

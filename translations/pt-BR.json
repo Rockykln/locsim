@@ -1269,6 +1269,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "LocSim keeps up to %lld routes, and there are %lld. Delete %lld under Favorites > Routes to save this one.",
+      "comment": "Save Route: more routes than the limit came from iCloud, e.g. up to 100 routes, there are 140, delete 41",
+      "translation": "O LocSim guarda até %lld rotas e agora há %lld. Apague %lld em Favoritos > Rotas para salvar esta."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "LocSim keeps up to %lld routes. Delete one under Favorites > Routes to save this one.",
       "comment": "Save Route: the limit of saved routes is reached, e.g. 100",
       "translation": "O LocSim guarda até %lld rotas. Apague uma em Favoritos > Rotas para salvar esta."
