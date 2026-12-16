@@ -29,6 +29,7 @@ struct SettingsView: View {
     @ObservedObject private var favorites = FavoriteList.shared
 
     @State private var importing = false
+    @State private var pairOnDevice = false
     // Seven quick taps on Commit show the debug screen in test builds.
     @State private var commitTaps: [Date] = []
     // Read in onAppear: an initial value here would touch the disk every time the parent redraws.
@@ -50,17 +51,29 @@ struct SettingsView: View {
     @AppStorage(SettingsKey.surveySent) private var surveySent = false
     @AppStorage(SettingsKey.surveyClosed) private var surveyClosed = false
     @State private var showSurvey = false
+    // Which sections show is read when Settings opens or LocSim returns, not while the list is
+    // on screen: changed behind SwiftUI's back, a row count could change in the middle of an
+    // update, and the list stops the app.
+    @State private var whatsNewOnTop = WhatsNew.isOnTop
+    @State private var showsChinaSection = Self.chinaSectionDue
 
     private var hasPairing: Bool { notes.hasPairing }
+
+    /// Coordinates in China: once the map was found offset here, or another system was chosen.
+    private static var chinaSectionDue: Bool {
+        MapOffset.isActive
+            || UserDefaults.standard.string(forKey: SettingsKey.enteredCoordinates) ?? EnteredCoordinates.gps.rawValue
+                != EnteredCoordinates.gps.rawValue
+    }
 
     var body: some View {
         NavigationStack {
             Form {
                 // Easy to find in the first sessions after an update, then under About. The survey
                 // stays here until it is sent or ends.
-                if WhatsNew.isOnTop || surveyOpen {
+                if whatsNewOnTop || surveyOpen {
                     Section {
-                        if WhatsNew.isOnTop { whatsNewRow }
+                        if whatsNewOnTop { whatsNewRow }
                         if surveyOpen {
                             NavigationLink {
                                 SurveyInviteView(fromSettings: true) { showSurvey = true }
@@ -74,7 +87,7 @@ struct SettingsView: View {
                 pairingSection
                 mapSection
                 // Only where it matters: on an iPhone whose map is offset, or once chosen.
-                if MapOffset.isActive || enteredCoordinates != EnteredCoordinates.gps.rawValue {
+                if showsChinaSection {
                     chinaSection
                 }
                 favoritesSection
@@ -97,6 +110,8 @@ struct SettingsView: View {
             .onChange(of: scenePhase) { _, phase in
                 guard phase == .active else { return }
                 refreshPairing()
+                whatsNewOnTop = WhatsNew.isOnTop
+                showsChinaSection = Self.chinaSectionDue
             }
             .sheet(isPresented: $showWelcome, onDismiss: {
                 refreshPairing()
@@ -106,6 +121,9 @@ struct SettingsView: View {
             }
             .webPageSheet($webPage)
             .sheet(isPresented: $showSurvey) { SurveyView() }
+            .sheet(isPresented: $pairOnDevice, onDismiss: refreshPairing) {
+                PairOnDeviceView().environmentObject(session)
+            }
             .alert("Remove the pairing file?", isPresented: $confirmRemove) {
                 Button("Remove Pairing File", role: .destructive) {
                     PairingStore.remove()
@@ -208,6 +226,14 @@ struct SettingsView: View {
         Section {
             item("Pairing File", "key.fill", .orange,
                  value: hasPairing ? String(localized: "Imported") : String(localized: "Missing"))
+            if OnDevicePairing.isSupported {
+                Button {
+                    pairOnDevice = true
+                } label: {
+                    item("Pair on This iPhone", "iphone.radiowaves.left.and.right", .blue)
+                }
+                .foregroundStyle(.primary)
+            }
             Button {
                 importing = true
             } label: {
@@ -217,7 +243,9 @@ struct SettingsView: View {
             if hasPairing {
                 // The setup steps on top have their own row; one announcement is enough.
                 PairingCheckRow(announces: !showWelcome) {
-                    item("Check Pairing File", "checkmark.shield.fill", .green)
+                    item("Check Pairing File", "checkmark.shield.fill", .green) {
+                        PairingCheckResult()
+                    }
                 }
                 .foregroundStyle(.primary)
                 Button(role: .destructive) {
@@ -236,7 +264,9 @@ struct SettingsView: View {
         } header: {
             Text("Pairing")
         } footer: {
-            PairingFooter(notes: notes, fallback: "Created once with the setup script on a computer.")
+            PairingFooter(notes: notes, fallback: OnDevicePairing.isSupported
+                ? "Created once on this iPhone or with the setup script on a computer." as LocalizedStringKey
+                : "Created once with the setup script on a computer.")
         }
     }
 
@@ -503,7 +533,7 @@ struct SettingsView: View {
                     item("Debug Info", "ladybug.fill", .gray)
                 }
             }
-            if !WhatsNew.isOnTop {
+            if !whatsNewOnTop {
                 whatsNewRow
             }
             // iOS shows the language choice there only when more than one language is set up.
@@ -605,6 +635,14 @@ struct SettingsView: View {
     private func item(
         _ title: LocalizedStringKey, _ symbol: String, _ color: Color, value: String? = nil
     ) -> some View {
+        item(title, symbol, color, value: value) { EmptyView() }
+    }
+
+    /// `detail` stands under the title, in line with it.
+    private func item<Detail: View>(
+        _ title: LocalizedStringKey, _ symbol: String, _ color: Color, value: String? = nil,
+        @ViewBuilder detail: () -> Detail
+    ) -> some View {
         // At large text sizes the value goes below the title, which then has the full width.
         let stacked = dynamicTypeSize.isAccessibilitySize
         return VStack(alignment: .leading, spacing: 4) {
@@ -615,9 +653,12 @@ struct SettingsView: View {
                     .frame(width: 28, height: 28)
                     .background(color.gradient, in: RoundedRectangle(cornerRadius: 7, style: .continuous))
                     .accessibilityHidden(true)
-                Text(title)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .layoutPriority(1)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(title)
+                        .fixedSize(horizontal: false, vertical: true)
+                    detail()
+                }
+                .layoutPriority(1)
                 Spacer(minLength: 8)
                 if let value, !stacked { valueText(value) }
             }

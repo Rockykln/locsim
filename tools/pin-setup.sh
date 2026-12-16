@@ -68,8 +68,11 @@ old=""
 changed=0
 for page in $pages; do
   links="$(grep -oE "$raw_re" "$page" || true)"
-  n="$(printf '%s' "$links" | grep -c . || true)"
-  [ "$n" -eq 2 ] || die "$page: expected 2 script links, found $n"
+  # Mac and Linux each have the download line of make-pairing.sh, Windows that of the .ps1.
+  nlinks="$(printf '%s' "$links" | grep -c . || true)"
+  n_sh="$(printf '%s\n' "$links" | grep -c 'make-pairing\.sh$' || true)"
+  n_ps1="$(printf '%s\n' "$links" | grep -c 'make-pairing\.ps1$' || true)"
+  [ "$n_sh" -ge 1 ] && [ "$n_ps1" -ge 1 ] || die "$page: expected links to both scripts, found $n_sh .sh and $n_ps1 .ps1"
   for pin in $(printf '%s\n' "$links" | sed -E 's#^raw\.githubusercontent\.com/Rockykln/locsim/([^/]+)/.*#\1#'); do
     [ -z "$old" ] && old="$pin"
     [ "$pin" = "$old" ] || die "pages disagree on the current pin ($old vs $pin in $page)"
@@ -77,8 +80,9 @@ for page in $pages; do
   n="$(grep -oE "$tree_re" "$page" | grep -c . || true)"
   [ "$n" -eq 1 ] || die "$page: expected 1 'read the scripts' link, found $n"
 
-  n="$(grep -oE 'data-sha="make-pairing\.(sh|ps1)">[0-9A-Fa-f]{64}<' "$page" | grep -c . || true)"
-  [ "$n" -eq 2 ] || die "$page: expected 2 script checksums, found $n"
+  n_sh="$(grep -oE 'data-sha="make-pairing\.sh">[0-9A-Fa-f]{64}<' "$page" | grep -c . || true)"
+  n_ps1="$(grep -oE 'data-sha="make-pairing\.ps1">[0-9A-Fa-f]{64}<' "$page" | grep -c . || true)"
+  [ "$n_sh" -ge 1 ] && [ "$n_ps1" -ge 1 ] || die "$page: expected checksums of both scripts, found $n_sh .sh and $n_ps1 .ps1"
 
   tmp="$(mktemp "$page.XXXXXX")"
   tmps="$tmps $tmp"
@@ -88,11 +92,11 @@ for page in $pages; do
   sed -E \
     -e "s#(raw\.githubusercontent\.com/Rockykln/locsim/)[^/\"<[:space:]]+(/tools/make-pairing\.)#\1$commit\2#g" \
     -e "s#(github\.com/Rockykln/locsim/tree/)(main|[0-9a-f]{40})(/tools\")#\1$commit\3#g" \
-    -e "s#(data-sha=\"make-pairing\.sh\">)[0-9A-Fa-f]{64}#\1$sha_sh#" \
-    -e "s#(data-sha=\"make-pairing\.ps1\">)[0-9A-Fa-f]{64}#\1$sha_ps1#" \
+    -e "s#(data-sha=\"make-pairing\.sh\">)[0-9A-Fa-f]{64}#\1$sha_sh#g" \
+    -e "s#(data-sha=\"make-pairing\.ps1\">)[0-9A-Fa-f]{64}#\1$sha_ps1#g" \
     "$page" > "$tmp"
   n="$(grep -oE "Rockykln/locsim/(tree/)?$commit/tools(/make-pairing\.|\")" "$tmp" | grep -c . || true)"
-  [ "$n" -eq 3 ] || die "$page: rewrite check failed"
+  [ "$n" -eq $((nlinks + 1)) ] || die "$page: rewrite check failed"
   cmp -s "$page" "$tmp" || changed=1
 done
 

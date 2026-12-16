@@ -3,17 +3,19 @@ import SwiftUI
 /// When the page of new features shows by itself.
 enum WhatsNew {
     /// Raise when the page gets new features: everyone sees it once more.
-    static let version = 3
+    static let version = 5
 
     // Builds run from Xcode show it on every launch, to try it out.
     private(set) static var shownThisLaunch = false
 
-    static var isDue: Bool {
+    @MainActor static var isDue: Bool {
         guard !Demo.isOn, !shownThisLaunch else { return false }
         #if DEBUG
         return true
         #else
+        // Nothing new for this iPhone's iOS: the page would only repeat the rows every page shows.
         return UserDefaults.standard.integer(forKey: SettingsKey.whatsNewSeen) < version
+            && WhatsNewView.hasNews(since: since)
         #endif
     }
 
@@ -122,7 +124,7 @@ struct WhatsNewView: View {
                     .accessibilityAddTraits(.isHeader)
             }
             Section {
-                ForEach(Self.items.indices.filter { Self.items[$0].version > WhatsNew.since }, id: \.self) { index in
+                ForEach(Self.items.indices.filter { Self.shows(Self.items[$0], since: WhatsNew.since) }, id: \.self) { index in
                     row(Self.items[index])
                 }
             }
@@ -137,13 +139,30 @@ struct WhatsNewView: View {
         let color: Color
         let text: LocalizedStringKey
         var link: (title: LocalizedStringKey, url: URL)? = nil
+        /// Shown on every page, also to people who saw it before.
+        var always = false
+        /// Hidden on earlier versions of iOS, which do not have the feature.
+        var minimumOS = 0
+    }
+
+    private static func shows(_ item: Item, since: Int) -> Bool {
+        let os = OperatingSystemVersion(majorVersion: item.minimumOS, minorVersion: 0, patchVersion: 0)
+        guard ProcessInfo.processInfo.isOperatingSystemAtLeast(os) else { return false }
+        return item.always || item.version > since
+    }
+
+    /// Something new for this iPhone, besides the rows every page shows.
+    static func hasNews(since: Int) -> Bool {
+        items.contains { !$0.always && shows($0, since: since) }
     }
 
     private static let items = [
+        Item(version: 5, title: "Control Center Switch", symbol: "switch.2", color: .orange,
+             text: "From iOS 26, the Simulated Location switch in Control Center sets the last location again or restores the real one. To add it, tap + in Control Center, then Add a Control, and search for LocSim.", minimumOS: 26),
+        Item(version: 4, title: "Pair on This iPhone", symbol: "iphone.radiowaves.left.and.right", color: .blue,
+             text: "From iOS 27, LocSim can create the pairing file on this iPhone: Pair on This iPhone under Settings > Pairing. You confirm in the Settings app with your passcode and a code from LocSim. On earlier versions of iOS, the setup still needs a computer once.", minimumOS: 27),
         Item(version: 3, title: "Disk Image from a Mac", symbol: "externaldrive.fill.badge.plus", color: .gray,
              text: "Instead of the download, LocSim can use the Developer Disk Image from a Mac with Xcode: choose it in Settings with Import Disk Image…, which shows while no disk image is downloaded."),
-        Item(version: 3, title: "StosVPN and LocalDevVPN", symbol: "network", color: .teal,
-             text: "If StosVPN or LocalDevVPN is connected, LocSim uses it and leaves it on, instead of turning it off for its own VPN."),
         Item(version: 3, title: "Simplified Chinese", symbol: "character.book.closed.fill", color: .orange,
              text: "LocSim is now also in Simplified Chinese. It uses your iPhone's language, or the one set for LocSim in the Settings app."),
         Item(version: 2, title: "GPX Files", symbol: "square.and.arrow.down", color: .indigo,
@@ -158,19 +177,14 @@ struct WhatsNewView: View {
              text: "LocSim tells you when the simulated location ended in the background, and when a route may move again after its break."),
         Item(version: 3, title: "Translators Wanted", symbol: "character.bubble.fill", color: .purple,
              text: "Help translate LocSim into your language. All you need is your native language and English, no technical knowledge.",
-             link: (title: "Help Translate", url: AppLinks.translationDiscussion)),
-        // Shown to everyone once more with build 14.
+             link: (title: "Help Translate", url: AppLinks.translationDiscussion), always: true),
         Item(version: 3, title: "Questions & Ideas", symbol: "bubble.left.and.bubble.right.fill", color: .green,
-             text: "Ask a question or share an idea in GitHub Discussions, in any language, from Settings."),
+             text: "Ask a question or share an idea in GitHub Discussions, in any language, from Settings.", always: true),
     ]
 
     private func row(_ item: Item) -> some View {
         HStack(alignment: .top, spacing: 14) {
-            Image(systemName: item.symbol)
-                .font(.system(size: 15, weight: .semibold))
-                .foregroundStyle(.white)
-                .frame(width: 32, height: 32)
-                .background(item.color.gradient, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+            RowTile(symbol: item.symbol, color: item.color)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 6) {
                 VStack(alignment: .leading, spacing: 3) {
@@ -180,7 +194,7 @@ struct WhatsNewView: View {
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                     #if DEBUG
-                    if item.version < WhatsNew.version {
+                    if item.version < WhatsNew.version, !item.always {
                         // Only in builds from Xcode, which show every row.
                         Text(verbatim: "From page \(item.version): shown only to people who did not see it")
                             .font(.caption)

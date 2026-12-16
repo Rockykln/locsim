@@ -23,7 +23,7 @@ BUNDLE=com.rockykln.locsim
 ROOT=$(CDPATH= cd -- "$(dirname "$0")/.." >/dev/null && pwd)
 OUT="$ROOT/design/screenshots"
 BUILD="$ROOT/build/screenshots"
-LANGS=${*:-"en de fr es it pt-BR nl"}
+LANGS=${*:-"en de fr es it pt-BR nl zh-Hans"}
 SCREENS=${SCREENS:-"map search recents live favorites route routelive"}
 # screen:file:seconds to wait for map tiles and search results
 SHOTS="map:1-map:8 search:2-search:8 recents:3-recents:6 favorites:5-favorites:8 route:6-route:5"
@@ -34,7 +34,7 @@ wants() { case " $SCREENS " in *" $1 "*) return 0 ;; esac; return 1; }
 say() { printf '\n%s\n' "$*"; }
 
 for lang in $LANGS; do
-    case $lang in en|de|fr|es|it|pt-BR|nl) ;; *) echo "Unknown language: $lang (en de fr es it pt-BR nl)" >&2; exit 1 ;; esac
+    case $lang in en|de|fr|es|it|pt-BR|nl|zh-Hans) ;; *) echo "Unknown language: $lang (en de fr es it pt-BR nl zh-Hans)" >&2; exit 1 ;; esac
 done
 for screen in $SCREENS; do
     case $screen in map|search|recents|live|favorites|route|routelive) ;; *) echo "Unknown screen: $screen (map search recents live favorites route routelive)" >&2; exit 1 ;; esac
@@ -128,6 +128,7 @@ locale_for() {
         it) echo it_IT ;;
         pt-BR) echo pt_BR ;;
         nl) echo nl_NL ;;
+        zh-Hans) echo zh_CN ;;
         *) echo en_US ;;
     esac
 }

@@ -46,7 +46,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@\n\n错误 %@"
+            "value" : "%@\n\n错误%@"
           }
         }
       }
@@ -140,7 +140,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "东经 %@ 度"
+            "value" : "东经%@度"
           }
         }
       }
@@ -187,7 +187,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "北纬 %@ 度"
+            "value" : "北纬%@度"
           }
         }
       }
@@ -234,7 +234,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "南纬 %@ 度"
+            "value" : "南纬%@度"
           }
         }
       }
@@ -281,7 +281,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "西经 %@ 度"
+            "value" : "西经%@度"
           }
         }
       }
@@ -328,7 +328,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ 为空或大小异常。"
+            "value" : "“%@”为空或大小异常。"
           }
         }
       }
@@ -375,7 +375,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "缺少 %@。请选择 Restore 文件夹，或同时选择该磁盘映像的所有文件。"
+            "value" : "缺少“%@”。请选择“Restore”文件夹，或同时选择该磁盘映像的所有文件。"
           }
         }
       }
@@ -422,7 +422,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "剩余 %1$@ · %2$@"
+            "value" : "剩余%1$@ · %2$@"
           }
         }
       }
@@ -469,7 +469,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ / %2$@ · 剩余 %3$@"
+            "value" : "%1$@ / %2$@ · 剩余%3$@"
           }
         }
       }
@@ -516,7 +516,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ / %2$@ · 剩余 %3$@ · %4$@ 到达"
+            "value" : "%1$@ / %2$@ · 剩余%3$@ · %4$@到达"
           }
         }
       }
@@ -657,7 +657,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld 星（满分 5 星）"
+            "value" : "%lld星（满分5星）"
           }
         }
       }
@@ -704,7 +704,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "移动一小时后需要休息：静止 15 分钟，或恢复真实位置 5 分钟。%@ 后可再次移动。"
+            "value" : "移动一小时后需要休息：静止15分钟，或恢复真实位置5分钟。%@后可再次移动。"
           }
         }
       }
@@ -797,7 +797,53 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "只需用电脑和 USB 线进行一次性配置，之后 LocSim 无需电脑即可使用。"
+            "value" : "只需用电脑和USB线进行一次性配置，之后LocSim无需电脑即可使用。"
+          }
+        }
+      }
+    },
+    "A one-time setup, on this iPhone or with a computer and a USB cable." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einmalige Einrichtung, auf diesem iPhone oder mit einem Computer und einem USB-Kabel."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una configuración única, en este iPhone o con un ordenador y un cable USB."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une configuration unique, sur cet iPhone ou avec un ordinateur et un câble USB."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una configurazione da fare una volta sola, su questo iPhone o con un computer e un cavo USB."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Een eenmalige configuratie, op deze iPhone of met een computer en een USB-kabel."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uma configuração única, neste iPhone ou com um computador e um cabo USB."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只需配置一次，可在这台iPhone上完成，也可使用电脑和USB线完成。"
           }
         }
       }
@@ -844,7 +890,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“文件”App 的 LocSim 文件夹中仍有一个配对文件：%@。它包含此设备的密钥，并会包含在设备备份中。如果不再需要，请在那里将其删除。"
+            "value" : "“文件”App的LocSim文件夹中仍有一个配对文件：%@。它包含此设备的密钥，并会包含在设备备份中。如果不再需要，请在那里将其删除。"
           }
         }
       }
@@ -938,7 +984,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "用户在 LocSim 中收藏的地点"
+            "value" : "用户在LocSim中收藏的地点"
           }
         }
       }
@@ -985,7 +1031,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "测试的 App 处于前台时，路线需要此项才能继续。"
+            "value" : "测试的App处于前台时，路线需要此项才能继续。"
           }
         }
       }
@@ -1032,7 +1078,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "路线比固定位置更耗电：LocSim 会不断发送新的位置点，地图也会随之移动。"
+            "value" : "路线比固定位置更耗电：LocSim会不断发送新的位置点，地图也会随之移动。"
           }
         }
       }
@@ -1264,7 +1310,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "约 16 MB。LocSim 会在下载前再次询问。"
+            "value" : "约16 MB。LocSim会在下载前再次询问。"
           }
         }
       }
@@ -1310,7 +1356,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "开源许可"
+            "value" : "版权声明"
           }
         }
       }
@@ -1450,7 +1496,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "将 %lld 个地点添加到个人收藏"
+            "value" : "将%lld个地点添加到个人收藏"
           }
         }
       }
@@ -1497,7 +1543,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "将 1 个地点添加到个人收藏"
+            "value" : "将1个地点添加到个人收藏"
           }
         }
       }
@@ -1591,7 +1637,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "已将 %lld 个地点添加到个人收藏。"
+            "value" : "已将%lld个地点添加到个人收藏。"
           }
         }
       }
@@ -1638,7 +1684,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "已将 1 个地点添加到个人收藏。"
+            "value" : "已将1个地点添加到个人收藏。"
           }
         }
       }
@@ -1685,7 +1731,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "根据识别出的道路调整速度，可能会有偏差。"
+            "value" : "根据识别出的道路调整速度，但识别可能有误。"
           }
         }
       }
@@ -1731,7 +1777,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "允许通过无线局域网连接"
+            "value" : "允许通过Wi-Fi连接"
           }
         }
       }
@@ -1777,7 +1823,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "请前往“设置”>“隐私与安全性”>“本地网络”，允许 LocSim 访问本地网络，然后重试。"
+            "value" : "请前往“设置”>“隐私与安全”>“本地网络”，允许LocSim访问本地网络，然后重试。"
           }
         }
       }
@@ -1870,7 +1916,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "请在“设置”中允许 LocSim 访问位置，以便显示你的位置。"
+            "value" : "请在“设置”中允许LocSim访问位置，以便显示你的位置。"
           }
         }
       }
@@ -2056,7 +2102,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "已选择其他 VPN"
+            "value" : "已选择其他VPN"
           }
         }
       }
@@ -2197,7 +2243,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "路线由 Apple 地图查找，Apple 地图会因此收到起点和终点。"
+            "value" : "路线由Apple地图查找，Apple地图会因此收到起点和终点。"
           }
         }
       }
@@ -2244,7 +2290,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在中国，Apple 地图只能查找中国大陆境内的路线。请尝试“直线”。"
+            "value" : "在中国，Apple地图只能查找中国大陆境内的路线。请尝试“直线”。"
           }
         }
       }
@@ -2385,7 +2431,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "按记录速度，%lld 倍速 · %@"
+            "value" : "按记录速度，%lld倍速 · %@"
           }
         }
       }
@@ -2432,7 +2478,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "按记录速度，2 倍速"
+            "value" : "按记录速度，2倍速"
           }
         }
       }
@@ -2479,7 +2525,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "按记录速度，4 倍速"
+            "value" : "按记录速度，4倍速"
           }
         }
       }
@@ -2573,7 +2619,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "你可以从“设置”前往 GitHub Discussions 提问或分享想法，任何语言均可。"
+            "value" : "你可以在LocSim设置中前往GitHub Discussions提问或分享想法，任何语言均可。"
           }
         }
       }
@@ -2766,49 +2812,48 @@
         }
       }
     },
-    "Before LocSim comes to the App Store, we would like to know how it works for you: seven short questions, about two minutes. Every question is optional." : {
-      "comment" : "Survey invitation: introduction",
+    "Before LocSim comes to the App Store, we would like to know how it works for you." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bevor LocSim in den App Store kommt, möchten wir wissen, wie es bei dir funktioniert: sieben kurze Fragen, etwa zwei Minuten. Jede Frage ist freiwillig."
+            "value" : "Bevor LocSim in den App Store kommt, möchten wir wissen, wie es bei dir funktioniert."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Antes de que LocSim llegue al App Store, nos gustaría saber qué tal te funciona: siete preguntas breves, unos dos minutos. Todas las preguntas son opcionales."
+            "value" : "Antes de que LocSim llegue al App Store, nos gustaría saber qué tal te funciona."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Avant l’arrivée de LocSim sur l’App Store, nous aimerions savoir comment il fonctionne pour vous : sept questions courtes, environ deux minutes. Chaque question est facultative."
+            "value" : "Avant l’arrivée de LocSim sur l’App Store, nous aimerions savoir comment il fonctionne pour vous."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Prima che LocSim arrivi sull’App Store, vorremmo sapere come funziona per te: sette domande brevi, circa due minuti. Ogni domanda è facoltativa."
+            "value" : "Prima che LocSim arrivi sull’App Store, vorremmo sapere come funziona per te."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Voordat LocSim in de App Store komt, willen we graag weten hoe het voor jou werkt: zeven korte vragen, ongeveer twee minuten. Elke vraag is optioneel."
+            "value" : "Voordat LocSim in de App Store komt, willen we graag weten hoe het voor jou werkt."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Antes de o LocSim chegar à App Store, queremos saber como ele funciona para você: sete perguntas curtas, cerca de dois minutos. Todas as perguntas são opcionais."
+            "value" : "Antes de o LocSim chegar à App Store, queremos saber como ele funciona para você."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在 LocSim 上架 App Store 之前，我们想了解它对你来说效果如何：七个简短问题，大约两分钟。每个问题都可以不答。"
+            "value" : "在LocSim上架App Store之前，我们想了解它对你来说效果如何。"
           }
         }
       }
@@ -3043,7 +3088,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "休息结束。路线可以再次移动。"
+            "value" : "休息结束。可以继续沿路线移动。"
           }
         }
       }
@@ -3090,7 +3135,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "BuildManifest.plist 不是开发者磁盘映像的清单文件。"
+            "value" : "“BuildManifest.plist”不是开发者磁盘映像的清单文件。"
           }
         }
       }
@@ -4083,7 +4128,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "位置未能清除完成。设备可能仍在模拟 %@。"
+            "value" : "位置未能清除完成。设备可能仍在模拟%@。"
           }
         }
       }
@@ -4182,6 +4227,52 @@
         }
       }
     },
+    "Code: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Code: %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Código: %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Code : %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Codice: %@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Code: %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Código: %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "配对码：%@"
+          }
+        }
+      }
+    },
     "Commit" : {
       "comment" : "Git commit of the build",
       "localizations" : {
@@ -4225,6 +4316,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "提交"
+          }
+        }
+      }
+    },
+    "Connected. The code follows." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbunden. Der Code kommt gleich."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conectado. El código aparecerá enseguida."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connecté. Le code va s’afficher."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connesso. Il codice arriva tra poco."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbonden. De code volgt."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conectado. O código aparece em seguida."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已连接，配对码即将显示。"
           }
         }
       }
@@ -4610,6 +4747,53 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "继续"
+          }
+        }
+      }
+    },
+    "Control Center Switch" : {
+      "comment" : "What's New: the Control Center switch (iOS 26)",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schalter im Kontrollzentrum"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Interruptor en el Centro de control"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commande du Centre de contrôle"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Interruttore nel Centro di Controllo"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schakelaar in het bedieningspaneel"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Botão na Central de Controle"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "控制中心开关"
           }
         }
       }
@@ -5269,6 +5453,52 @@
         }
       }
     },
+    "Created once on this iPhone or with the setup script on a computer." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wird einmal auf diesem iPhone oder mit dem Setup-Skript am Computer erstellt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se crea una vez en este iPhone o con el script de configuración en un ordenador."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Créé une fois sur cet iPhone ou avec le script de configuration sur un ordinateur."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si crea una volta su questo iPhone o con lo script di configurazione su un computer."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wordt eenmalig op deze iPhone of met het configuratiescript op een computer aangemaakt."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Criado uma vez neste iPhone ou com o script de configuração em um computador."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只需在这台iPhone上或在电脑上用配置脚本创建一次。"
+          }
+        }
+      }
+    },
     "Created once with the setup script on a computer." : {
       "localizations" : {
         "de" : {
@@ -5682,7 +5912,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "删除 DDI 文件"
+            "value" : "删除DDI文件"
           }
         }
       }
@@ -5728,7 +5958,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "要删除 DDI 文件吗？"
+            "value" : "要删除DDI文件吗？"
           }
         }
       }
@@ -5775,7 +6005,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "90 天内删除"
+            "value" : "90天内删除"
           }
         }
       }
@@ -6105,6 +6335,53 @@
         }
       }
     },
+    "Developer Mode off" : {
+      "comment" : "Title of error LS-304",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entwicklermodus aus"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modo de desarrollador desactivado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mode développeur désactivé"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modalità sviluppatore disattivata"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ontwikkelaarsmodus uit"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modo de Desenvolvedor desativado"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "开发者模式已关闭"
+          }
+        }
+      }
+    },
     "Device not reachable" : {
       "localizations" : {
         "de" : {
@@ -6193,7 +6470,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "来自 Mac 的磁盘映像"
+            "value" : "来自Mac的磁盘映像"
           }
         }
       }
@@ -6426,7 +6703,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "下载 DDI 文件"
+            "value" : "下载DDI文件"
           }
         }
       }
@@ -6612,7 +6889,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在地图中心放置标记"
+            "value" : "在地图中心放置大头针"
           }
         }
       }
@@ -6659,7 +6936,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "标记的位置"
+            "value" : "已放置的大头针"
           }
         }
       }
@@ -6753,7 +7030,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "每条回答最迟 90 天后删除，LocSim 上架 App Store 时全部删除。你的 IP 地址不会与回答一起存储。"
+            "value" : "每条回答最迟90天后删除，LocSim上架App Store时全部删除。你的IP地址不会与回答一起存储。"
           }
         }
       }
@@ -6846,7 +7123,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "开启开发者模式"
+            "value" : "启用开发者模式"
           }
         }
       }
@@ -6990,6 +7267,52 @@
         }
       }
     },
+    "Enter %@ in Settings." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gib %@ in den Einstellungen ein."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introduce %@ en Ajustes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saisissez %@ dans Réglages."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inserisci %@ in Impostazioni."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voer %@ in bij Instellingen."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digite %@ em Ajustes."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请在“设置”中输入%@。"
+          }
+        }
+      }
+    },
     "Enter a speed from %lld to %@." : {
       "comment" : "Route speed: allowed range, e.g. from 1 to 200 km/h",
       "localizations" : {
@@ -7032,7 +7355,99 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "请输入 %lld 到 %@ 之间的速度。"
+            "value" : "请输入%lld到%@之间的速度。"
+          }
+        }
+      }
+    },
+    "Enter the codes" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Codes eingeben"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introducir los códigos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saisir les codes"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inserisci i codici"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voer de codes in"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digitar os códigos"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "输入密码和配对码"
+          }
+        }
+      }
+    },
+    "Enter this code in Settings." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gib diesen Code in den Einstellungen ein."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introduce este código en Ajustes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saisissez ce code dans Réglages."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inserisci questo codice in Impostazioni."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voer deze code in bij Instellingen."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digite este código em Ajustes."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请在“设置”中输入此配对码。"
           }
         }
       }
@@ -7078,7 +7493,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "无需任何配置，即可体验地图、搜索和个人收藏。此 iPhone 的位置不会改变。"
+            "value" : "无需任何配置，即可体验地图、搜索和个人收藏。此iPhone的位置不会改变。"
           }
         }
       }
@@ -7505,6 +7920,52 @@
         }
       }
     },
+    "First your passcode, then the 6-digit code from LocSim. It appears as a notification and on this screen." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zuerst deinen Gerätecode, dann den 6-stelligen Code von LocSim. Er erscheint als Mitteilung und auf diesem Bildschirm."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Primero tu código y después el código de 6 dígitos de LocSim. Aparece en una notificación y en esta pantalla."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "D’abord votre code d’accès, puis le code à 6 chiffres de LocSim. Il apparaît dans une notification et sur cet écran."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prima il tuo codice, poi il codice a 6 cifre di LocSim. Compare in una notifica e in questa schermata."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eerst je toegangscode, dan de 6-cijferige code van LocSim. Die verschijnt als melding en op dit scherm."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Primeiro seu código, depois o código de 6 dígitos do LocSim. Ele aparece em uma notificação e nesta tela."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "先输入设备密码，再输入LocSim的6位数配对码。配对码会以通知形式出现，也会显示在此页面上。"
+          }
+        }
+      }
+    },
     "Follow Route" : {
       "comment" : "Map button during a route: the map follows the moving point",
       "localizations" : {
@@ -7593,7 +8054,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "例如 48.8566, 2.3522"
+            "value" : "例如：48.8566, 2.3522"
           }
         }
       }
@@ -7639,7 +8100,100 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "请释放此 iPhone 上的存储空间，然后重试。"
+            "value" : "请释放此iPhone上的存储空间，然后重试。"
+          }
+        }
+      }
+    },
+    "From iOS 26, the Simulated Location switch in Control Center sets the last location again or restores the real one. To add it, tap + in Control Center, then Add a Control, and search for LocSim." : {
+      "comment" : "What's New: the Control Center switch (iOS 26)",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ab iOS 26 setzt der Schalter „Simulierter Standort“ im Kontrollzentrum den letzten Standort erneut oder stellt den echten wieder her. Zum Hinzufügen im Kontrollzentrum auf + tippen, dann auf „Steuerelement hinzufügen“, und nach LocSim suchen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desde iOS 26, el interruptor “Ubicación simulada” del Centro de control vuelve a establecer la última ubicación o restablece la real. Para añadirlo, toca + en el Centro de control, luego “Añadir un control”, y busca LocSim."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Depuis iOS 26, la commande « Position simulée » du Centre de contrôle simule à nouveau la dernière position ou rétablit la position réelle. Pour l’ajouter, touchez + dans le Centre de contrôle, puis « Ajouter une commande », et recherchez LocSim."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Da iOS 26, l’interruttore “Posizione simulata” nel Centro di Controllo imposta di nuovo l’ultima posizione o ripristina quella reale. Per aggiungerlo, tocca + nel Centro di Controllo, poi “Aggiungi un controllo”, e cerca LocSim."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vanaf iOS 26 stelt de schakelaar ‘Gesimuleerde locatie’ in het bedieningspaneel de laatste locatie opnieuw in of herstelt de echte. Tik om hem toe te voegen op + in het bedieningspaneel, dan op ‘Voeg een regelaar toe’, en zoek naar LocSim."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A partir do iOS 26, o botão “Localização Simulada” na Central de Controle define a última localização novamente ou restaura a real. Para adicioná-lo, toque em + na Central de Controle, depois em “Adicionar um Controle”, e busque LocSim."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "从iOS 26起，控制中心里的“模拟位置”开关可再次设定上一个位置，或恢复真实位置。要添加它，请在控制中心轻点“+”，然后轻点“添加控制”，再搜索LocSim。"
+          }
+        }
+      }
+    },
+    "From iOS 27, LocSim can create the pairing file on this iPhone: Pair on This iPhone under Settings > Pairing. You confirm in the Settings app with your passcode and a code from LocSim. On earlier versions of iOS, the setup still needs a computer once." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ab iOS 27 kann LocSim die Pairing-Datei auf diesem iPhone erstellen: „Auf diesem iPhone koppeln“ unter Einstellungen > Pairing. Du bestätigst in der Einstellungen-App mit deinem Gerätecode und einem Code von LocSim. Bei älteren iOS-Versionen braucht die Einrichtung weiterhin einmal einen Computer."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desde iOS 27, LocSim puede crear el archivo de emparejamiento en este iPhone: “Emparejar en este iPhone” en Ajustes > Emparejamiento. Confirmas en la app Ajustes con tu código y un código de LocSim. En versiones anteriores de iOS, la configuración sigue necesitando un ordenador una vez."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Depuis iOS 27, LocSim peut créer le fichier de jumelage sur cet iPhone : « Jumeler sur cet iPhone » sous Réglages > Jumelage. Vous confirmez dans l’app Réglages avec votre code d’accès et un code fourni par LocSim. Avec les versions antérieures d’iOS, la configuration nécessite toujours une fois un ordinateur."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Da iOS 27, LocSim può creare il file di abbinamento su questo iPhone: “Abbina su questo iPhone” in Impostazioni > Abbinamento. Confermi nell’app Impostazioni con il tuo codice e un codice di LocSim. Con le versioni precedenti di iOS, la configurazione richiede ancora una volta un computer."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vanaf iOS 27 kan LocSim het koppelingsbestand op deze iPhone maken: ‘Koppel op deze iPhone’ onder Instellingen > Koppeling. Je bevestigt in de Instellingen-app met je toegangscode en een code van LocSim. Met eerdere iOS-versies is voor de configuratie nog steeds één keer een computer nodig."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A partir do iOS 27, o LocSim pode criar o arquivo de emparelhamento neste iPhone: “Emparelhar Neste iPhone” em Ajustes > Emparelhamento. Você confirma no app Ajustes com seu código e um código do LocSim. Em versões anteriores do iOS, a configuração ainda precisa de um computador uma vez."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "从iOS 27起，LocSim可以在这台iPhone上创建配对文件：在“设置”>“配对”中轻点“在此iPhone上配对”。你将在“设置”App中用设备密码和LocSim提供的配对码进行确认。在更早的iOS版本上，配置仍需要使用一次电脑。"
           }
         }
       }
@@ -7967,7 +8521,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "GPX 文件"
+            "value" : "GPX文件"
           }
         }
       }
@@ -8014,7 +8568,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "GPX 文件"
+            "value" : "GPX文件"
           }
         }
       }
@@ -8107,7 +8661,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "很难，但完成了"
+            "value" : "很难，但最终完成了"
           }
         }
       }
@@ -8201,7 +8755,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "帮助完善 LocSim"
+            "value" : "帮助完善LocSim"
           }
         }
       }
@@ -8295,7 +8849,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "帮助将 LocSim 翻译成你的语言。只需懂母语和英语，无需技术知识。"
+            "value" : "帮助将LocSim翻译成你的语言。只需懂母语和英语，无需技术知识。"
           }
         }
       }
@@ -8669,7 +9223,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iCloud 同步"
+            "value" : "iCloud同步"
           }
         }
       }
@@ -8715,54 +9269,53 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "如果“设置”中的 LocSim 没有“语言”选项，请先在“通用”>“语言与地区”中添加另一种语言。"
+            "value" : "如果“设置”中的LocSim没有“语言”选项，请先在“通用”>“语言与地区”中添加另一种语言。"
           }
         }
       }
     },
-    "If StosVPN or LocalDevVPN is connected, LocSim uses it and leaves it on, instead of turning it off for its own VPN." : {
-      "comment" : "What's New: another app's loopback VPN is used instead of LocSim's own",
+    "If the pairing file stops working, for example after an iOS update, pair again." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ist StosVPN oder LocalDevVPN verbunden, nutzt LocSim es und lässt es an, statt es für das eigene VPN auszuschalten."
+            "value" : "Funktioniert die Pairing-Datei nicht mehr, etwa nach einem iOS-Update, kopple erneut."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Si StosVPN o LocalDevVPN está conectada, LocSim la usa y la deja activada, en lugar de desactivarla para su propia VPN."
+            "value" : "Si el archivo de emparejamiento deja de funcionar, por ejemplo después de actualizar iOS, vuelve a emparejar."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Si StosVPN ou LocalDevVPN est connecté, LocSim l’utilise et le laisse activé, au lieu de le couper pour son propre VPN."
+            "value" : "Si le fichier de jumelage ne fonctionne plus, par exemple après une mise à jour d’iOS, refaites le jumelage."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se StosVPN o LocalDevVPN è connessa, LocSim la usa e la lascia attiva, invece di disattivarla per la propria VPN."
+            "value" : "Se il file di abbinamento smette di funzionare, ad esempio dopo un aggiornamento di iOS, ripeti l’abbinamento."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Als StosVPN of LocalDevVPN verbonden is, gebruikt LocSim die VPN en laat hem aan, in plaats van hem uit te zetten voor zijn eigen VPN."
+            "value" : "Werkt het koppelingsbestand niet meer, bijvoorbeeld na een iOS-update, koppel dan opnieuw."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se o StosVPN ou o LocalDevVPN estiver conectado, o LocSim usa essa VPN e a deixa ativada, em vez de desligá-la para a própria VPN."
+            "value" : "Se o arquivo de emparelhamento parar de funcionar, por exemplo depois de atualizar o iOS, emparelhe novamente."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "如果已连接 StosVPN 或 LocalDevVPN，LocSim 会直接使用它并保持开启，而不再为自己的 VPN 将其关闭。"
+            "value" : "如果配对文件失效（例如更新iOS后），请重新配对。"
           }
         }
       }
@@ -8856,7 +9409,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "导入 GPX 文件"
+            "value" : "导入GPX文件"
           }
         }
       }
@@ -9042,7 +9595,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "导入于 %@"
+            "value" : "导入于%@"
           }
         }
       }
@@ -9228,7 +9781,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "导入的磁盘映像安装失败。安装需要互联网连接；如果仍然失败，请在 LocSim 设置中将其移除，以改用下载的磁盘映像。"
+            "value" : "导入的磁盘映像安装失败。安装需要互联网连接；如果仍然失败，请在LocSim设置中将其移除，以改用下载的磁盘映像。"
           }
         }
       }
@@ -9275,7 +9828,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "除了下载，LocSim 也可以使用装有 Xcode 的 Mac 上的开发者磁盘映像：在“设置”中通过“导入磁盘映像…”选择即可（未下载磁盘映像时才会显示）。"
+            "value" : "除了下载，LocSim也可以使用装有Xcode的Mac上的开发者磁盘映像：在LocSim设置中通过“导入磁盘映像…”选择即可（未下载磁盘映像时才会显示）。"
           }
         }
       }
@@ -9321,7 +9874,53 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS 未提供该磁盘映像。LocSim 可以从 GitHub 下载，约 16 MB。"
+            "value" : "iOS未提供该磁盘映像。LocSim可以从GitHub下载它（约16 MB）。"
+          }
+        }
+      }
+    },
+    "iOS stopped LocSim in the background. Start again and enter the code soon after." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS hat LocSim im Hintergrund beendet. Starte erneut und gib den Code bald danach ein."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS detuvo LocSim en segundo plano. Vuelve a empezar e introduce el código poco después."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS a arrêté LocSim en arrière-plan. Recommencez et saisissez le code peu après."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS ha interrotto LocSim in background. Ricomincia e inserisci il codice subito dopo."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS heeft LocSim op de achtergrond gestopt. Begin opnieuw en voer de code kort daarna in."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O iOS encerrou o LocSim em segundo plano. Comece de novo e digite o código logo em seguida."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS已在后台停止LocSim。请重新开始，并尽快输入配对码。"
           }
         }
       }
@@ -9368,7 +9967,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iPad 布局"
+            "value" : "iPad布局"
           }
         }
       }
@@ -9507,7 +10106,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "请连接无线局域网。如果仍然失败，请在“访达”中启用“连接无线局域网时显示此 iPhone”，在 Windows 上则在“Apple 设备”App 中启用。另外，请前往“设置”>“隐私与安全性”>“本地网络”，允许 LocSim 访问本地网络。"
+            "value" : "请连接无线局域网。如果仍然失败，请在“访达”中勾选“接入Wi-Fi时显示此iPhone”，在Windows上则在“Apple设备”App中勾选。另外，请前往“设置”>“隐私与安全”>“本地网络”，允许LocSim访问本地网络。"
           }
         }
       }
@@ -10202,7 +10801,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "位置服务不可用"
+            "value" : "位置模拟服务不可用"
           }
         }
       }
@@ -10341,7 +10940,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "LocSim 会添加一个 VPN 配置以连接此 iPhone，iOS 会请求你允许。iOS 也可能请求位置访问权限，以便 LocSim 在后台时模拟位置保持不变。如果已选择其他 VPN，iOS 会将其关闭；之后请在“设置”中重新选择。"
+            "value" : "LocSim会添加一个VPN配置以连接此iPhone，iOS会请求你允许。iOS也可能请求位置访问权限，以便LocSim在后台时模拟位置保持不变。如果已选择其他VPN，iOS会将其关闭；之后请在“设置”中重新选择。"
           }
         }
       }
@@ -10388,7 +10987,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "LocSim 在后台无法连接此 iPhone，因此已恢复真实位置。请打开 LocSim 重新设定。"
+            "value" : "LocSim在后台无法连接此iPhone，因此已恢复真实位置。请打开LocSim重新设定位置。"
           }
         }
       }
@@ -10434,7 +11033,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "LocSim 无法启动与此 iPhone 的连接。请在 iOS 询问时允许 VPN 配置，然后重试。"
+            "value" : "LocSim无法启动与此iPhone的连接。请在iOS询问时允许VPN配置，然后重试。"
           }
         }
       }
@@ -10480,7 +11079,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "LocSim 尚未完成配置。请打开 LocSim 并按配置步骤操作。"
+            "value" : "LocSim尚未完成配置。请打开LocSim并按配置步骤操作。"
           }
         }
       }
@@ -10527,7 +11126,53 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "LocSim 现已支持简体中文。它会使用 iPhone 的语言，或在“设置”App 中为 LocSim 选择的语言。"
+            "value" : "LocSim现已支持简体中文。它会使用iPhone的语言，或在“设置”App中为LocSim选择的语言。"
+          }
+        }
+      }
+    },
+    "LocSim is then listed in Settings for 5 minutes. Allow notifications and local network access when asked." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim erscheint dann 5 Minuten lang in den Einstellungen. Erlaube Mitteilungen und den Zugriff auf das lokale Netzwerk, wenn du gefragt wirst."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim aparecerá entonces en Ajustes durante 5 minutos. Permite las notificaciones y el acceso a la red local cuando se te pida."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim apparaît alors dans Réglages pendant 5 minutes. Autorisez les notifications et l’accès au réseau local si on vous le demande."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim compare quindi in Impostazioni per 5 minuti. Consenti le notifiche e l’accesso alla rete locale quando richiesto."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim staat dan 5 minuten in Instellingen. Sta meldingen en toegang tot het lokale netwerk toe als daarom wordt gevraagd."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O LocSim aparece então em Ajustes por 5 minutos. Permita as notificações e o acesso à rede local quando solicitado."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim随后会在“设置”中显示5分钟。出现提示时，请允许通知和本地网络访问。"
           }
         }
       }
@@ -10574,7 +11219,99 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "LocSim 需要你先回答一个问题。请打开 LocSim 并回答其中的问题，之后它会设定位置。（%@）"
+            "value" : "LocSim需要你先回答一个问题。请打开LocSim并回答其中的问题，之后它会设定位置。（%@）"
+          }
+        }
+      }
+    },
+    "LocSim needs Local Network access to be listed in Settings. Turn it on in Settings > Privacy & Security > Local Network." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim braucht Zugriff auf das lokale Netzwerk, um in den Einstellungen zu erscheinen. Schalte ihn unter Einstellungen > Datenschutz & Sicherheit > Lokales Netzwerk ein."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim necesita acceso a la red local para aparecer en Ajustes. Actívalo en Ajustes > Privacidad y seguridad > Red local."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim a besoin de l’accès au réseau local pour apparaître dans Réglages. Activez-le dans Réglages > Confidentialité et sécurité > Réseau local."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim ha bisogno dell’accesso alla rete locale per comparire in Impostazioni. Attivalo in Impostazioni > Privacy e sicurezza > Rete locale."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim heeft toegang tot het lokale netwerk nodig om in Instellingen te verschijnen. Schakel dit in via Instellingen > Privacy en beveiliging > Lokaal netwerk."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O LocSim precisa de acesso à rede local para aparecer em Ajustes. Ative em Ajustes > Privacidade e Segurança > Rede Local."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim需要本地网络访问权限才能显示在“设置”中。请前往“设置”>“隐私与安全”>“本地网络”打开。"
+          }
+        }
+      }
+    },
+    "LocSim Pairing Code" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim-Kopplungscode"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Código de emparejamiento de LocSim"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Code de jumelage LocSim"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Codice di abbinamento LocSim"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim-koppelingscode"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Código de Emparelhamento do LocSim"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim配对码"
           }
         }
       }
@@ -10621,7 +11358,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "LocSim 正在模拟 %@。"
+            "value" : "LocSim正在模拟%@。"
           }
         }
       }
@@ -10668,7 +11405,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "模拟位置在后台结束时，以及路线休息后可以再次移动时，LocSim 会通知你。"
+            "value" : "模拟位置在后台结束时，以及路线休息后可以再次移动时，LocSim会通知你。"
           }
         }
       }
@@ -10715,7 +11452,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "之后 LocSim 将重新使用从 GitHub 下载的磁盘映像。"
+            "value" : "之后LocSim将重新使用从GitHub下载的磁盘映像。"
           }
         }
       }
@@ -10762,7 +11499,53 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "LocSim 会使用导入的磁盘映像，而不是下载。iOS 会在安装时检查其签名。"
+            "value" : "LocSim会使用导入的磁盘映像，而不是下载。iOS会在安装时检查其签名。"
+          }
+        }
+      }
+    },
+    "LocSim was listed for 5 minutes. Start again when you are ready." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim war 5 Minuten lang sichtbar. Starte erneut, wenn du bereit bist."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim estuvo visible durante 5 minutos. Vuelve a empezar cuando quieras."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim est resté visible pendant 5 minutes. Recommencez lorsque vous le souhaitez."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim è rimasto visibile per 5 minuti. Ricomincia quando vuoi."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim was 5 minuten zichtbaar. Begin opnieuw als je klaar bent."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O LocSim ficou visível por 5 minutos. Comece de novo quando quiser."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim已显示5分钟。准备好后请重新开始。"
           }
         }
       }
@@ -10808,7 +11591,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "LocSim 的本地连接基于 StosVPN。"
+            "value" : "LocSim的本地连接基于StosVPN。"
           }
         }
       }
@@ -10854,7 +11637,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "位置生效期间，LocSim 的本地连接会取代它。之后请在“设置”中重新选择你的 VPN。"
+            "value" : "位置生效期间，LocSim的本地连接会取代它。之后请在“设置”中重新选择你的VPN。"
           }
         }
       }
@@ -10900,7 +11683,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "位置生效期间，LocSim 的本地连接会取代它。请在地图上轻点“设定位置”，然后轻点“继续”，之后在“设置”中重新选择你的 VPN。"
+            "value" : "位置生效期间，LocSim的本地连接会取代它。请在地图上轻点“设定位置”，然后轻点“继续”，之后在“设置”中重新选择你的VPN。"
           }
         }
       }
@@ -11179,7 +11962,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "中国大陆的地图显示的地点与其 GPS 位置相差 100 到 700 米。此设置决定输入、粘贴和显示的坐标使用两者中的哪一种。在地图上选取或通过搜索找到的地点会自动转换。"
+            "value" : "中国大陆的地图显示的地点与其GPS位置相差100到700米。此设置决定输入、粘贴和显示的坐标使用两者中的哪一种。在地图上选取或通过搜索找到的地点会自动转换。"
           }
         }
       }
@@ -11460,7 +12243,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "将模拟位置分小步移动到标记处。"
+            "value" : "将模拟位置分小步移动到大头针处。"
           }
         }
       }
@@ -11554,7 +12337,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "正从 %@ 出发"
+            "value" : "正从%@出发"
           }
         }
       }
@@ -11601,7 +12384,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "正前往 %@"
+            "value" : "正前往%@"
           }
         }
       }
@@ -11741,7 +12524,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "需要帮助？可以在 GitHub Discussions 中提问，任何语言均可。"
+            "value" : "需要帮助？可以在GitHub Discussions中提问，任何语言均可。"
           }
         }
       }
@@ -11787,7 +12570,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在 iOS 未提供时需要。约 16 MB，来自 GitHub，可以提前在此下载。"
+            "value" : "在iOS未提供时需要。约16 MB，来自GitHub，可以提前在此下载。"
           }
         }
       }
@@ -12065,7 +12848,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "不含姓名、电子邮件地址、位置或设备标识符。随附发送的有 App 版本、iPhone 机型、iOS 版本、语言，以及仅为本问卷生成的随机数。请勿在自由文本中填写个人信息。"
+            "value" : "不含姓名、电子邮件地址、位置或设备标识符。随附发送的有App版本、iPhone机型、iOS版本、语言，以及仅为本问卷生成的随机数。请勿在自由文本中填写个人信息。"
           }
         }
       }
@@ -12437,7 +13220,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "以后再说"
+            "value" : "以后"
           }
         }
       }
@@ -12625,7 +13408,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在你于最后一题后轻点“发送”之前，不会发送任何内容。发送即表示你同意按此处及隐私政策所述处理你的回答。你可以随时撤回同意。"
+            "value" : "只有在最后一题后轻点“发送”，才会发送内容。发送即表示你同意按此处及隐私政策所述处理你的回答。你可以随时撤回同意。"
           }
         }
       }
@@ -12677,6 +13460,52 @@
         }
       }
     },
+    "Notification Settings" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mitteilungseinstellungen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustes de notificaciones"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réglages des notifications"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impostazioni notifiche"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meldingsinstellingen"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustes de Notificações"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通知设置"
+          }
+        }
+      }
+    },
     "Notifications" : {
       "comment" : "What's New page: title of the row about notifications",
       "localizations" : {
@@ -12720,6 +13549,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "通知"
+          }
+        }
+      }
+    },
+    "Notifications for LocSim are off, so the code does not appear over Settings. Turn them on, or come back to LocSim to read the code." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mitteilungen für LocSim sind aus, daher erscheint der Code nicht über den Einstellungen. Schalte sie ein oder wechsle zurück zu LocSim, um den Code abzulesen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las notificaciones de LocSim están desactivadas, así que el código no aparece sobre Ajustes. Actívalas o vuelve a LocSim para leer el código."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les notifications de LocSim sont désactivées ; le code n’apparaît donc pas par-dessus Réglages. Activez-les ou revenez dans LocSim pour lire le code."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le notifiche di LocSim sono disattivate, quindi il codice non compare sopra Impostazioni. Attivale o torna su LocSim per leggere il codice."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meldingen voor LocSim staan uit, dus de code verschijnt niet boven Instellingen. Zet ze aan of ga terug naar LocSim om de code te lezen."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As notificações do LocSim estão desativadas, então o código não aparece sobre os Ajustes. Ative-as ou volte ao LocSim para ver o código."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim的通知已关闭，因此配对码不会显示在“设置”上方。请打开通知，或返回LocSim查看配对码。"
           }
         }
       }
@@ -12817,6 +13692,53 @@
         }
       }
     },
+    "On simulates the last location again, off restores the real one." : {
+      "comment" : "Description of the Control Center switch's App Intent",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein simuliert den letzten Standort erneut, Aus stellt den echten wieder her."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activado vuelve a simular la última ubicación; desactivado restablece la real."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activé simule à nouveau la dernière position, désactivé rétablit la position réelle."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attivo simula di nuovo l’ultima posizione, disattivo ripristina quella reale."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aan simuleert de laatste locatie opnieuw, uit herstelt de echte."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ligado simula a última localização novamente; desligado restaura a real."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开时再次模拟上一个位置，关闭时恢复真实位置。"
+          }
+        }
+      }
+    },
     "On the computer, turn on Show this iPhone when on Wi-Fi in Finder or the Apple Devices app." : {
       "localizations" : {
         "de" : {
@@ -12858,7 +13780,53 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "请在电脑上的“访达”或“Apple 设备”App 中开启“连接无线局域网时显示此 iPhone”。"
+            "value" : "请在电脑上的“访达”或“Apple设备”App中勾选“接入Wi-Fi时显示此iPhone”。"
+          }
+        }
+      }
+    },
+    "On This iPhone" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf diesem iPhone"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En este iPhone"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sur cet iPhone"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Su questo iPhone"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Op deze iPhone"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neste iPhone"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在此iPhone上"
           }
         }
       }
@@ -12905,7 +13873,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "一次性付费，超过 %@"
+            "value" : "一次性付费，超过%@"
           }
         }
       }
@@ -12952,7 +13920,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "一次性付费，最多 %@"
+            "value" : "一次性付费，最多%@"
           }
         }
       }
@@ -12999,7 +13967,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "共 %2$lld 个地点，只有 %1$lld 个能放入个人收藏。"
+            "value" : "共%2$lld个地点，只有%1$lld个能放入个人收藏。"
           }
         }
       }
@@ -13046,7 +14014,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "只接受免费"
+            "value" : "只有免费才会用"
           }
         }
       }
@@ -13093,7 +14061,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "你可以从“文件”App、隔空投送或个人收藏中的“导入 GPX 文件”打开 GPX 文件，并将其中的地点添加到个人收藏。“导出个人收藏”可将你的个人收藏共享为 GPX 文件。"
+            "value" : "你可以从“文件”App、隔空投送或个人收藏中的“导入GPX文件”打开GPX文件，并将其中的地点添加到个人收藏。“导出个人收藏”可将你的个人收藏共享为GPX文件。"
           }
         }
       }
@@ -13139,7 +14107,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "打开设置"
+            "value" : "打开“设置”"
           }
         }
       }
@@ -13231,7 +14199,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "打开 LocSim，并根据坐标或包含坐标的地图链接模拟位置。"
+            "value" : "打开LocSim，并根据坐标或包含坐标的地图链接模拟位置。"
           }
         }
       }
@@ -13278,7 +14246,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "打开 LocSim 并再次模拟上一个位置。"
+            "value" : "打开LocSim并再次模拟上一个位置。"
           }
         }
       }
@@ -13324,7 +14292,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "打开 LocSim 并模拟已存储的收藏地点。"
+            "value" : "打开LocSim并模拟已保存的收藏地点。"
           }
         }
       }
@@ -13371,7 +14339,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "打开 LocSim，按名称或地址查找地点并模拟其位置。也支持坐标和地图链接。"
+            "value" : "打开LocSim，按名称或地址查找地点并模拟其位置。也支持坐标和地图链接。"
           }
         }
       }
@@ -13418,7 +14386,145 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "或者在装有 Xcode 的 Mac 上，从 /Library/Developer/DeveloperDiskImages/iOS_DDI 导入 Restore 文件夹。"
+            "value" : "或者在装有Xcode的Mac上，从“/Library/Developer/DeveloperDiskImages/iOS_DDI”导入“Restore”文件夹。"
+          }
+        }
+      }
+    },
+    "Pair Again on This iPhone" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erneut auf diesem iPhone koppeln"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volver a emparejar en este iPhone"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Refaire le jumelage sur cet iPhone"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abbina di nuovo su questo iPhone"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opnieuw koppelen op deze iPhone"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Emparelhar Novamente Neste iPhone"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在此iPhone上重新配对"
+          }
+        }
+      }
+    },
+    "Pair on This iPhone" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf diesem iPhone koppeln"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Emparejar en este iPhone"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jumeler sur cet iPhone"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abbina su questo iPhone"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koppel op deze iPhone"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Emparelhar Neste iPhone"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在此iPhone上配对"
+          }
+        }
+      }
+    },
+    "Paired. The pairing file is stored." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gekoppelt. Die Pairing-Datei ist gespeichert."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Emparejado. El archivo de emparejamiento se ha guardado."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jumelage réussi. Le fichier de jumelage est enregistré."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abbinamento riuscito. Il file di abbinamento è stato salvato."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gekoppeld. Het koppelingsbestand is opgeslagen."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Emparelhado. O arquivo de emparelhamento foi salvo."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "配对成功，配对文件已保存。"
           }
         }
       }
@@ -13465,6 +14571,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "配对"
+          }
+        }
+      }
+    },
+    "Pairing did not finish. Check the code and try again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Kopplung wurde nicht abgeschlossen. Prüfe den Code und versuche es erneut."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El emparejamiento no se completó. Comprueba el código y vuelve a intentarlo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le jumelage n’a pas abouti. Vérifiez le code et réessayez."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’abbinamento non è stato completato. Controlla il codice e riprova."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Het koppelen is niet voltooid. Controleer de code en probeer het opnieuw."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O emparelhamento não foi concluído. Confira o código e tente novamente."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "配对未完成。请检查配对码后重试。"
           }
         }
       }
@@ -13649,7 +14801,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“文件”App 的 LocSim 文件夹中仍有配对文件：%@。它们包含此设备的密钥，并会包含在设备备份中。如果不再需要，请在那里将其删除。"
+            "value" : "“文件”App的LocSim文件夹中仍有配对文件：%@。它们包含此设备的密钥，并会包含在设备备份中。如果不再需要，请在那里将其删除。"
           }
         }
       }
@@ -13742,6 +14894,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "配对服务不可用"
+          }
+        }
+      }
+    },
+    "Pairing with LocSim" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopplung mit LocSim"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Emparejamiento con LocSim"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jumelage avec LocSim"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abbinamento con LocSim"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koppelen met LocSim"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Emparelhamento com o LocSim"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在与LocSim配对"
           }
         }
       }
@@ -13928,7 +15126,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "已在地图中心放置标记：%@"
+            "value" : "已在地图中心放置大头针：%@"
           }
         }
       }
@@ -13975,7 +15173,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "标记：%@"
+            "value" : "大头针：%@"
           }
         }
       }
@@ -14163,7 +15361,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "播放 GPX 文件中的轨迹或路线，可按记录速度、2 倍速、4 倍速或你选择的速度播放。"
+            "value" : "播放GPX文件中的轨迹或路线，可按记录速度、2倍速、4倍速或你选择的速度播放。"
           }
         }
       }
@@ -14304,7 +15502,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "正在播放 %@"
+            "value" : "正在播放%@"
           }
         }
       }
@@ -14351,7 +15549,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "播放时会先设定轨迹的起点，然后沿轨迹移动。"
+            "value" : "播放时会先将位置设定到轨迹起点，然后沿轨迹移动。"
           }
         }
       }
@@ -14537,7 +15735,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "端口 %lld"
+            "value" : "端口%lld"
           }
         }
       }
@@ -14583,7 +15781,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "端口必须是 1 到 65535 之间的数字。留空则自动查找。"
+            "value" : "端口必须是1到65535之间的数字。留空则自动查找。"
           }
         }
       }
@@ -14676,7 +15874,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "预览：此 iPhone 的位置不会改变。"
+            "value" : "预览：此iPhone的位置不会改变。"
           }
         }
       }
@@ -14724,6 +15922,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "隐私"
+          }
+        }
+      }
+    },
+    "Privacy & Security > Developer Mode. Tap LocSim and confirm." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datenschutz & Sicherheit > Entwicklermodus. Tippe auf LocSim und bestätige."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacidad y seguridad > Modo de desarrollador. Toca LocSim y confirma."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confidentialité et sécurité > Mode développeur. Touchez LocSim, puis confirmez."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy e sicurezza > Modalità sviluppatore. Tocca LocSim e conferma."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy en beveiliging > Ontwikkelaarsmodus. Tik op LocSim en bevestig."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacidade e Segurança > Modo de Desenvolvedor. Toque em LocSim e confirme."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“隐私与安全”>“开发者模式”。轻点LocSim并确认。"
           }
         }
       }
@@ -14816,7 +16060,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "第 %lld 题，共 %lld 题"
+            "value" : "第%lld题，共%lld题"
           }
         }
       }
@@ -14909,7 +16153,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "请在 App 切换器中退出 LocSim，以恢复真实位置。"
+            "value" : "请在App切换器中退出LocSim，以恢复真实位置。"
           }
         }
       }
@@ -16039,7 +17283,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "返回 LocSim 正在模拟的地点，包括其名称和坐标。如果没有模拟位置，则会失败。"
+            "value" : "返回LocSim正在模拟的地点，包括其名称和坐标。如果没有模拟位置，则会失败。"
           }
         }
       }
@@ -16086,7 +17330,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "LocSim 正在模拟位置时返回“是”，否则返回“否”。"
+            "value" : "LocSim正在模拟位置时返回“是”，否则返回“否”。"
           }
         }
       }
@@ -16321,7 +17565,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "路线已暂停休息。%@ 后可再次移动。"
+            "value" : "路线已暂停休息。%@后可再次移动。"
           }
         }
       }
@@ -16509,7 +17753,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "路线最长为 %@。"
+            "value" : "路线最长为%@。"
           }
         }
       }
@@ -16556,7 +17800,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "路线可以再次移动。打开 LocSim 以继续。"
+            "value" : "可以继续沿路线移动。打开LocSim以继续。"
           }
         }
       }
@@ -16696,7 +17940,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "请在 Mac、Windows 或 Linux 电脑上运行配置指南中的脚本。"
+            "value" : "请在Mac、Windows或Linux电脑上运行配置指南中的脚本。"
           }
         }
       }
@@ -16742,7 +17986,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "请运行配置脚本，或在 LocSim 设置的“配对”中导入配对文件。"
+            "value" : "请运行配置脚本，或在LocSim设置的“配对”中导入配对文件。"
           }
         }
       }
@@ -16788,7 +18032,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rust 库"
+            "value" : "Rust库"
           }
         }
       }
@@ -16834,7 +18078,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "idevice 中的 Rust 库"
+            "value" : "idevice中的Rust库"
           }
         }
       }
@@ -16927,7 +18171,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "存储"
+            "value" : "保存"
           }
         }
       }
@@ -16974,7 +18218,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "用坐标旁边的星形按钮存储地点，或导入 GPX 文件。"
+            "value" : "用坐标旁边的星形按钮保存地点，或导入GPX文件。"
           }
         }
       }
@@ -17580,7 +18824,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "将位置设为 ${coordinates}"
+            "value" : "将位置设为${coordinates}"
           }
         }
       }
@@ -17627,7 +18871,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "将位置设为 ${favorite}"
+            "value" : "将位置设为${favorite}"
           }
         }
       }
@@ -17674,7 +18918,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "将位置设为 ${place}"
+            "value" : "将位置设为${place}"
           }
         }
       }
@@ -17912,6 +19156,52 @@
         }
       }
     },
+    "Settings > Privacy & Security > Developer Mode" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einstellungen > Datenschutz & Sicherheit > Entwicklermodus"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustes > Privacidad y seguridad > Modo de desarrollador"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réglages > Confidentialité et sécurité > Mode développeur"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impostazioni > Privacy e sicurezza > Modalità sviluppatore"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instellingen > Privacy en beveiliging > Ontwikkelaarsmodus"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustes > Privacidade e Segurança > Modo de Desenvolvedor"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“设置”>“隐私与安全”>“开发者模式”"
+          }
+        }
+      }
+    },
     "Settings > Privacy & Security > Developer Mode. If the switch is missing, the setup guide shows how to make it appear." : {
       "localizations" : {
         "de" : {
@@ -17953,7 +19243,53 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“设置”>“隐私与安全性”>“开发者模式”。如果没有这个开关，配置指南会说明如何让它显示出来。"
+            "value" : "“设置”>“隐私与安全”>“开发者模式”。如果没有这个开关，配置指南会说明如何让它显示出来。"
+          }
+        }
+      }
+    },
+    "Settings > Privacy & Security > Developer Mode. Turn it on and let the iPhone restart, then confirm and enter your passcode. If the switch is missing, the iPhone needs a computer once to make it appear." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einstellungen > Datenschutz & Sicherheit > Entwicklermodus. Schalte ihn ein und lass das iPhone neu starten, dann bestätige und gib deinen Gerätecode ein. Fehlt der Schalter, braucht das iPhone einmal einen Computer, damit er erscheint."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustes > Privacidad y seguridad > Modo de desarrollador. Actívalo y deja que el iPhone se reinicie; después confirma e introduce tu código. Si no aparece el interruptor, el iPhone necesita un ordenador una vez para mostrarlo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réglages > Confidentialité et sécurité > Mode développeur. Activez-le et laissez l’iPhone redémarrer, puis confirmez et saisissez votre code d’accès. Si l’option n’apparaît pas, l’iPhone a besoin d’un ordinateur une fois pour l’afficher."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impostazioni > Privacy e sicurezza > Modalità sviluppatore. Attivala e lascia riavviare l’iPhone, poi conferma e inserisci il tuo codice. Se l’interruttore non c’è, l’iPhone ha bisogno di un computer una volta per farlo comparire."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instellingen > Privacy en beveiliging > Ontwikkelaarsmodus. Zet hem aan en laat de iPhone opnieuw opstarten, bevestig daarna en voer je toegangscode in. Ontbreekt de schakelaar, dan heeft de iPhone één keer een computer nodig om hem zichtbaar te maken."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustes > Privacidade e Segurança > Modo de Desenvolvedor. Ative-o e deixe o iPhone reiniciar, depois confirme e digite seu código. Se a opção não aparecer, o iPhone precisa de um computador uma vez para exibi-la."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“设置”>“隐私与安全”>“开发者模式”。打开它并让iPhone重启，然后确认并输入设备密码。如果没有这个开关，iPhone需要连接一次电脑才能让它显示出来。"
           }
         }
       }
@@ -18092,7 +19428,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "不支持 Google 地图短链接。请打开链接，然后从浏览器拷贝完整地址。"
+            "value" : "不支持Google地图短链接。请打开链接，然后从浏览器拷贝完整地址。"
           }
         }
       }
@@ -18277,7 +19613,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "显示标记"
+            "value" : "显示大头针"
           }
         }
       }
@@ -18422,6 +19758,100 @@
         }
       }
     },
+    "Simulated" : {
+      "comment" : "Parameter of the Control Center switch's App Intent: whether a location is simulated",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simuliert"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simulada"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simulée"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simulata"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gesimuleerd"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simulada"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已模拟"
+          }
+        }
+      }
+    },
+    "Simulated Location" : {
+      "comment" : "Control Center switch: title of its App Intent",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simulierter Standort"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ubicación simulada"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Position simulée"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Posizione simulata"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gesimuleerde locatie"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Localização Simulada"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "模拟位置"
+          }
+        }
+      }
+    },
     "Simulated Location Ended" : {
       "comment" : "Notification title: LocSim gave up in the background",
       "localizations" : {
@@ -18558,7 +19988,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "社交或交友 App"
+            "value" : "社交或交友App"
           }
         }
       }
@@ -18798,6 +20228,144 @@
         }
       }
     },
+    "Start pairing" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopplung starten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iniciar el emparejamiento"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lancer le jumelage"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avvia l’abbinamento"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start de koppeling"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iniciar o emparelhamento"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "开始配对"
+          }
+        }
+      }
+    },
+    "Start Pairing" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopplung starten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iniciar emparejamiento"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lancer le jumelage"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avvia abbinamento"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start koppeling"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iniciar Emparelhamento"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "开始配对"
+          }
+        }
+      }
+    },
+    "Starting…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wird gestartet…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iniciando…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Démarrage…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avvio…"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starten…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iniciando…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在启动…"
+          }
+        }
+      }
+    },
     "Step %lld" : {
       "localizations" : {
         "de" : {
@@ -18839,7 +20407,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "第 %lld 步"
+            "value" : "第%lld步"
           }
         }
       }
@@ -18885,7 +20453,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "第 %lld 步，已完成"
+            "value" : "第%lld步，已完成"
           }
         }
       }
@@ -18937,49 +20505,48 @@
         }
       }
     },
-    "StosVPN and LocalDevVPN" : {
-      "comment" : "What's New: title of the row about using another app's loopback VPN; app names stay as they are",
+    "Stop Pairing" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "StosVPN und LocalDevVPN"
+            "value" : "Kopplung beenden"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "StosVPN y LocalDevVPN"
+            "value" : "Detener emparejamiento"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "StosVPN et LocalDevVPN"
+            "value" : "Arrêter le jumelage"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "StosVPN e LocalDevVPN"
+            "value" : "Interrompi abbinamento"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "StosVPN en LocalDevVPN"
+            "value" : "Stop koppeling"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "StosVPN e LocalDevVPN"
+            "value" : "Parar Emparelhamento"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "StosVPN 和 LocalDevVPN"
+            "value" : "停止配对"
           }
         }
       }
@@ -19353,7 +20920,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "测试 App 或网站"
+            "value" : "测试App或网站"
           }
         }
       }
@@ -19539,7 +21106,99 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "与设备的连接已关闭。请检查无线局域网。位置生效期间，LocSim 会自动重新连接。"
+            "value" : "与设备的连接已关闭。请检查无线局域网。位置生效期间，LocSim会自动重新连接。"
+          }
+        }
+      }
+    },
+    "The current pairing file is replaced when pairing is done, and the running simulation stops." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die aktuelle Pairing-Datei wird ersetzt, sobald das Koppeln abgeschlossen ist, und die laufende Simulation endet."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El archivo de emparejamiento actual se reemplaza cuando termine el emparejamiento y la simulación en curso se detiene."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le fichier de jumelage actuel est remplacé une fois le jumelage terminé, et la simulation en cours s’arrête."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il file di abbinamento attuale viene sostituito al termine dell’abbinamento e la simulazione in corso si ferma."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Het huidige koppelingsbestand wordt vervangen zodra het koppelen klaar is, en de lopende simulatie stopt."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O arquivo de emparelhamento atual é substituído quando o emparelhamento terminar, e a simulação em andamento para."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "配对完成后，当前的配对文件将被替换，正在运行的模拟也会停止。"
+          }
+        }
+      }
+    },
+    "The current pairing file is replaced when pairing is done." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die aktuelle Pairing-Datei wird ersetzt, sobald das Koppeln abgeschlossen ist."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El archivo de emparejamiento actual se reemplaza cuando termine el emparejamiento."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le fichier de jumelage actuel est remplacé une fois le jumelage terminé."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il file di abbinamento attuale viene sostituito al termine dell’abbinamento."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Het huidige koppelingsbestand wordt vervangen zodra het koppelen klaar is."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O arquivo de emparelhamento atual é substituído quando o emparelhamento terminar."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "配对完成后，当前的配对文件将被替换。"
           }
         }
       }
@@ -19678,7 +21337,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "设备未接受配对文件。请检查 LocSim 设置中的主机名是否与配置脚本使用的主机名一致，或创建新的配对文件，例如在清除受信任的电脑后。"
+            "value" : "设备未接受配对文件。请检查LocSim设置中的主机名是否与配置脚本使用的主机名一致，或创建新的配对文件，例如在清除受信任的电脑后。"
           }
         }
       }
@@ -19771,7 +21430,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "设备未提供位置模拟。请在 LocSim 设置的“开发者磁盘映像”中开启“自动装载”，或重启设备。"
+            "value" : "设备未提供位置模拟。请在LocSim设置的“开发者磁盘映像”中打开“自动装载”，或重启设备。"
           }
         }
       }
@@ -19817,7 +21476,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "无法读取磁盘映像的状态。请检查开发者模式是否已开启。"
+            "value" : "无法读取磁盘映像的状态。请检查开发者模式是否已打开。"
           }
         }
       }
@@ -19957,7 +21616,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "该文件包含超过 50,000 个点。"
+            "value" : "该文件包含超过50,000个点。"
           }
         }
       }
@@ -20051,7 +21710,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "该文件大于 10 MB。"
+            "value" : "该文件大于10 MB。"
           }
         }
       }
@@ -20098,7 +21757,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "你选取的文件仍保留在原位置。它包含此设备的密钥；如果它位于 iCloud 云盘或其他共享位置，请将其删除。"
+            "value" : "你选取的文件仍保留在原位置。它包含此设备的密钥；如果它位于iCloud云盘或其他共享位置，请将其删除。"
           }
         }
       }
@@ -20191,7 +21850,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此 iPhone 的位置不会改变。"
+            "value" : "此iPhone的位置不会改变。"
           }
         }
       }
@@ -20422,7 +22081,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此 iPhone 上的最近位置将被删除。"
+            "value" : "此iPhone上的所有最近位置都将被删除。"
           }
         }
       }
@@ -20468,7 +22127,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "配置脚本会将其拷贝到 LocSim 中。也可以通过隔空投送或“访达”拷贝，然后在此导入。"
+            "value" : "配置脚本会将其拷贝到LocSim中。也可以通过隔空投送或“访达”拷贝，然后在此导入。"
           }
         }
       }
@@ -20562,7 +22221,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "时区已随模拟地点更改为 %@。轻点查看详细信息。"
+            "value" : "时区已随模拟地点更改为%@。轻点查看详细信息。"
           }
         }
       }
@@ -20609,7 +22268,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "时区会随模拟地点变化，当前为 %@。要保留真实时区，请关闭“设置”>“隐私与安全性”>“定位服务”>“系统服务”>“设定时区”。"
+            "value" : "时区会随模拟地点变化，当前为%@。要保留真实时区，请关闭“设置”>“隐私与安全”>“定位服务”>“系统服务”>“设定时区”。"
           }
         }
       }
@@ -20703,7 +22362,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此磁盘映像不适用于此 iOS 版本。请使用最新版 Xcode 中的磁盘映像。"
+            "value" : "此磁盘映像不适用于此iOS版本。请使用最新版Xcode中的磁盘映像。"
           }
         }
       }
@@ -20750,7 +22409,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此 GPX 文件不包含地点、路线或轨迹。"
+            "value" : "此GPX文件不包含地点、路线或轨迹。"
           }
         }
       }
@@ -20797,7 +22456,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此 iPhone"
+            "value" : "此iPhone"
           }
         }
       }
@@ -20844,7 +22503,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此 iPhone 已发送过回答。谢谢！"
+            "value" : "此iPhone已发送过回答。谢谢！"
           }
         }
       }
@@ -20890,7 +22549,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "这是 Lockdown 配对文件。LocSim 需要配置脚本生成的 RPPairing 文件。"
+            "value" : "这是Lockdown配对文件。LocSim需要配置脚本生成的RPPairing文件。"
           }
         }
       }
@@ -20937,7 +22596,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "这不是 GPX 文件。"
+            "value" : "这不是GPX文件。"
           }
         }
       }
@@ -21078,7 +22737,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "要继续，请在“设置”中允许 LocSim 访问位置。"
+            "value" : "要继续，请在“设置”中允许LocSim访问位置。"
           }
         }
       }
@@ -21125,7 +22784,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "要继续，请在“设置”中开启“在后台保持位置”。"
+            "value" : "要继续，请在LocSim设置中打开“在后台保持位置”。"
           }
         }
       }
@@ -21266,7 +22925,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "轨迹 %lld"
+            "value" : "轨迹%lld"
           }
         }
       }
@@ -21360,7 +23019,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "轨迹最长为 %@。"
+            "value" : "轨迹最长为%@。"
           }
         }
       }
@@ -21407,7 +23066,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "轨迹最多可移动 %@。请选择更快的速度。"
+            "value" : "轨迹的移动时间最长为%@。请选择更快的速度。"
           }
         }
       }
@@ -21459,6 +23118,52 @@
         }
       }
     },
+    "Try Again" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erneut versuchen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reintentar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réessayer"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riprova"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Probeer opnieuw"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tentar Novamente"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重试"
+          }
+        }
+      }
+    },
     "Try Without a Device" : {
       "localizations" : {
         "de" : {
@@ -21501,6 +23206,53 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "无需设备试用"
+          }
+        }
+      }
+    },
+    "Turn it on under Settings > Privacy & Security > Developer Mode and let the device restart, then try again." : {
+      "comment" : "Error LS-304; \"it\" is Developer Mode, named in the title",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schalte ihn unter Einstellungen > Datenschutz & Sicherheit > Entwicklermodus ein, lass das Gerät neu starten und versuche es dann erneut."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actívalo en Ajustes > Privacidad y seguridad > Modo de desarrollador, deja que el dispositivo se reinicie y vuelve a intentarlo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activez-le dans Réglages > Confidentialité et sécurité > Mode développeur, laissez l’appareil redémarrer, puis réessayez."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attivala in Impostazioni > Privacy e sicurezza > Modalità sviluppatore, lascia riavviare il dispositivo e riprova."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zet hem aan via Instellingen > Privacy en beveiliging > Ontwikkelaarsmodus, laat het apparaat herstarten en probeer het opnieuw."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ative-o em Ajustes > Privacidade e Segurança > Modo de Desenvolvedor, deixe o dispositivo reiniciar e tente novamente."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请在“设置”>“隐私与安全”>“开发者模式”中将其打开，等待设备重启后再试。"
           }
         }
       }
@@ -21877,6 +23629,52 @@
         }
       }
     },
+    "Waiting for Settings. Open Settings > Privacy & Security > Developer Mode and tap LocSim." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warten auf die Einstellungen. Öffne Einstellungen > Datenschutz & Sicherheit > Entwicklermodus und tippe auf LocSim."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esperando a Ajustes. Abre Ajustes > Privacidad y seguridad > Modo de desarrollador y toca LocSim."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En attente de Réglages. Ouvrez Réglages > Confidentialité et sécurité > Mode développeur et touchez LocSim."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In attesa di Impostazioni. Apri Impostazioni > Privacy e sicurezza > Modalità sviluppatore e tocca LocSim."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wachten op Instellingen. Open Instellingen > Privacy en beveiliging > Ontwikkelaarsmodus en tik op LocSim."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aguardando Ajustes. Abra Ajustes > Privacidade e Segurança > Modo de Desenvolvedor e toque em LocSim."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在等待“设置”。请打开“设置”>“隐私与安全”>“开发者模式”，然后轻点LocSim。"
+          }
+        }
+      }
+    },
     "Walk" : {
       "comment" : "Route speed preset",
       "localizations" : {
@@ -22058,7 +23856,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "欢迎使用 LocSim"
+            "value" : "欢迎使用LocSim"
           }
         }
       }
@@ -22152,7 +23950,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "你用 LocSim 做什么？"
+            "value" : "你用LocSim做什么？"
           }
         }
       }
@@ -22199,7 +23997,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "你还用 LocSim 做什么？"
+            "value" : "你还用LocSim做什么？"
           }
         }
       }
@@ -22434,7 +24232,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "LocSim 新功能"
+            "value" : "LocSim新功能"
           }
         }
       }
@@ -22480,7 +24278,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "首次设定位置时，iOS 会询问是否添加 VPN 配置。LocSim 仅用它来连接此 iPhone，不会有任何流量经由它离开设备。如果已选择其他 VPN，iOS 会将其关闭。iOS 也可能请求位置访问权限，以便 LocSim 在后台时模拟位置保持不变。"
+            "value" : "首次设定位置时，iOS会询问是否添加VPN配置。LocSim仅用它来连接此iPhone，不会有任何流量经由它离开设备。如果已选择其他VPN，iOS会将其关闭。iOS也可能请求位置访问权限，以便LocSim在后台时模拟位置保持不变。"
           }
         }
       }
@@ -22579,6 +24377,52 @@
         }
       }
     },
+    "With a Computer" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit einem Computer"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con un ordenador"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avec un ordinateur"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con un computer"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Met een computer"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Com um Computador"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用电脑"
+          }
+        }
+      }
+    },
     "With a location set, drop a pin and tap Move Here. The location moves there in a straight line or along roads, by car or on foot." : {
       "comment" : "What's New page: the Move Here button; use the same button name as there",
       "localizations" : {
@@ -22621,7 +24465,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "设定位置后，放置一个标记并轻点“移动到此处”。位置会沿直线或沿道路移动到那里，可选驾车或步行。"
+            "value" : "设定位置后，放置一个大头针并轻点“移动到此处”。位置会沿直线或沿道路移动到那里，可选驾车或步行。"
           }
         }
       }
@@ -22761,7 +24605,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "你愿意在 App Store 为 LocSim 付费吗？"
+            "value" : "你愿意在App Store为LocSim付费吗？"
           }
         }
       }
@@ -22854,7 +24698,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "你也可以稍后在“设置”中参与，截止日期为 %@。"
+            "value" : "你也可以稍后在LocSim设置中参与，截止日期为%@。"
           }
         }
       }
@@ -22905,6 +24749,98 @@
         }
       }
     },
+    "You confirm in Settings > Privacy & Security > Developer Mode. To use a computer instead, follow the steps below." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du bestätigst unter Einstellungen > Datenschutz & Sicherheit > Entwicklermodus. Für den Weg mit einem Computer folge den Schritten unten."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirmas en Ajustes > Privacidad y seguridad > Modo de desarrollador. Para usar un ordenador, sigue los pasos de abajo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous confirmez dans Réglages > Confidentialité et sécurité > Mode développeur. Pour utiliser un ordinateur, suivez plutôt les étapes ci-dessous."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confermi in Impostazioni > Privacy e sicurezza > Modalità sviluppatore. Per usare un computer, segui i passaggi qui sotto."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je bevestigt via Instellingen > Privacy en beveiliging > Ontwikkelaarsmodus. Wil je een computer gebruiken, volg dan de stappen hieronder."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você confirma em Ajustes > Privacidade e Segurança > Modo de Desenvolvedor. Para usar um computador, siga as etapas abaixo."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你将在“设置”>“隐私与安全”>“开发者模式”中确认。如需改用电脑，请按照下方步骤操作。"
+          }
+        }
+      }
+    },
+    "You confirm in Settings with your passcode and a code from LocSim." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du bestätigst in den Einstellungen mit deinem Gerätecode und einem Code von LocSim."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirmas en Ajustes con tu código y un código de LocSim."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous confirmez dans Réglages avec votre code d’accès et un code fourni par LocSim."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confermi in Impostazioni con il tuo codice e un codice di LocSim."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je bevestigt in Instellingen met je toegangscode en een code van LocSim."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você confirma em Ajustes com seu código e um código do LocSim."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你将在“设置”中用设备密码和LocSim提供的配对码进行确认。"
+          }
+        }
+      }
+    },
     "Your answers are sent only when you tap Send, together with the app version, iPhone model, iOS version, language and a random number made only for the survey." : {
       "comment" : "Survey: below the last question",
       "localizations" : {
@@ -22947,7 +24883,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "只有在你轻点“发送”后，你的回答才会连同 App 版本、iPhone 机型、iOS 版本、语言和仅为本问卷生成的随机数一起发送。"
+            "value" : "只有在你轻点“发送”后，你的回答才会连同App版本、iPhone机型、iOS版本、语言和仅为本问卷生成的随机数一起发送。"
           }
         }
       }
@@ -22994,7 +24930,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "你的回答已发送，将帮助我们为 App Store 完善 LocSim。"
+            "value" : "你的回答已发送，将帮助我们为App Store完善LocSim。"
           }
         }
       }
@@ -23134,7 +25070,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“问题与想法”会打开 GitHub Discussions。"
+            "value" : "“问题与想法”会打开GitHub Discussions。"
           }
         }
       }

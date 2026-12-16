@@ -128,6 +128,70 @@ document.addEventListener("DOMContentLoaded", function () {
     count();
     dialog.addEventListener("focusin", count, { once: true });
 
+    // The iOS list offers only versions the chosen device can have (data-min, data-max on the
+    // device options), and the checklist says what fits the chosen iOS version.
+    var device = form.elements.device;
+    var ios = form.elements.ios;
+    var checks = form.querySelector("[data-checks]");
+    function version(text) {
+      var parts = text.split(".");
+      var major = parseInt(parts[0], 10);
+      // "Newer" in any language: above every listed version.
+      if (isNaN(major)) return { major: 99, value: 9900 };
+      return { major: major, value: major * 100 + (parseInt(parts[1], 10) || 0) };
+    }
+    function fitVersions() {
+      if (!device || !ios) return;
+      var chosen = device.options[device.selectedIndex];
+      var min = chosen && chosen.getAttribute("data-min");
+      var max = chosen && chosen.getAttribute("data-max");
+      var low = min ? version(min).value : 0;
+      var high = max ? parseInt(max, 10) : Infinity;
+      Array.prototype.forEach.call(ios.options, function (option) {
+        if (!option.value) return;
+        var v = version(option.value);
+        var fits = v.value >= low && v.major <= high;
+        option.disabled = !fits;
+        option.hidden = !fits;
+      });
+      ios.querySelectorAll("optgroup").forEach(function (group) {
+        var open = group.querySelector("option:not([disabled])") !== null;
+        group.disabled = !open;
+        group.hidden = !open;
+      });
+      // A version the device cannot have is cleared, so it has to be chosen again.
+      var current = ios.options[ios.selectedIndex];
+      if (current && current.value && current.disabled) ios.value = "";
+    }
+    function fitChecks() {
+      if (!checks || !ios) return;
+      var chosen = ios.value ? version(ios.value) : null;
+      var onDevice = chosen !== null && chosen.major >= 27;
+      var pairing = checks.querySelector('[data-check="pairing"]');
+      var devMode = checks.querySelector('[data-check="devmode"]');
+      var ipad = device && /^iPad/.test(device.value);
+      var key = !chosen ? "any" : onDevice ? (ipad ? "ipad" : "device") : "computer";
+      var text = pairing.getAttribute("data-text-" + key);
+      if (pairing.getAttribute("data-label") !== text) {
+        // A different statement needs to be confirmed again.
+        pairing.checked = false;
+        pairing.setAttribute("data-label", text);
+        checks.querySelector("[data-check-text]").textContent = text;
+      }
+      checks.querySelectorAll('[data-when="ios27"]').forEach(function (note) { note.hidden = !onDevice; });
+      checks.querySelectorAll('[data-when="pair-first"]').forEach(function (note) {
+        note.hidden = !(onDevice && !devMode.checked);
+      });
+    }
+    form.addEventListener("change", function (event) {
+      if (event.target === device) fitVersions();
+      if (event.target === device || event.target === ios || event.target.hasAttribute("data-check")) fitChecks();
+    });
+    form.addEventListener("reset", function () { setTimeout(function () { fitVersions(); fitChecks(); }); });
+    // Restored fields after a reload send no change event.
+    fitVersions();
+    fitChecks();
+
     // "Device:" but not "What did you do?:"; French puts a space before the colon, Chinese
     // uses a full-width one with no space after it.
     var chinese = root.lang.indexOf("zh") === 0;

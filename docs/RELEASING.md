@@ -89,14 +89,15 @@ then appears for the internal group.
 ## What to Test
 
 The notes for each build live in `docs/testflight/what-to-test.<lang>.txt` (en, de, fr, es,
-it, pt-BR, nl; max. 4000 characters). Update them with the release and paste them into *TestFlight >
+it, pt-BR, nl, zh-Hans; max. 4000 characters). Update them with the release and paste them into *TestFlight >
 Build > Test Details* after processing. Add the build to `CHANGELOG.md` once testers
 have it, in plain words without technical detail.
 
 The app shows its own What's New page (`LocSim/Views/WhatsNewView.swift`) once after an
 update, and from Settings. For a build that everyone should notice, update its rows and
-raise `WhatsNew.version`: everyone sees the page once more. Builds run from Xcode (Debug)
-show it on every launch.
+raise `WhatsNew.version`: everyone sees the page once more, with the rows of the versions they
+missed. Rows marked `always` (Translators Wanted, Questions & Ideas) are on every page. Builds
+run from Xcode (Debug) show it on every launch.
 
 ## External testers
 

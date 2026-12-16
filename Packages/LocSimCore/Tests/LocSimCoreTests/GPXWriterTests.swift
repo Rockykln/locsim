@@ -102,4 +102,14 @@ final class GPXWriterTests: XCTestCase {
         XCTAssertEqual(ExportFileName.make("a\u{2066}b\u{2069}", fallback: "F"), "a b")
         XCTAssertEqual(ExportFileName.make("\u{202E}\u{2067}", fallback: "F"), "F")
     }
+
+    func testFileNamesFitTheFileSystem() {
+        let family = "\u{1F468}\u{200D}\u{1F469}\u{200D}\u{1F467}\u{200D}\u{1F466}"
+        let name = ExportFileName.make(String(repeating: family, count: 80), fallback: "F")
+        XCTAssertLessThanOrEqual(name.utf8.count, 200)
+        // Whole emoji only, none cut in half.
+        XCTAssertEqual(name, String(repeating: family, count: name.count))
+        // Thai letters take 3 bytes each: 66 of them fit.
+        XCTAssertEqual(ExportFileName.make(String(repeating: "\u{0E01}", count: 80), fallback: "F").count, 66)
+    }
 }

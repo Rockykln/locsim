@@ -5,6 +5,7 @@
 [![TestFlight](https://img.shields.io/badge/TestFlight-public%20beta-0a84ff)](#testflight)
 ![Languages](https://img.shields.io/badge/languages-en%20%7C%20de%20%7C%20fr%20%7C%20es%20%7C%20it%20%7C%20pt--BR%20%7C%20nl%20%7C%20zh--Hans-lightgrey)
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-buy%20me%20a%20coffee-ff5e5b?logo=kofi&logoColor=white)](https://ko-fi.com/rockykln)
 
 Simulate the location of an iPhone on the iPhone itself, without a computer attached.
 A developer tool for testing location-based apps.
@@ -183,8 +184,8 @@ LocSim ──TCP──▶ 10.7.0.1:<port> ──LocSimTunnel──▶ remotepair
    `10.7.0.1`. It swaps the source and destination of each TCP packet, so the traffic
    reaches this iPhone's own services; anything else is dropped. It has no server and no settings, and stops
    with LocSim, or by itself a few minutes after LocSim was closed (its two-minute
-   timeout only counts while the iPhone is awake). If StosVPN or LocalDevVPN, which route
-   `10.7.0.1` back to the iPhone the same way, is already connected, LocSim uses that VPN
+   timeout only counts while the iPhone is awake). If a VPN of another app that routes
+   `10.7.0.1` back to the iPhone the same way is already connected, LocSim uses that VPN
    instead of starting its own and leaves it on.
 2. The tunnel is opened on the default RPPairing port 49152. If that fails, the
    port is discovered via Bonjour (`_remotepairing._tcp`), as it can differ on

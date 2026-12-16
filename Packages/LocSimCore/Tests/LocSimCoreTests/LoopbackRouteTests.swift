@@ -9,11 +9,11 @@ final class LoopbackRouteTests: XCTestCase {
         LoopbackRoute.resolve(localAddress: local, interfaces: [loopback, wifi] + interfaces, ownRunning: own)
     }
 
-    func testStosVPN() {
+    func testOtherVPNAtNetworkAddress() {
         XCTAssertEqual(route("10.7.0.0", [InterfaceAddress(name: "utun4", address: "10.7.0.0", isUp: true)]), .otherVPN)
     }
 
-    func testLocalDevVPN() {
+    func testOtherVPNAtHostAddress() {
         XCTAssertEqual(route("10.7.1.1", [InterfaceAddress(name: "utun5", address: "10.7.1.1", isUp: true)]), .otherVPN)
     }
 

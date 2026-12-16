@@ -6,9 +6,10 @@ enum AppLinks {
     static let translationDiscussion = URL(string: "https://github.com/Rockykln/locsim/discussions/2")!
 
     /// Website paths by app localization, besides English, which lives at the root. Languages
-    /// the site has no pages for (zh-Hans) are not listed and link to the English site.
+    /// the site has no pages for are not listed and link to the English site.
     private static let sitePaths = [
         "de": "de", "fr": "fr", "es": "es", "it": "it", "nl": "nl", "pt-BR": "pt", "pt": "pt",
+        "zh-Hans": "zh",
     ]
 
     private static var sitePrefix: String {
@@ -18,6 +19,8 @@ enum AppLinks {
 
     static var website: URL { URL(string: "https://locsim.rockykln.com/" + sitePrefix)! }
     static var setupGuide: URL { URL(string: "https://locsim.rockykln.com/" + sitePrefix + "setup/")! }
+    /// How to make the Developer Mode switch appear; the anchor is the same in every language.
+    static var developerModeGuide: URL { URL(string: setupGuide.absoluteString + "#developer-mode")! }
     static var privacy: URL { URL(string: "https://locsim.rockykln.com/" + sitePrefix + "privacy/")! }
     static var support: URL { URL(string: "https://locsim.rockykln.com/" + sitePrefix + "support/")! }
 
