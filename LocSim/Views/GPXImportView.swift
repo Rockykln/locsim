@@ -284,31 +284,46 @@ struct GPXImportView: View {
         let saved = savedPlaces
         let chosen = places.indices.filter { !saved.contains($0) && !unchecked.contains($0) }
         let fitting = fittingCount(chosen)
-        return Section {
-            ForEach(places.indices, id: \.self) { index in
-                placeRow(places[index], saved: saved.contains(index), checked: !unchecked.contains(index)) {
-                    if unchecked.contains(index) { unchecked.remove(index) } else { unchecked.insert(index) }
+        let selectable = places.indices.filter { !saved.contains($0) }
+        let allChecked = selectable.allSatisfy { !unchecked.contains($0) }
+        // The buttons come first: a file can hold a thousand places, and they were below all of them.
+        return Group {
+            Section {
+                if added.isEmpty {
+                    Button {
+                        add(chosen.prefix(fitting).map { favorite(places[$0]) })
+                    } label: {
+                        Label(addTitle(fitting), systemImage: "star.fill")
+                            .foregroundStyle(Self.buttonStyle(fitting > 0))
+                    }
+                    .disabled(fitting == 0)
+                    if selectable.count > 1 {
+                        Button {
+                            if allChecked { unchecked = Set(selectable) } else { unchecked.removeAll() }
+                        } label: {
+                            Label(allChecked ? "Deselect All" : "Select All",
+                                  systemImage: allChecked ? "circle" : "checkmark.circle")
+                        }
+                    }
+                } else {
+                    Button("Undo", role: .destructive) { undo() }
+                }
+            } header: {
+                Text("Places")
+            } footer: {
+                if !added.isEmpty {
+                    Text(added.count == 1 ? String(localized: "Added 1 place to Favorites.")
+                                          : String(localized: "Added \(added.count) places to Favorites."))
+                } else if fitting < chosen.count {
+                    Text("Only \(fitting) of \(chosen.count) places fit in Favorites.")
                 }
             }
-            if added.isEmpty {
-                Button {
-                    add(chosen.prefix(fitting).map { favorite(places[$0]) })
-                } label: {
-                    Label(addTitle(fitting), systemImage: "star.fill")
-                        .foregroundStyle(Self.buttonStyle(fitting > 0))
+            Section {
+                ForEach(places.indices, id: \.self) { index in
+                    placeRow(places[index], saved: saved.contains(index), checked: !unchecked.contains(index)) {
+                        if unchecked.contains(index) { unchecked.remove(index) } else { unchecked.insert(index) }
+                    }
                 }
-                .disabled(fitting == 0)
-            } else {
-                Button("Undo", role: .destructive) { undo() }
-            }
-        } header: {
-            Text("Places")
-        } footer: {
-            if !added.isEmpty {
-                Text(added.count == 1 ? String(localized: "Added 1 place to Favorites.")
-                                      : String(localized: "Added \(added.count) places to Favorites."))
-            } else if fitting < chosen.count {
-                Text("Only \(fitting) of \(chosen.count) places fit in Favorites.")
             }
         }
     }

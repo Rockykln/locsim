@@ -707,6 +707,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Deselect All",
+      "comment": "Button above the places of a GPX file: uncheck all of them",
+      "translation": "Tout désélectionner"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Destination",
       "comment": "Saved route page: label of the point where the route ends; a long press copies its coordinates",
       "translation": "Destination"
@@ -2162,6 +2168,12 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Search place or coordinates",
       "translation": "Rechercher un lieu ou des coordonnées"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Select All",
+      "comment": "Button above the places of a GPX file: check all of them",
+      "translation": "Tout sélectionner"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
