@@ -75,6 +75,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "%lld saved routes could not be read. LocSim keeps their files and does not show them.",
+      "comment": "Favorites > Routes: footer when route files could not be read",
+      "translation": null
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "A break is needed after an hour of movement: 15 minutes standing still or 5 minutes on the real location. Possible again in %@.",
       "comment": "Routes: after an hour of movement the location has to rest; the time left until it may move again",
       "translation": "Dopo un’ora di movimento serve una pausa: 15 minuti fermi o 5 minuti sulla posizione reale. Di nuovo possibile tra %@."
@@ -121,6 +127,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "A route the person saved in LocSim",
+      "comment": "App Intent parameter description",
+      "translation": "Un percorso che la persona ha salvato in LocSim"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "A route uses more battery than a location that stays in place: LocSim keeps sending new points, and the map follows along.",
       "comment": "Route sheet: battery note before starting a route",
       "translation": "Un percorso consuma più batteria di una posizione fissa: LocSim invia continuamente nuovi punti e la mappa lo segue."
@@ -134,6 +146,12 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "A running simulation stops. You need the setup script to create a new one.",
       "translation": "L’eventuale simulazione in corso verrà interrotta. Per crearne uno nuovo serve lo script di configurazione."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "A saved route plays the same way again, under Favorites > Routes.",
+      "comment": "Save Route alert: message under the name field",
+      "translation": "Un percorso salvato si ripete allo stesso modo, in Preferiti > Percorsi."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -191,6 +209,12 @@
       "english": "Added 1 place to Favorites.",
       "comment": "GPX import: after adding, also read by VoiceOver",
       "translation": "1 luogo aggiunto ai preferiti."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Added to favorites",
+      "comment": "VoiceOver after a point of a saved route was added to the favorites",
+      "translation": "Aggiunto ai preferiti"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -354,6 +378,12 @@
       "english": "Can't Open File",
       "comment": "GPX import: title when the file could not be opened",
       "translation": "Impossibile aprire il file"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Can't Open Route",
+      "comment": "Saved route page: title when its file is gone or damaged",
+      "translation": "Impossibile aprire il percorso"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -649,13 +679,37 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Delete",
+      "comment": "Saved routes: swipe action and menu item that deletes a route after asking",
+      "translation": "Elimina"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Delete DDI Files",
       "translation": "Elimina file DDI"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Delete Route",
+      "comment": "Saved routes: button that deletes a route",
+      "translation": "Elimina percorso"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Delete the DDI files?",
       "translation": "Eliminare i file DDI?"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Delete “%@”?",
+      "comment": "Saved routes: question before deleting, with the route name",
+      "translation": "Eliminare “%@”?"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Destination",
+      "comment": "Saved route page: label of the point where the route ends; a long press copies its coordinates",
+      "translation": "Destinazione"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -931,6 +985,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "GPX Track",
+      "comment": "Saved route: the way of a route saved from a GPX file, next to Straight Line, By Car, On Foot",
+      "translation": "Traccia GPX"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Haptics",
       "translation": "Feedback aptico"
     },
@@ -1079,6 +1139,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Keeps places and saved routes the same on all devices with your Apple Account. They stay in your iCloud.",
+      "comment": "Settings: footer under iCloud Sync",
+      "translation": "Mantiene uguali luoghi e percorsi salvati su tutti i dispositivi con il tuo Account Apple. Restano nel tuo iCloud."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Kilometers",
       "comment": "Settings, Units: km and km/h",
       "translation": "Chilometri"
@@ -1170,6 +1236,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "LocSim could not save the route. Check that there is free storage, then try again.",
+      "comment": "Save Route: the file could not be written",
+      "translation": "LocSim non è riuscito a salvare il percorso. Controlla che ci sia spazio libero, poi riprova."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "LocSim could not start its connection to this iPhone. Allow the VPN configuration when iOS asks and try again.",
       "translation": "LocSim non è riuscito ad avviare la connessione a questo iPhone. Consenti la configurazione VPN quando iOS lo chiede e riprova."
     },
@@ -1188,6 +1260,18 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "LocSim is then listed in Settings for 5 minutes. Allow notifications and local network access when asked.",
       "translation": "LocSim compare quindi in Impostazioni per 5 minuti. Consenti le notifiche e l’accesso alla rete locale quando richiesto."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "LocSim keeps up to %lld routes. Delete one under Favorites > Routes to save this one.",
+      "comment": "Save Route: the limit of saved routes is reached, e.g. 100",
+      "translation": "LocSim conserva fino a %lld percorsi. Eliminane uno in Preferiti > Percorsi per salvare questo."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "LocSim moves along %@.",
+      "comment": "Siri and Shortcuts dialog after a saved route started, with its name",
+      "translation": "LocSim segue %@."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1389,6 +1473,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "No Routes",
+      "comment": "Favorites > Routes, when there are none",
+      "translation": "Nessun percorso"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "No suggestions. Tap Search to look it up.",
       "translation": "Nessun suggerimento. Tocca “Cerca” per avviare la ricerca."
     },
@@ -1466,6 +1556,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Open GPX files from Files or AirDrop to add their places to your favorites or play their tracks at the recorded speeds.",
+      "comment": "Introduction for new users; Files is the system app",
+      "translation": "Apri file GPX da File o AirDrop per aggiungere i loro luoghi ai tuoi preferiti o riprodurre le loro tracce alle velocità registrate."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Open GPX files from Files, AirDrop or Import in Favorites and add their places to your favorites. Export Favorites shares yours as a GPX file.",
       "comment": "What's New: opening GPX files",
       "translation": "Apri file GPX da File, AirDrop o “Importa file GPX” nei preferiti e aggiungi i loro luoghi ai tuoi preferiti. “Esporta preferiti” condivide i tuoi come file GPX."
@@ -1501,6 +1597,12 @@
       "english": "Opens LocSim, finds a place by its name or address and simulates its location. Coordinates and map links work too.",
       "comment": "App Intent description",
       "translation": "Apre LocSim, trova un luogo dal nome o dall’indirizzo e ne simula la posizione. Funzionano anche coordinate e link di mappa."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Opens LocSim, sets the first point of a saved route and moves along it at the speed it was saved with.",
+      "comment": "App Intent description; must not name Apple products",
+      "translation": "Apre LocSim, imposta il primo punto di un percorso salvato e lo segue alla velocità con cui è stato salvato."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1825,6 +1927,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Restore Removed Routes",
+      "comment": "Settings: adds back the saved routes that iCloud removed on this device because they were deleted on another one",
+      "translation": "Ripristina i percorsi rimossi"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Resume",
       "comment": "Route bar: resumes the route",
       "translation": "Riprendi"
@@ -1843,6 +1951,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Route",
+      "comment": "App Intent parameter: a saved route",
+      "translation": "Percorso"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Route ended",
       "comment": "VoiceOver announcement after End Route",
       "translation": "Percorso terminato"
@@ -1852,6 +1966,12 @@
       "english": "Route found: %@",
       "comment": "VoiceOver after By Car or On Foot found a route: its length, e.g. Route found: 12.3 km",
       "translation": "Percorso trovato: %@"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Route Not Saved",
+      "comment": "Save Route: alert title when the file could not be written",
+      "translation": "Percorso non salvato"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1879,9 +1999,33 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Route saved",
+      "comment": "VoiceOver after a route was saved",
+      "translation": "Percorso salvato"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Route Saved",
+      "comment": "Save button after this route was saved; not tappable then",
+      "translation": "Percorso salvato"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Route waits for the device",
       "comment": "Route bar title: a point did not reach the device, LocSim retries",
       "translation": "Il percorso attende il dispositivo"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Route, %@",
+      "comment": "Name suggested for a saved route without place names, e.g. Route, 15 Dec 2026 at 14:20",
+      "translation": "Percorso, %@"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Routes",
+      "comment": "Favorites: switch between Places and Routes",
+      "translation": "Percorsi"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1940,14 +2084,68 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Save a route in Move Here, from the route bar while it runs, or when you open a GPX track.",
+      "comment": "Favorites > Routes, when there are none; Move Here is the name of the route sheet",
+      "translation": "Salva un percorso in “Spostati qui”, dalla barra del percorso mentre è in corso o quando apri una traccia GPX."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Save a route with the bookmark in Move Here, in the route bar or when you open a GPX track. Under Favorites > Routes it plays the same way again, also from Shortcuts. With iCloud Sync on, your routes are on all your devices.",
+      "comment": "What's New: saved routes; Move Here, Favorites > Routes and iCloud Sync as named in the app, Shortcuts is the system app",
+      "translation": "Salva un percorso con il segnalibro in “Spostati qui”, nella barra del percorso o quando apri una traccia GPX. In Preferiti > Percorsi si ripete allo stesso modo, anche da Comandi Rapidi. Con la Sincronizzazione iCloud attiva, i tuoi percorsi sono su tutti i tuoi dispositivi."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Save favorite",
       "translation": "Salva preferito"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Save places with the star and routes with the bookmark. Under Favorites they are one tap away, and with iCloud Sync on all your devices.",
+      "comment": "Introduction for new users; Favorites and iCloud Sync as named in the app",
+      "translation": "Salva luoghi con la stella e percorsi con il segnalibro. In Preferiti sono a portata di tocco, e con la Sincronizzazione iCloud su tutti i tuoi dispositivi."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Save Route",
+      "comment": "Title of the alert that asks for the route name; VoiceOver label of the save button in the route bar",
+      "translation": "Salva percorso"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Save Route…",
+      "comment": "Button in Move Here and the GPX import: asks for a name, then saves the route",
+      "translation": "Salva percorso…"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Saved",
+      "comment": "Saved route page: label of the date it was saved",
+      "translation": "Salvato"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Saved Route",
+      "comment": "App Intent entity type",
+      "translation": "Percorso salvato"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Saved Routes",
+      "comment": "What's New: title of the saved routes feature",
+      "translation": "Percorsi salvati"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Search",
       "comment": "Shortest search placeholder, for large text in the narrow sidebar",
       "translation": "Cerca"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Search for a place or coordinates, or touch and hold the map, then tap Set Location. Clear brings your real location back.",
+      "comment": "Introduction for new users; Set Location and Clear as the buttons on the map",
+      "translation": "Cerca un luogo o delle coordinate, o tieni premuto sulla mappa, poi tocca “Imposta posizione”. “Ripristina” riporta la tua posizione reale."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1963,6 +2161,18 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Sending the location failed. Tap Set Location to try again.",
       "translation": "Invio della posizione non riuscito. Tocca “Imposta posizione” per riprovare."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Set a favorite or start a saved route from Shortcuts or with Siri. The widget shows on the Home Screen whether a location is simulated, and a tap on a favorite sets it.",
+      "comment": "Introduction for new users; Shortcuts is the system app",
+      "translation": "Imposta un preferito o avvia un percorso salvato da Comandi Rapidi o con Siri. Il widget mostra nella schermata Home se una posizione è simulata, e un tocco su un preferito lo imposta."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Set a Location",
+      "comment": "Introduction for new users: title",
+      "translation": "Imposta una posizione"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2049,6 +2259,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Share as GPX…",
+      "comment": "Saved routes: shares the route as a GPX file",
+      "translation": "Condividi come GPX…"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Share…",
       "comment": "Favorite context menu: shares this favorite as a GPX file",
       "translation": "Condividi…"
@@ -2057,6 +2273,18 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Short Google Maps links are not supported. Open the link and copy the full address from the browser.",
       "translation": "I link brevi di Google Maps non sono supportati. Apri il link e copia l’indirizzo completo dal browser."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Shortcuts and Widgets",
+      "comment": "Introduction for new users: title; Shortcuts is the system app",
+      "translation": "Comandi Rapidi e widget"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Show",
+      "comment": "Favorites: label of the Places/Routes switch, read by VoiceOver",
+      "translation": "Mostra"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2140,6 +2368,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Start ${route}",
+      "comment": "Shortcuts parameter summary",
+      "translation": "Avvia ${route}"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Start pairing",
       "translation": "Avvia l’abbinamento"
     },
@@ -2147,6 +2381,30 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Start Pairing",
       "translation": "Avvia abbinamento"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Start Route",
+      "comment": "Saved routes: sets the first point of the route and plays it; also the short title of the Shortcut",
+      "translation": "Avvia percorso"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Start Route sets the first point of the route, then moves along it.",
+      "comment": "Saved route page: footer under Start Route",
+      "translation": "“Avvia percorso” imposta il primo punto del percorso, poi lo segue."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Start Saved Route",
+      "comment": "App Intent title",
+      "translation": "Avvia percorso salvato"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Starting Point",
+      "comment": "Saved route page: label of the point where the route starts; a long press copies its coordinates",
+      "translation": "Punto di partenza"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2279,6 +2537,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "The file of this route is gone or cannot be read.",
+      "comment": "Saved route page: why it cannot be opened",
+      "translation": "Il file di questo percorso manca o non può essere letto."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "The file you picked stays where it was. It contains a key for this device; delete it if it is in iCloud Drive or another shared place.",
       "comment": "Settings, Pairing footer after importing a file picked in Files",
       "translation": "Il file scelto resta dov’era. Contiene una chiave per questo dispositivo; eliminalo se si trova in iCloud Drive o in un altro luogo condiviso."
@@ -2319,6 +2583,12 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "The recent locations on this iPhone are deleted.",
       "translation": "Le posizioni recenti su questo iPhone verranno cancellate."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "The route did not start. Open LocSim to see why.",
+      "comment": "Shortcut error: the saved route did not start",
+      "translation": "Il percorso non è partito. Apri LocSim per vedere perché."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2368,6 +2638,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "This route is no longer saved in LocSim.",
+      "comment": "Shortcut error: the saved route was deleted",
+      "translation": "Questo percorso non è più salvato in LocSim."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Time spent standing is left out.",
       "comment": "GPX import: a track with times plays without its stops",
       "translation": "Le soste vengono saltate."
@@ -2389,6 +2665,24 @@
       "english": "To go on, turn on Keep Location in Background in Settings.",
       "comment": "Route bar, paused route: Resume needs this setting of LocSim (same name as there)",
       "translation": "Per proseguire, attiva “Mantieni la posizione in background” in Impostazioni."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "To start a route, allow location access for LocSim in Settings.",
+      "comment": "Shortcut error: a route needs location access, given in the iOS Settings",
+      "translation": "Per avviare un percorso, consenti a LocSim l’accesso alla posizione in Impostazioni."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "To start a route, turn on Keep Location in Background in LocSim’s settings.",
+      "comment": "Shortcut error: a route needs this setting of LocSim (same name as there)",
+      "translation": "Per avviare un percorso, attiva “Mantieni la posizione in background” nelle impostazioni di LocSim."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Too Many Routes",
+      "comment": "Save Route: alert title when the limit of saved routes is reached",
+      "translation": "Troppi percorsi"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2506,6 +2800,12 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Welcome to LocSim",
       "translation": "Ti diamo il benvenuto in LocSim"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "What LocSim Can Do",
+      "comment": "Title of the introduction shown once to new users after the setup, in place of What's New",
+      "translation": "Cosa fa LocSim"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
