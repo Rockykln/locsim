@@ -1432,8 +1432,8 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Needed if iOS does not provide it. About 16 MB from GitHub or its mirror jsDelivr, can be downloaded here in advance.",
-      "translation": "在iOS未提供时需要。约16 MB，来自GitHub或其镜像jsDelivr，可以提前在此下载。"
+      "english": "Needed if iOS does not provide it. About 16 MB from GitHub or its mirror jsDelivr.",
+      "translation": "在iOS未提供时需要。约16 MB，来自GitHub或其镜像jsDelivr。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
