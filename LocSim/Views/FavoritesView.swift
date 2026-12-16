@@ -44,7 +44,7 @@ struct FavoritesView: View, Equatable {
                     list
                 }
             })
-            .safeAreaInset(edge: .top, spacing: 0) {
+            .modifier(TopBar {
                 // Glass, like the way picker of Move Here: the system's solid white selection stood
                 // out on the half open sheet in dark mode.
                 GlassSegments(title: "Show", selection: $part, options: [
@@ -54,7 +54,7 @@ struct FavoritesView: View, Equatable {
                 .padding(.horizontal)
                 .padding(.vertical, 8)
                 .disabled(editMode.isEditing)
-            }
+            })
             .navigationTitle("Favorites")
             .navigationBarTitleDisplayMode(.inline)
             .onChange(of: favorites.items.isEmpty) { _, empty in
@@ -271,5 +271,19 @@ struct FavoritesView: View, Equatable {
         let name = newName.trimmingCharacters(in: .whitespacesAndNewlines)
         if !name.isEmpty { favorites.items[index].name = name }
         renaming = nil
+    }
+}
+
+/// A bar above the list that rows scroll under: from iOS 26 with the soft edge the navigation bar
+/// has, before that on the bar material, so rows never show through the switch.
+private struct TopBar<Bar: View>: ViewModifier {
+    @ViewBuilder let bar: () -> Bar
+
+    func body(content: Content) -> some View {
+        if #available(iOS 26.0, *) {
+            content.safeAreaBar(edge: .top, spacing: 0) { bar() }
+        } else {
+            content.safeAreaInset(edge: .top, spacing: 0) { bar().background(.bar) }
+        }
     }
 }
