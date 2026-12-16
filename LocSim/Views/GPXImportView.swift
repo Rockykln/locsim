@@ -50,6 +50,7 @@ struct GPXImportView: View {
     @State private var saving = false
     /// Track and speed as saved, so the same one is not saved twice by accident.
     @State private var savedPlan: String?
+    @ObservedObject private var routes = RouteStore.shared
     private let unit = RouteText.unit
     /// Well below what the iCloud key-value store takes, so a synced list always fits.
     private static let listLimit = 64_000
@@ -158,7 +159,7 @@ struct GPXImportView: View {
             }
             .disabled(!enabled)
             if !Demo.isOn {
-                let saved = savedPlan == planKey
+                let saved = savedPlan == planKey || savedRoute != nil
                 let canSave = profile(plan) != nil && plan.length <= MovementLimit.maxLength && !saved
                 Button {
                     saving = true
@@ -172,6 +173,13 @@ struct GPXImportView: View {
     }
 
     private var planKey: String { "\(trackIndex)-\(choice)-\(customText)" }
+
+    /// The saved route this track is, as Share as GPX writes it: the same name and length. The
+    /// file holds no id, and a name is unique among the saved routes.
+    private var savedRoute: RouteSummary? {
+        let plan = track.plan
+        return routes.items.first { $0.name == track.name && abs($0.length - plan.length) <= max(1, $0.length * 0.005) }
+    }
 
     /// The track with the speed chosen here: as recorded keeps the recorded speeds, already as
     /// many times faster as chosen; a fixed speed keeps them too, for the route bar.
@@ -274,7 +282,9 @@ struct GPXImportView: View {
         } else {
             recorded = plan.recorded()
         }
-        onPlay(TrackStart(path: plan.path, profile: profile, recorded: recorded, factor: factor, name: track.name))
+        // A saved route shows as saved in the route bar, as when played from Favorites > Routes.
+        onPlay(TrackStart(path: plan.path, profile: profile, recorded: recorded, factor: factor, name: track.name,
+                          savedID: savedRoute?.id))
     }
 
     // MARK: - Places
