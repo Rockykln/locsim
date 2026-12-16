@@ -1759,6 +1759,12 @@ struct MapScreen: View {
                 try? await Task.sleep(for: .seconds(5))
                 // Any other phase meanwhile cancelled this task.
                 guard !Task.isCancelled else { return }
+                // After the user moved the map the binding holds no camera, only "positioned by
+                // user"; the new map would then show the whole country. The last camera goes in.
+                if camera.positionedByUser, let center = mapCenter {
+                    camera = .camera(MapCamera(centerCoordinate: center, distance: cameraDistance,
+                                               heading: cameraHeading, pitch: 0))
+                }
                 mapReady = false
                 mapSuspended = true
             }
