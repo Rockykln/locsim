@@ -495,6 +495,7 @@ struct RouteBar: View {
                             .font(.subheadline)
                             .foregroundStyle(.tint)
                             .frame(minWidth: 44, alignment: .trailing)
+                            .padding(.leading, -24)
                             .accessibilityLabel(Text("Route Saved"))
                     } else {
                         Button {
@@ -508,8 +509,10 @@ struct RouteBar: View {
                                 .contentShape(Rectangle())
                         }
                         .buttonStyle(.borderless)
-                        // The row keeps its height.
+                        // The row keeps its height, and the title its width: the extra area lies
+                        // over the speed next to it, which is not a control.
                         .padding(.vertical, -7)
+                        .padding(.leading, -24)
                         .accessibilityLabel(Text("Save Route"))
                     }
                 }
