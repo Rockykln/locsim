@@ -154,6 +154,9 @@ schemes:
           settingsTarget: LocSim
           script: |
             cd "$SRCROOT" || exit 0
+            # Only from a checkout of LocSim itself: an exported copy inside another repository
+            # would otherwise get that repository's commit.
+            [ "$(git rev-parse --show-toplevel 2>/dev/null)" = "$(pwd -P)" ] || exit 0
             hash=$(git rev-parse --short=7 HEAD 2>/dev/null) || exit 0
             git diff --quiet HEAD 2>/dev/null || hash="$hash-dirty"
             echo "LOCSIM_COMMIT = $hash" > Config/Commit.xcconfig
