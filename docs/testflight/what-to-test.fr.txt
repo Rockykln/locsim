@@ -1,7 +1,7 @@
-Le build 18 est la version 1.1. La version 1.0 arrive sur l’App Store ; TestFlight continue et reçoit les nouvelles fonctions avant l’App Store. Le build 18 a les mêmes fonctions que le build 16. Vos favoris et réglages sont conservés.
+La build 19 apporte les itinéraires enregistrés. Enregistrez un itinéraire avec « Enregistrer l’itinéraire… » dans « Se déplacer ici » ou sous une trace GPX ouverte, ou avec le signet de la barre d’itinéraire pendant qu’il se déroule. Dans Favoris > Itinéraires, vous pouvez le renommer, le partager et le relancer avec le même trajet et les mêmes vitesses, aussi depuis Raccourcis. Avec la Synchronisation iCloud activée, vos itinéraires sont sur tous vos appareils du même compte Apple. Vos favoris et réglages sont conservés.
 
-Le sondage est terminé. Merci à toutes celles et ceux qui ont répondu ! Les réponses jamais envoyées sont supprimées de l’iPhone.
+Autre nouveauté : les étapes de configuration reçoivent une coche dès que LocSim peut les confirmer. Les nouveautés présentent LocSim aux nouveaux utilisateurs et, après une mise à jour, montrent au plus les cinq changements les plus récents.
 
-Merci de tester comme avant : définir et effacer une position, les itinéraires, les favoris, les widgets et l’activité en direct.
+Merci de tester l’enregistrement, le renommage, le partage, la suppression et le lancement d’itinéraires et, si vous avez deux appareils, la Synchronisation iCloud avec les itinéraires. Comme avant : définir et effacer une position, les favoris, les widgets et l’activité en direct.
 
 En cas de problème, touchez la ligne d’état, choisissez « Copier les détails » et envoyez-le avec votre feedback. En Chine, envoyez aussi les infos de débogage (touchez Commit sept fois dans les réglages) ; elles montrent ce que LocSim a déterminé sur la carte.

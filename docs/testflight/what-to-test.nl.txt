@@ -1,7 +1,7 @@
-Build 18 is versie 1.1. Versie 1.0 gaat naar de App Store; TestFlight gaat door en krijgt nieuwe functies eerder dan de App Store. Build 18 kan hetzelfde als build 16. Je favorieten en instellingen blijven behouden.
+Build 19 brengt bewaarde routes. Bewaar een route met ‘Bewaar route…’ in ‘Beweeg hierheen’ of onder een geopende GPX-track, of met de bladwijzer in de routebalk terwijl hij loopt. Onder Favorieten > Routes kun je hem een andere naam geven, delen en opnieuw starten met dezelfde weg en snelheden, ook vanuit Opdrachten. Met iCloud-synchronisatie aan staan je routes op al je apparaten met dezelfde Apple Account. Je favorieten en instellingen blijven behouden.
 
-De enquête is afgelopen. Bedankt aan iedereen die heeft meegedaan! Antwoorden die nooit zijn verstuurd, worden van de iPhone verwijderd.
+Ook nieuw: de instelstappen krijgen een vinkje zodra LocSim ze kan bevestigen. ‘Nieuw in LocSim’ stelt LocSim voor aan nieuwe gebruikers en toont na een update hoogstens de vijf nieuwste wijzigingen.
 
-Test zoals eerder: een locatie instellen en wissen, routes, favorieten, de widgets en de Live-activiteit.
+Test graag routes bewaren, hernoemen, delen, verwijderen en starten en, als je twee apparaten hebt, iCloud-synchronisatie met routes. Zoals eerder: een locatie instellen en wissen, favorieten, de widgets en de Live-activiteit.
 
 Als er iets misgaat, tik dan op de statusregel, kies ‘Kopieer details’ en stuur het mee met je feedback. In China graag ook de debuginfo meesturen (tik in Instellingen zeven keer op Commit); die toont wat LocSim over de kaart heeft uitgezocht.

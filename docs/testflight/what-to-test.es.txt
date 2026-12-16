@@ -1,7 +1,7 @@
-La build 18 es la versión 1.1. La versión 1.0 llega al App Store; TestFlight continúa y recibe las funciones nuevas antes que el App Store. La build 18 tiene las mismas funciones que la build 16. Tus favoritos y ajustes se conservan.
+La build 19 trae rutas guardadas. Guarda una ruta con “Guardar ruta…” en “Mover aquí” o debajo de un track GPX abierto, o con el marcador en la barra de ruta mientras se recorre. En Favoritos > Rutas puedes renombrarla, compartirla y volver a iniciarla con el mismo camino y las mismas velocidades, también desde Atajos. Con la Sincronización con iCloud activada, tus rutas están en todos tus dispositivos con la misma cuenta de Apple. Tus favoritos y ajustes se conservan.
 
-La encuesta ha terminado. ¡Gracias a todos los que respondieron! Las respuestas que nunca se enviaron se eliminan del iPhone.
+También es nuevo: los pasos de configuración reciben una marca de verificación en cuanto LocSim puede confirmarlos. Novedades presenta LocSim a quienes lo usan por primera vez y, tras una actualización, muestra como máximo los cinco cambios más recientes.
 
-Prueba como hasta ahora: establecer y restablecer una ubicación, las rutas, los favoritos, los widgets y la actividad en directo.
+Prueba guardar, renombrar, compartir, eliminar e iniciar rutas y, si tienes dos dispositivos, la Sincronización con iCloud con rutas. Como antes: establecer y restablecer una ubicación, los favoritos, los widgets y la actividad en directo.
 
 Si algo falla, toca la línea de estado, elige “Copiar detalles” y envíalo con tus comentarios. En China, envía también la información de depuración (toca Commit siete veces en Ajustes); muestra lo que LocSim averiguó sobre el mapa.

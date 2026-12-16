@@ -1,7 +1,7 @@
-La build 18 è la versione 1.1. La versione 1.0 arriva sull’App Store; TestFlight continua e riceve le nuove funzioni prima dell’App Store. La build 18 ha le stesse funzioni della build 16. I tuoi preferiti e le impostazioni restano.
+La build 19 porta i percorsi salvati. Salva un percorso con “Salva percorso…” in “Spostati qui” o sotto una traccia GPX aperta, oppure con il segnalibro nella barra del percorso mentre è in corso. In Preferiti > Percorsi puoi rinominarlo, condividerlo e riavviarlo con lo stesso tragitto e le stesse velocità, anche da Comandi Rapidi. Con la Sincronizzazione iCloud attiva, i tuoi percorsi sono su tutti i tuoi dispositivi con lo stesso Account Apple. I tuoi preferiti e le impostazioni restano.
 
-Il sondaggio è terminato. Grazie a tutti quelli che hanno risposto! Le risposte mai inviate vengono eliminate dall’iPhone.
+Novità anche questa: i passaggi della configurazione ricevono un segno di spunta appena LocSim può confermarli. Le novità presentano LocSim a chi lo usa per la prima volta e, dopo un aggiornamento, mostrano al massimo le cinque modifiche più recenti.
 
-Prova come prima: impostare e ripristinare una posizione, i percorsi, i preferiti, i widget e l’attività in tempo reale.
+Prova a salvare, rinominare, condividere, eliminare e avviare percorsi e, se hai due dispositivi, la Sincronizzazione iCloud con i percorsi. Come prima: impostare e ripristinare una posizione, i preferiti, i widget e l’attività in tempo reale.
 
 Se qualcosa non va, tocca la riga di stato, scegli “Copia dettagli” e invialo con il tuo feedback. In Cina, invia anche le info di debug (tocca Commit sette volte nelle impostazioni); mostrano cosa ha capito LocSim della mappa.

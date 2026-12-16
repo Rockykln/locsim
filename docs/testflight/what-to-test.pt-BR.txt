@@ -1,7 +1,7 @@
-O build 18 é a versão 1.1. A versão 1.0 vai para a App Store; o TestFlight continua e recebe os recursos novos antes da App Store. O build 18 tem os mesmos recursos do build 16. Seus favoritos e ajustes são mantidos.
+A build 19 traz rotas salvas. Salve uma rota com “Salvar Rota…” em “Mover até Aqui” ou abaixo de uma trilha GPX aberta, ou com o marcador na barra da rota enquanto ela é percorrida. Em Favoritos > Rotas você pode renomeá-la, compartilhá-la e iniciá-la de novo com o mesmo caminho e as mesmas velocidades, também pelo app Atalhos. Com a Sincronização do iCloud ativada, suas rotas ficam em todos os seus dispositivos com a mesma Conta Apple. Seus favoritos e ajustes são mantidos.
 
-A pesquisa terminou. Obrigado a todos que responderam! Respostas que nunca foram enviadas são apagadas do iPhone.
+Também é novo: as etapas de configuração ganham uma marca de seleção assim que o LocSim consegue confirmá-las. As Novidades apresentam o LocSim a quem o usa pela primeira vez e, após uma atualização, mostram no máximo as cinco mudanças mais recentes.
 
-Teste como antes: definir e limpar uma localização, rotas, favoritos, os widgets e a Atividade ao Vivo.
+Teste salvar, renomear, compartilhar, apagar e iniciar rotas e, se você tiver dois dispositivos, a Sincronização do iCloud com rotas. Como antes: definir e limpar uma localização, os favoritos, os widgets e a Atividade ao Vivo.
 
 Se algo falhar, toque na linha de status, escolha “Copiar Detalhes” e envie com o seu feedback. Na China, envie também as informações de depuração (toque em Commit sete vezes nos Ajustes); elas mostram o que o LocSim descobriu sobre o mapa.
