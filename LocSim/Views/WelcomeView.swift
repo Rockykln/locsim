@@ -12,10 +12,14 @@ struct WelcomeView: View {
     // Read in onAppear: an initial value here would touch the disk every time the parent redraws.
     @State private var notes = PairingNotes()
     @State private var appeared = false
+    @State private var vpnReady = false
+    @State private var autoChecked = false
     /// Opened from Settings rather than on first launch.
     var fromSettings = false
 
     private var hasPairing: Bool { notes.hasPairing }
+    /// A working connection proves the steps before it: Wi-Fi connections allowed, file created.
+    private var connects: Bool { hasPairing && session.pairingCheck == .valid }
 
     var body: some View {
         NavigationStack {
@@ -44,10 +48,13 @@ struct WelcomeView: View {
                 }
                 Section {
                     StepRow(number: 1, title: "Enable Developer Mode",
-                            text: "Settings > Privacy & Security > Developer Mode. If the switch is missing, the setup guide shows how to make it appear.")
+                            text: "Settings > Privacy & Security > Developer Mode. If the switch is missing, the setup guide shows how to make it appear.",
+                            done: hasPairing && session.developerModeOn == true,
+                            failed: hasPairing && session.developerModeOn == false)
                     StepRow(number: 2, title: "Allow connections over Wi-Fi",
-                            text: "On the computer, turn on Show this iPhone when on Wi-Fi in Finder or the Apple Devices app.")
-                    StepRow(number: 3, title: "Create the pairing file", text: "Run the script from the setup guide on a Mac, Windows or Linux computer.") {
+                            text: "On the computer, turn on Show this iPhone when on Wi-Fi in Finder or the Apple Devices app.",
+                            done: connects)
+                    StepRow(number: 3, title: "Create the pairing file", text: "Run the script from the setup guide on a Mac, Windows or Linux computer.", done: hasPairing) {
                         Link(destination: AppLinks.setupGuide) {
                             Label("Open Setup Guide", systemImage: "arrow.up.right")
                         }
@@ -76,7 +83,8 @@ struct WelcomeView: View {
                         .foregroundStyle(.primary)
                     }
                     StepRow(number: 5, title: "Allow the local connection",
-                            text: "When you first set a location, iOS asks to add a VPN configuration. LocSim only uses it to reach this iPhone; no traffic leaves the device through it. If another VPN is selected, iOS turns it off. iOS may also ask for location access, so the simulated location holds while LocSim is in the background.")
+                            text: "When you first set a location, iOS asks to add a VPN configuration. LocSim only uses it to reach this iPhone; no traffic leaves the device through it. If another VPN is selected, iOS turns it off. iOS may also ask for location access, so the simulated location holds while LocSim is in the background.",
+                            done: vpnReady)
                 } header: {
                     if OnDevicePairing.isSupported {
                         Text("With a Computer")
@@ -137,6 +145,21 @@ struct WelcomeView: View {
             .onChange(of: scenePhase) { _, phase in
                 guard phase == .active else { return }
                 readPairing()
+            }
+            // Read again after a check, which may have added the configuration, and on return
+            // from Settings, where it may have been deleted.
+            .task(id: "\(session.pairingCheck)-\(scenePhase)") {
+                vpnReady = await session.hasVPNConfiguration()
+            }
+            // Once per opening: the steps a check can confirm get their checkmarks without a tap.
+            .task(id: hasPairing) {
+                guard hasPairing, !autoChecked else { return }
+                autoChecked = true
+                guard session.pairingCheck != .checking,
+                      !(session.pairingCheck == .valid && session.developerModeOn == true) else { return }
+                // Only without the iOS prompt for the VPN configuration, which step 5 announces for the first Set.
+                guard await session.hasVPNConfiguration() else { return }
+                await session.checkPairing()
             }
         }
     }
